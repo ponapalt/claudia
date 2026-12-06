@@ -412,8 +412,120 @@ def doom_strip():
     title.resize((960, 504), Image.NEAREST).save(os.path.join(OUT, "doom_title.png"))
     print("wrote doom strips")
 
+# ------------------------------------------------------------
+# 14. 延長戦: 点呼 5 周(手を挙げているのは 240 人だけ)
+# ------------------------------------------------------------
+def fig_rollcall():
+    import numpy as np
+    rng = np.random.default_rng(6)
+    W_, H_ = 256, 240                       # 61,440 人
+    grid = np.zeros((H_, W_), dtype=np.uint8)
+    grid.flat[rng.choice(W_ * H_, 240, replace=False)] = 1
+    img = np.zeros((H_, W_, 3))
+    base = np.array([0xE6, 0xD2, 0xB8]) / 255.0
+    hot = np.array([0xD9, 0x77, 0x2B]) / 255.0
+    img[:] = base
+    # 手を挙げている人は 1 セルでは見えないので、3x3 に太らせて描く
+    ys, xs = np.nonzero(grid)
+    for y, x in zip(ys, xs):
+        img[max(0, y - 1):y + 2, max(0, x - 1):x + 2] = hot
+
+    fig = plt.figure(figsize=(13, 5.6))
+    fig.patch.set_facecolor(CREAM)
+    ax1 = fig.add_axes([0.02, 0.06, 0.40, 0.76])
+    ax1.imshow(img, interpolation="nearest")
+    ax1.set_xticks([]); ax1.set_yticks([])
+    for s in ax1.spines.values():
+        s.set_color(BROWN)
+    ax1.set_title("改修前: 先生は 61,440 人の名前を 1 フレームに約 5 周呼ぶ", fontsize=13, color=RED, fontweight="bold")
+    fig.text(0.22, 0.015, "橙 = 手を挙げている(動いている)人は 240 人、全体の 0.39%", ha="center", fontsize=11, color=BROWN)
+
+    ax2 = fig.add_axes([0.52, 0.16, 0.45, 0.66])
+    style(ax2, "tiles256 の CPU(プロファイラの実測)")
+    labels = ["全体", "点呼だけ"]
+    before = [5.9, 3.8]
+    after = [1.59, 0.05]
+    x = np.arange(2)
+    ax2.bar(x - 0.19, before, 0.36, color=RED, edgecolor=BROWN, label="改修前")
+    ax2.bar(x + 0.19, after, 0.36, color=GREEN, edgecolor=BROWN, label="改修後: 手を挙げた人の名簿だけ呼ぶ")
+    for i in range(2):
+        ax2.text(x[i] - 0.19, before[i] + 0.12, "%.2g コア" % before[i] if before[i] >= 1 else "%.2f" % before[i], ha="center", fontsize=12, color=BROWN)
+        ax2.text(x[i] + 0.19, after[i] + 0.12, ("約 %.2f コア" % after[i]) if after[i] < 0.1 else "約 %.1f コア" % after[i], ha="center", fontsize=12, color=BROWN)
+    ax2.set_xticks(x); ax2.set_xticklabels(labels, fontsize=13, color=BROWN)
+    ax2.set_ylim(0, 7.2)
+    ax2.set_ylabel("CPU コア数", color=BROWN)
+    ax2.tick_params(colors=BROWN)
+    ax2.legend(loc="upper right", fontsize=11, facecolor=CREAM, edgecolor=BROWN)
+    fig.text(0.745, 0.015, "ゲームの速さ(FPS)は測っていません。空いた分は YAYA が律速になりました", ha="center", fontsize=10.5, color=GRAY)
+    save(fig, "fig14_rollcall.png")
+
+# ------------------------------------------------------------
+# 15. 延長戦: 名刺を作るのに A3 の台紙を塗っていた(窓 60x36、画用紙 480x252)
+# ------------------------------------------------------------
+def fig_canvas56():
+    fig, ax = plt.subplots(figsize=(13, 5.4))
+    fig.patch.set_facecolor(CREAM)
+    ax.set_facecolor(CREAM)
+    ax.set_xlim(0, 13); ax.set_ylim(0, 5.6); ax.axis("off")
+    s = 0.0125                              # 1px = 0.0125 単位(480px = 6)
+    # 左: 改修前の画用紙 480x252
+    ax.add_patch(Rectangle((0.4, 0.8), 480 * s, 252 * s, fc="#F4C9C9", ec=RED, lw=2.5))
+    ax.add_patch(Rectangle((0.4, 0.8 + (252 - 36) * s), 60 * s, 36 * s, fc=ORANGE, ec=BROWN, lw=1.5))
+    ax.text(0.4 + 480 * s / 2, 0.8 + 252 * s / 2 - 0.1, "毎フレーム、ここを全部塗る\n480 × 252", ha="center", va="center", fontsize=17, color=RED, fontweight="bold")
+    ax.annotate("実際の窓は 60 × 36", xy=(0.4 + 60 * s, 0.8 + (252 - 18) * s), xytext=(0.4 + 60 * s + 0.35, 0.8 + 252 * s + 0.55),
+                fontsize=12, color=BROWN, arrowprops=dict(arrowstyle="->", color=BROWN))
+    ax.text(0.4 + 480 * s / 2, 0.35, "改修前: 窓の大きさは名刺なのに、台紙は A3", ha="center", fontsize=13, color=RED, fontweight="bold")
+    # 右: 改修後
+    rx = 8.2
+    ax.add_patch(Rectangle((rx, 0.8 + (252 - 36) * s), 60 * s, 36 * s, fc=ORANGE, ec=BROWN, lw=1.5))
+    ax.text(rx + 60 * s + 0.2, 0.8 + (252 - 18) * s, "← 60 × 36。ここだけ塗る", va="center", fontsize=13, color=GREEN, fontweight="bold")
+    ax.text(rx + 0.0, 3.0, "面積 56 分の 1", fontsize=30, color=GREEN, fontweight="bold")
+    ax.text(rx, 1.55, "CPU 1.443 → 1.395 コア\nメモリ 1,081 → 961MB\n(メモリが減った理由は確かめていません)", fontsize=12, color=BROWN, linespacing=1.6)
+    ax.text(rx + 2.2, 0.35, "改修後: 台紙も名刺の大きさに合わせる", ha="center", fontsize=13, color=GREEN, fontweight="bold")
+    save(fig, "fig15_canvas56.png")
+
+# ------------------------------------------------------------
+# 16. 延長戦: 第 9 章「見逃した怪物たち」その後
+# ------------------------------------------------------------
+def fig_overtime_board():
+    # (項目, 当時の扱い, 結末, 補足, 判子, 判子の色)
+    G = "#FF5A5A"; Y = "#F2C94C"; B = "#7FB5FF"; P = "#C9A0FF"
+    rows = [
+        ("アニメの管理票を毎回全部点呼", "見送り", "手を挙げた人の名簿だけ呼ぶ", "全体 5.9 → 1.6 コア", "回収", G),
+        ("毎フレーム、台紙を全面塗りつぶす", "見送り", "台紙を窓の大きさに合わせる", "塗る面積 56 分の 1", "回収", G),
+        ("キャラ窓ごとの大きなキャンバス", "放置", "なぜか約 120MB 減った", "減った理由は未確認", "謎", Y),
+        ("タグ除去の正規表現(ゴースト側)", "宿題", "作者さんが提出", "伺かDOOM ver1.1", "回収", G),
+        ("embed の膨張(ゴースト側)", "宿題", "作者さんが提出", "伺かDOOM ver1.1", "回収", G),
+        ("YAYA の辞書のメモリ", "未着手", "205MB → 76MB(yaya.exe 単体)", "同梱 yaya.dll は Tc608-8 のまま", "宿題", B),
+        ("読み込み途中のメモリの山(約 230MB)", "放置", "放置のまま", "手を付けていません", "据置", P),
+        ("全部まとめての測り直し", "未実施", "実施(条件が違うので参考値)", "tiles 1.74→1.54 コア", "回収", G),
+    ]
+    W, H = 1300, 130 + 66 * len(rows) + 56
+    im = Image.new("RGB", (W, H), DARK)
+    d = ImageDraw.Draw(im)
+    d.text((30, 20), "第 9 章「見逃した怪物たち」その後", fill=GOLD, font=pil_font(34, True))
+    d.text((30, 70), "延長戦で、表のほぼ全部に判子が押されましたわ(押されていない行もあります)", fill="#E8D8C0", font=pil_font(19))
+    for i, (a_, st, b_, note, stamp, col) in enumerate(rows):
+        y = 118 + i * 66
+        d.rounded_rectangle([20, y, W - 20, y + 58], 10, fill="#3A2420", outline=GOLD, width=2)
+        d.text((40, y + 15), a_, fill="white", font=pil_font(21))
+        d.text((430, y + 17), st, fill="#FF8A8A", font=pil_font(17, True))
+        d.text((520, y + 13), "→ " + b_, fill="#9BE39B", font=pil_font(21, True))
+        d.text((985, y + 19), note, fill=GOLD, font=pil_font(15))
+        cx = W - 62
+        d.ellipse([cx - 30, y + 2, cx + 30, y + 56], outline=col, width=3)
+        d.text((cx - 18, y + 15), stamp, fill=col, font=pil_font(18, True))
+    d.text((30, H - 40), "ただし、ゲームの速さ(FPS)を測ったのは作者さんだけで、わたくしは測っていませんの", fill=GRAY, font=pil_font(16))
+    im.save(os.path.join(OUT, "fig16_overtime_board.png"))
+    print("wrote fig16")
+
 if __name__ == "__main__":
+    import sys
     os.makedirs(OUT, exist_ok=True)
+    if "extra" in sys.argv[1:]:
+        # 延長戦の図だけ作る(ほかの図は、伺かDOOM が ver1.1 になった今の素材からは作り直さない)
+        fig_rollcall(); fig_canvas56(); fig_overtime_board()
+        raise SystemExit
     fig_tiles(); fig_scale(); fig_kitchen(); fig_share(); fig_lookup(); fig_embed()
     fig_speedups(); fig_scalesurface(); fig_debounce(); fig_timeline(); fig_scoreboard()
     fig_suspects(); faces(); doom_strip()
