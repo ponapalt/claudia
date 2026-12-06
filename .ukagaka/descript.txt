@@ -8,5 +8,5 @@ has_terms,0
 homeurl,https://ponadocs.shillest.net/claudia/
 craftman,ponapalt&claudia
 craftmanurl,https://ponadocs.shillest.net/claudia/
-languages,ja
+languages,Japanese
 tags,all-ages,original,female,male,comedy,work-support,timer,悪役令嬢,Claude Code
