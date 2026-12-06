@@ -1,0 +1,135 @@
+/* 紹介ページ(site/index.html)と同じ配色・書体。記事用に組み直したもの */
+:root {
+  --paper: #FAF5EA; --paper-deep: #F0E4CE; --edge: #E3D2B3;
+  --ink: #3A2419; --ink-soft: #6B4E3D; --ink-faint: #8A7560;
+  --accent: #B4532F; --accent-ink: #8C3B1F; --on-accent: #FAF5EA;
+  --rule: #B98D4A; --seal: #6D1F2C; --hell: #B3121B;
+  --butler-paper: #EEF2FA; --butler-ink: #22263A; --butler-line: #A9B1C4;
+  --font-voice: "BIZ UDPMincho", "BIZ UD明朝 Medium", serif;
+  --font-title: "Shippori Mincho B1", "Yu Mincho", serif;
+  --font-latin: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+  --font-ledger: "BIZ UDPGothic", "BIZ UDPゴシック", sans-serif;
+  --shadow: 0 1px 2px rgba(58,36,25,.12), 0 8px 24px rgba(58,36,25,.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1F1218; --paper-deep: #2E1A22; --edge: #4A2E36;
+    --ink: #F3E6D0; --ink-soft: #B8A48C; --ink-faint: #8C7A6A;
+    --accent: #C9A15E; --accent-ink: #D98A63; --on-accent: #1F1218;
+    --rule: #C9A15E; --seal: #D98B97; --hell: #E2505A;
+    --butler-paper: #262A3B; --butler-ink: #EEF2FA; --butler-line: #A9B1C4;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  background: linear-gradient(to bottom, var(--paper), var(--paper-deep)) fixed; background-color: var(--paper);
+  font-family: var(--font-voice); font-size: 17px; line-height: 1.95; letter-spacing: .02em;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent-ink); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+.latin { font-family: var(--font-latin); font-style: italic; font-weight: 500; letter-spacing: .06em; }
+h1, h2, h3 { font-family: var(--font-title); font-weight: 800; line-height: 1.45; letter-spacing: .1em; margin: 0; }
+h3 { font-size: 21px; font-weight: 600; margin: 36px 0 8px; }
+h3::before { content: "◆"; color: var(--rule); font-size: .6em; vertical-align: .25em; margin-right: .5em; }
+p { margin: 0 0 18px; }
+strong { color: var(--accent-ink); background: linear-gradient(transparent 62%, rgba(227,179,65,.35) 62%); }
+
+/* ---- 冒頭の大きな絵 ---- */
+.hero-banner { position: relative; max-height: 78vh; overflow: hidden; background: #1E1414; }
+.hero-banner img { width: 100%; object-fit: cover; }
+.hero-text {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 80px 32px 28px;
+  background: linear-gradient(to top, rgba(20,8,8,.92), rgba(20,8,8,.55) 55%, transparent);
+  color: #FBEFD9; text-shadow: 0 2px 8px rgba(0,0,0,.6);
+}
+.hero-text .kicker { font-family: var(--font-title); letter-spacing: .4em; font-size: 16px; margin: 0 0 4px; color: #E3B341; }
+.hero-text h1 { font-size: 42px; letter-spacing: .12em; }
+.hero-text h1 small { font-size: .55em; letter-spacing: .1em; }
+.hero-text .latin { margin: 6px 0 0; font-size: 22px; color: #E3C9A0; }
+.crumb { font-family: var(--font-ledger); font-size: 13px; color: var(--ink-soft); margin: 18px 4px 0; }
+
+/* ---- 紙のカード(紹介ページと同じ二重枠) ---- */
+.paper {
+  position: relative; background: var(--paper); border: 2px solid var(--accent);
+  border-radius: 14px; box-shadow: var(--shadow); padding: 48px 56px 32px; margin: 32px 0;
+}
+.paper::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--rule); opacity: .8; border-radius: 9px; pointer-events: none; }
+.corner { position: absolute; width: 5px; height: 5px; background: var(--rule); transform: rotate(45deg); }
+.corner.tl { top: 4px; left: 4px; } .corner.tr { top: 4px; right: 4px; }
+.corner.bl { bottom: 4px; left: 4px; } .corner.br { bottom: 4px; right: 4px; }
+.chapter h2 { font-size: 30px; text-align: center; }
+.chap { display: block; text-align: center; color: var(--ink-soft); font-size: 20px; }
+.divider { display: flex; align-items: center; justify-content: center; gap: 11px; margin: 14px auto 28px; max-width: 320px; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; }
+.divider::before { background: linear-gradient(to right, transparent, var(--rule)); }
+.divider::after { background: linear-gradient(to left, transparent, var(--rule)); }
+.divider i { display: block; background: var(--rule); transform: rotate(45deg); }
+.divider i.s { width: 4px; height: 4px; } .divider i.l { width: 7px; height: 7px; }
+
+/* ---- 引用(SNS の投稿など) ---- */
+blockquote {
+  margin: 0 0 22px; padding: 16px 24px; border-left: 4px solid var(--hell);
+  background: var(--paper-deep); border-radius: 4px 12px 12px 4px; font-family: var(--font-ledger); font-size: 16px;
+}
+blockquote p { margin: 0 0 6px; } blockquote p:last-child { margin: 0; }
+
+/* ---- 図 ---- */
+.fig { margin: 28px -24px; text-align: center; }
+.fig img { margin: 0 auto; border-radius: 10px; box-shadow: var(--shadow); background: #FFF6E6; }
+.fig figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; font-family: var(--font-ledger); }
+
+/* ---- 吹き出し ---- */
+.talk { display: flex; align-items: flex-start; gap: 14px; margin: 26px 0; }
+.talk .f { flex: 0 0 76px; width: 76px; border-radius: 50%; }
+.talk .b {
+  position: relative; flex: 1 1 auto; min-width: 0; background: var(--paper-deep);
+  border: 1px solid var(--rule); border-radius: 14px; padding: 14px 20px;
+}
+.talk .b::before {
+  content: ""; position: absolute; left: -9px; top: 26px; width: 16px; height: 16px;
+  background: var(--paper-deep); border-left: 1px solid var(--rule); border-bottom: 1px solid var(--rule); transform: rotate(45deg);
+}
+.talk .b p { margin: 0 0 8px; } .talk .b p:last-child { margin: 0; }
+.talk.anthony .b, .talk.anthony .b::before { background: var(--butler-paper); color: var(--butler-ink); border-color: var(--butler-line); }
+
+/* ---- 表・箇条書き・コード ---- */
+table { width: 100%; border-collapse: collapse; margin: 0 0 22px; font-family: var(--font-ledger); font-size: 15px; line-height: 1.7; }
+th, td { border-bottom: 1px solid var(--edge); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { color: var(--ink-soft); border-bottom: 2px solid var(--rule); }
+ul, ol { margin: 0 0 20px; padding-left: 1.4em; }
+li { margin: 4px 0; }
+code { font-family: Consolas, var(--font-ledger); background: var(--paper-deep); padding: 1px 6px; border-radius: 4px; font-size: .88em; overflow-wrap: anywhere; }
+.paper, .talk .b, td, li, p { overflow-wrap: anywhere; }
+.wrap, .paper { min-width: 0; }
+details { margin: 24px 0; }
+summary { cursor: pointer; color: var(--accent-ink); }
+
+/* ---- 目次 ---- */
+.toc { margin: 32px auto 8px; max-width: 560px; border-top: 1px solid var(--rule); padding-top: 16px; }
+.toc-title { text-align: center; font-size: 22px; color: var(--ink-soft); margin: 0 0 8px; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li { margin: 2px 0; }
+.toc a { display: flex; gap: 14px; text-decoration: none; color: var(--ink); padding: 4px 8px; border-radius: 4px; }
+.toc a:hover { background: var(--paper-deep); }
+.toc .n { font-family: var(--font-latin); font-style: italic; color: var(--accent); min-width: 1.6em; text-align: right; }
+
+.credit { font-size: 15px; }
+footer { text-align: center; padding: 32px 16px 64px; font-size: 13px; color: var(--ink-soft); font-family: var(--font-ledger); }
+footer p { margin: 4px 0; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .paper { padding: 32px 20px 20px; }
+  .paper::before, .corner { display: none; }
+  .hero-text { padding: 40px 16px 16px; }
+  .hero-text h1 { font-size: 24px; }
+  .hero-text .latin { font-size: 16px; }
+  .chapter h2 { font-size: 22px; }
+  .fig { margin: 20px -8px; }
+  .talk .f { flex-basis: 52px; width: 52px; }
+  table { font-size: 13px; }
+}
