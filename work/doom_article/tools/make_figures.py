@@ -392,6 +392,30 @@ def faces():
         out.save(os.path.join(OUT, "face_%s.png" % name))
     print("wrote faces")
 
+PONA = r"D:\seibihan\housekeeper\couperin\ponapalt\shell\master"  # ぽなさんの立ち絵(リポジトリの外。(0,0) のマゼンタが透過色)
+
+def pona_face():
+    # ぽなさんの立ち絵(ご本人の許可を得て使用)から、顔アイコンを作る。0 = 素、3 = 困惑
+    for name, n in {"pona_normal": 0, "pona_trouble": 3}.items():
+        rgb = Image.open(os.path.join(PONA, "surface%d.png" % n)).convert("RGB")
+        key = rgb.getpixel((0, 0))
+        im = rgb.convert("RGBA")
+        px = im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                if px[x, y][:3] == key:
+                    px[x, y] = (0, 0, 0, 0)
+        face = im.crop((70, 28, 230, 188)).resize((140, 140), Image.LANCZOS)
+        bg = Image.new("RGBA", face.size, (255, 246, 230, 255))
+        bg.alpha_composite(face)
+        mask = Image.new("L", face.size, 0)
+        ImageDraw.Draw(mask).ellipse([0, 0, 139, 139], fill=255)
+        out = Image.new("RGBA", face.size, (0, 0, 0, 0))
+        out.paste(bg, (0, 0), mask)
+        ImageDraw.Draw(out).ellipse([1, 1, 138, 138], outline=(217, 119, 43, 255), width=4)
+        out.save(os.path.join(OUT, "face_%s.png" % name))
+    print("wrote pona faces")
+
 # ------------------------------------------------------------
 # ゴーストの素材(表情・数字)を並べた飾り
 # ------------------------------------------------------------
@@ -522,6 +546,9 @@ def fig_overtime_board():
 if __name__ == "__main__":
     import sys
     os.makedirs(OUT, exist_ok=True)
+    if "pona" in sys.argv[1:]:
+        pona_face()
+        raise SystemExit
     if "extra" in sys.argv[1:]:
         # 延長戦の図だけ作る(ほかの図は、伺かDOOM が ver1.1 になった今の素材からは作り直さない)
         fig_rollcall(); fig_canvas56(); fig_overtime_board()

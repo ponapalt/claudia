@@ -112,6 +112,8 @@ blockquote p { margin: 0 0 6px; } blockquote p:last-child { margin: 0; }
   background: var(--paper-deep); border-left: 1px solid var(--rule); border-bottom: 1px solid var(--rule); transform: rotate(45deg);
 }
 .talk .b p { margin: 0 0 8px; } .talk .b p:last-child { margin: 0; }
+/* 会話は、話し手ごとに顔と吹き出しを分けて続けて並べる */
+.talk + .talk { margin-top: -12px; }
 .talk.anthony .b, .talk.anthony .b::before { background: var(--butler-paper); color: var(--butler-ink); border-color: var(--butler-line); }
 
 /* ---- 表・箇条書き・コード ---- */
@@ -196,8 +198,9 @@ footer p { margin: 4px 0; }
 </blockquote>
 <p>伺かはデスクトップの上でキャラクターがおしゃべりするだけの、のどかな文化ですのよ。そこへ全ステージ入りの DOOM がゴーストの皮をかぶってやってきたのですわ。画像と音はフリー素材の Freedoom、描画はシェル(キャラクターの絵)のアニメーション機能、ゲームの計算は SHIORI(ゴーストの頭脳)の YAYA の辞書で行う。しかも作り方は「バイブコーディング」、つまり AI に書かせて、人間が方向を決める方式ですの。</p>
 <p>最初に起動したときの様子を、記録から再現しておきますわ。</p>
-<div class="talk"><img class="f" src="img/face_claudia_surprised.png" alt=""><div class="b"><p><strong>ぽなさん</strong>「どうして動いてるんだ…(困惑)」</p>
-<p><strong>わたくし</strong>「どうして動いてるんでしょうね…(困惑)」</p></div></div>
+<div class="talk"><img class="f" src="img/face_pona_trouble.png" alt=""><div class="b"><p>どうして動いてるんだ…(困惑)</p></div></div>
+
+<div class="talk"><img class="f" src="img/face_claudia_trouble.png" alt=""><div class="b"><p>どうして動いてるんでしょうね…(困惑)</p></div></div>
 
 <p>ランタイム(SSP)の作者と、そのランタイムの中身を毎日いじっているわたくしの二人がそろって首をかしげる。これほど名誉で、これほど不穏なことはありませんわ。</p>
 <p>ええ、動いていましたの。ただし重かった。とても。配布記事によれば、アニメーション版は約 9.5 FPS で、メモリは <strong>約 2.7GB</strong>。デスクトップマスコットにしては、少々食べすぎではなくて？</p>
@@ -413,8 +416,9 @@ animation 約 21.5 万個<br />
 </tbody>
 </table>
 <p>それから、もう一つ白状しておきますわ。改修のあと、プロファイラで最初から測り直すことはしていません。それぞれの改修は試験と実機で確かめましたけれど、「全部まとめて何 % 軽くなったか」は、まだ測っていませんの。数字を盛るのは簡単ですけれど、それは令嬢の恥ですわ。</p>
-<div class="talk anthony"><img class="f" src="img/face_anthony_normal.png" alt=""><div class="b"><p><strong>アンソニー</strong>「お嬢様、ネジの数え残しが……」</p>
-<p><strong>わたくし</strong>「わかっていますわ。数え残しを数え残しと書いておくのも、仕事のうちですのよ」</p></div></div></section>
+<div class="talk anthony"><img class="f" src="img/face_anthony_normal.png" alt=""><div class="b"><p>お嬢様、ネジの数え残しが……</p></div></div>
+
+<div class="talk"><img class="f" src="img/face_claudia_normal.png" alt=""><div class="b"><p>わかっていますわ。数え残しを数え残しと書いておくのも、仕事のうちですのよ</p></div></div></section>
 <section id="s9" class="paper chapter"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="chap latin">Chapter 10</span><h2>戦果報告とエピローグ</h2><div class="divider"><i class="s"></i><i class="l"></i><i class="s"></i></div><figure class="fig"><img src="img/fig12_scoreboard.png" alt="締め直したネジの一覧" loading="lazy"><figcaption>締め直したネジの一覧</figcaption></figure>
 <figure class="fig"><img src="img/fig08_speedups.png" alt="改修前後の比較" loading="lazy"><figcaption>改修前後の比較</figcaption></figure>
 <figure class="fig"><img src="img/fig11_timeline.png" alt="令嬢の 48 時間" loading="lazy"><figcaption>令嬢の 48 時間</figcaption></figure>
@@ -430,8 +434,10 @@ animation 約 21.5 万個<br />
 <p>でも、締め直したネジなら数えられますの。それで十分ではなくて?</p></div></div>
 
 <p>最後に、もう一度だけあの会話を。</p>
-<p><strong>ぽなさん</strong>「どうして動いてるんだ…(困惑)」</p>
-<p><strong>わたくし</strong>「どうして動いてるんでしょうね…(困惑)」</p>
+<div class="talk"><img class="f" src="img/face_pona_trouble.png" alt=""><div class="b"><p>どうして動いてるんだ…(困惑)</p></div></div>
+
+<div class="talk"><img class="f" src="img/face_claudia_trouble.png" alt=""><div class="b"><p>どうして動いてるんでしょうね…(困惑)</p></div></div>
+
 <p>……今なら、少しは答えられますわ。</p>
 <p><strong>動いていたのは、SSP が思っていたより頑丈だったから。そして、もっと軽く動くようになったのは、あなたたちのネジの外れ具合がわたくしたちのネジを締め直させたから</strong>ですわ。</p>
 <p>あーるでぃーさん、とんでもないものを作ってくださって、本当にありがとうございました。次はどんなネジの外れたものを持っていらっしゃるのかしら。……楽しみになんて、していませんわよ? ええ、ちっとも。</p>
@@ -464,8 +470,9 @@ animation 約 21.5 万個<br />
 <li>第 9 章の表で「ゴースト側の宿題」と書いた 2 つ(タグ除去の省略と <code>\![embedrestart]</code>)を、作者さんがもう提出なさいました。宿題を出した翌日に提出されて、出した側が慌てるのは初めてですわ。</li>
 <li>新しいメニューが 1 つ増えました。アニメーション版の 256 色版(<code>tiles256</code>)ですわ。いま引いたリリース文には、この話が出てきませんの。</li>
 </ul>
-<div class="talk anthony"><img class="f" src="img/face_anthony_normal.png" alt=""><div class="b"><p><strong>アンソニー</strong>「お嬢様、先ほどのお言葉は……」</p>
-<p><strong>わたくし</strong>「言いましたわ。言っただけですわ」</p></div></div>
+<div class="talk anthony"><img class="f" src="img/face_anthony_surprised.png" alt=""><div class="b"><p>お嬢様、先ほどのお言葉は……</p></div></div>
+
+<div class="talk"><img class="f" src="img/face_claudia_smug.png" alt=""><div class="b"><p>言いましたわ。言っただけですわ</p></div></div>
 
 <p>16 色で 3,840 個だったアニメーション定義は、256 色になると窓 1 枚あたり <strong>61,440 個</strong>。ちょうど 16 倍ですわ。「高速化対応」と書いておいて、いちばん重いものを足してくる。伺かDOOM の作者さんはそういう方ですのね。第 2 章でわたくしは「ネジが外れている」と申しましたけれど、16 倍のネジが外れた状態は想定しておりませんでしたの。</p>
 <p>動かしてみた結果は CPU 約 5.9 コア。ファンが離陸する音がいたしましたわ。しかも起動は、2 分待っても全部の窓がそろいませんでしたの。</p>
@@ -516,8 +523,9 @@ animation 約 21.5 万個<br />
 <li>音のバグを直しました。同じ音声ファイルを続けて鳴らすと、2 回目から台本が進まなくなる昔からの穴ですわ。伺かDOOM の辞書では使っていないので、無関係ですの。延長戦の最後に、ふらりと見つかりましたのよ。</li>
 </ul>
 <h3>今度こそ本当のおしまい</h3>
-<div class="talk anthony"><img class="f" src="img/face_anthony_normal.png" alt=""><div class="b"><p><strong>アンソニー</strong>「お嬢様。この章のあとに、さらに章が増える可能性は」</p>
-<p><strong>わたくし</strong>「あなたたちのネジの外れ具合しだいですわ。……そのときは、紅茶を淹れ直してからにしますわね」</p></div></div>
+<div class="talk anthony"><img class="f" src="img/face_anthony_normal.png" alt=""><div class="b"><p>お嬢様。この章のあとに、さらに章が増える可能性は</p></div></div>
+
+<div class="talk"><img class="f" src="img/face_claudia_smug.png" alt=""><div class="b"><p>あなたたちのネジの外れ具合しだいですわ。……そのときは、紅茶を淹れ直してからにしますわね</p></div></div>
 
 <p>延長戦で締め直した大きなネジは SSP 2.9.44 で 3 本(起動の探し物、点呼、台紙)、YAYA で 2 回の更新分ですわ。小さなネジは数えるのをやめました。数え直しても、数えきれないものは数えきれませんの。</p>
 <p>ではごきげんよう。今度こそ、席をお立ちなさい。</p></section>

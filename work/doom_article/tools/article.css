@@ -94,6 +94,8 @@ blockquote p { margin: 0 0 6px; } blockquote p:last-child { margin: 0; }
   background: var(--paper-deep); border-left: 1px solid var(--rule); border-bottom: 1px solid var(--rule); transform: rotate(45deg);
 }
 .talk .b p { margin: 0 0 8px; } .talk .b p:last-child { margin: 0; }
+/* 会話は、話し手ごとに顔と吹き出しを分けて続けて並べる */
+.talk + .talk { margin-top: -12px; }
 .talk.anthony .b, .talk.anthony .b::before { background: var(--butler-paper); color: var(--butler-ink); border-color: var(--butler-line); }
 
 /* ---- 表・箇条書き・コード ---- */

@@ -47,12 +47,18 @@
 最初に起動したときの様子を、記録から再現しておきますわ。
 
 <table><tr>
-<td width="80"><img src="img/face_claudia_surprised.png" width="72"></td>
+<td width="80"><img src="img/face_pona_trouble.png" width="72"></td>
 <td>
 
-**ぽなさん**「どうして動いてるんだ…(困惑)」
+どうして動いてるんだ…(困惑)
 
-**わたくし**「どうして動いてるんでしょうね…(困惑)」
+</td></tr></table>
+
+<table><tr>
+<td width="80"><img src="img/face_claudia_trouble.png" width="72"></td>
+<td>
+
+どうして動いてるんでしょうね…(困惑)
 
 </td></tr></table>
 
@@ -354,9 +360,15 @@ SSP のヘッダ(設計図の共通部分)を変えたら、全部を組み直�
 <td width="80"><img src="img/face_anthony_normal.png" width="72"></td>
 <td>
 
-**アンソニー**「お嬢様、ネジの数え残しが……」
+お嬢様、ネジの数え残しが……
 
-**わたくし**「わかっていますわ。数え残しを数え残しと書いておくのも、仕事のうちですのよ」
+</td></tr></table>
+
+<table><tr>
+<td width="80"><img src="img/face_claudia_normal.png" width="72"></td>
+<td>
+
+わかっていますわ。数え残しを数え残しと書いておくのも、仕事のうちですのよ
 
 </td></tr></table>
 
@@ -392,9 +404,21 @@ SSP のヘッダ(設計図の共通部分)を変えたら、全部を組み直�
 
 最後に、もう一度だけあの会話を。
 
-**ぽなさん**「どうして動いてるんだ…(困惑)」
+<table><tr>
+<td width="80"><img src="img/face_pona_trouble.png" width="72"></td>
+<td>
 
-**わたくし**「どうして動いてるんでしょうね…(困惑)」
+どうして動いてるんだ…(困惑)
+
+</td></tr></table>
+
+<table><tr>
+<td width="80"><img src="img/face_claudia_trouble.png" width="72"></td>
+<td>
+
+どうして動いてるんでしょうね…(困惑)
+
+</td></tr></table>
 
 ……今なら、少しは答えられますわ。
 
@@ -450,12 +474,18 @@ SSP のヘッダ(設計図の共通部分)を変えたら、全部を組み直�
 - 新しいメニューが 1 つ増えました。アニメーション版の 256 色版(`tiles256`)ですわ。いま引いたリリース文には、この話が出てきませんの。
 
 <table><tr>
-<td width="80"><img src="img/face_anthony_normal.png" width="72"></td>
+<td width="80"><img src="img/face_anthony_surprised.png" width="72"></td>
 <td>
 
-**アンソニー**「お嬢様、先ほどのお言葉は……」
+お嬢様、先ほどのお言葉は……
 
-**わたくし**「言いましたわ。言っただけですわ」
+</td></tr></table>
+
+<table><tr>
+<td width="80"><img src="img/face_claudia_smug.png" width="72"></td>
+<td>
+
+言いましたわ。言っただけですわ
 
 </td></tr></table>
 
@@ -562,9 +592,15 @@ Tc608-10(12 月 6 日)では、その共有の請求書が届きました。複�
 <td width="80"><img src="img/face_anthony_normal.png" width="72"></td>
 <td>
 
-**アンソニー**「お嬢様。この章のあとに、さらに章が増える可能性は」
+お嬢様。この章のあとに、さらに章が増える可能性は
 
-**わたくし**「あなたたちのネジの外れ具合しだいですわ。……そのときは、紅茶を淹れ直してからにしますわね」
+</td></tr></table>
+
+<table><tr>
+<td width="80"><img src="img/face_claudia_smug.png" width="72"></td>
+<td>
+
+あなたたちのネジの外れ具合しだいですわ。……そのときは、紅茶を淹れ直してからにしますわね
 
 </td></tr></table>
 
