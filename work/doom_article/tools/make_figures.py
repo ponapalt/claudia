@@ -543,11 +543,159 @@ def fig_overtime_board():
     im.save(os.path.join(OUT, "fig16_overtime_board.png"))
     print("wrote fig16")
 
+# ------------------------------------------------------------
+# 17. 延長戦 2: 無料の昼食の献立表
+# ------------------------------------------------------------
+def fig_lunch_menu():
+    rows = [
+        ("一皿目", "本編", "SSP 2.9.42〜43\nYAYA Tc608-7・8", "ver1.1",
+         "yaya.dll と SSP の差し替え\n＋ 宿題 2 つを作者さんが提出", "平均 FPS +27.6%〜+39.2%\n(作者さんの測定)"),
+        ("二皿目", "延長戦", "SSP 2.9.44\nYAYA Tc608-9・10", "ver1.2",
+         "yaya.dll を差し替えただけ", "10.08 → 12.29 FPS\nCPU 7.93 → 1.39 コア\n(作者さんの測定。SSP も同時に更新)"),
+        ("三皿目", "延長戦 2", "YAYA Tc608-11", "まだ",
+         "yaya.dll を差し替えるだけの\nはず(まだ配られていません)", "計算 98 → 25ms\n(yaya.exe 単体の実測)"),
+    ]
+    W, H = 1400, 150 + 150 * len(rows) + 60
+    im = Image.new("RGB", (W, H), DARK)
+    d = ImageDraw.Draw(im)
+    d.text((30, 18), "もう終わったはずの、無料の昼食", fill=GOLD, font=pil_font(36, True))
+    d.text((30, 70), "クローディア嬢が、ゴースト達限定でまだ振る舞っていますの(数え方はぽなさん流)", fill="#E8D8C0", font=pil_font(19))
+    heads = [(40, "皿"), (230, "中身(更新したもの)"), (520, "配られた版"), (680, "ゴースト側の手間"), (1000, "結果")]
+    for x, t in heads:
+        d.text((x, 112), t, fill=GRAY, font=pil_font(17, True))
+    for i, (dish, ep, what, ver, effort, res) in enumerate(rows):
+        y = 146 + i * 150
+        last = (i == len(rows) - 1)
+        d.rounded_rectangle([20, y, W - 20, y + 138], 12, fill="#3A2420", outline=(ORANGE if last else GOLD), width=(4 if last else 2))
+        d.text((40, y + 22), dish, fill="white", font=pil_font(30, True))
+        d.text((40, y + 74), ep, fill=GOLD, font=pil_font(21))
+        d.multiline_text((230, y + 30), what, fill="white", font=pil_font(21), spacing=8)
+        d.text((520, y + 46), ver, fill=("#FF9B6B" if last else "#9BE39B"), font=pil_font(28, True))
+        d.multiline_text((680, y + 30), effort, fill="white", font=pil_font(19), spacing=8)
+        d.multiline_text((1000, y + 26), res, fill=GOLD, font=pil_font(19), spacing=8)
+    d.text((30, H - 42), "ver1.2 の nar に入っている yaya.dll は Tc608-10 です。Tc608-11 の恩恵は、配られるまで利用者には届きません", fill=GRAY, font=pil_font(16))
+    im.save(os.path.join(OUT, "fig17_lunch_menu.png"))
+    print("wrote fig17")
+
+# ------------------------------------------------------------
+# 18. 延長戦 2: 配列の要素を読むたびに「閲覧申込書」を書いていた
+# ------------------------------------------------------------
+def fig_slip():
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.8))
+    fig.patch.set_facecolor(CREAM)
+    for ax in axes:
+        ax.set_xlim(0, 10); ax.set_ylim(0, 8); ax.axis("off"); ax.set_facecolor(CREAM)
+        # 本棚(書庫の棚)
+        for k in range(5):
+            ax.add_patch(Rectangle((0.5 + k * 1.1, 5.2), 0.9, 1.7, fc=GOLD if k != 2 else ORANGE, ec=BROWN, lw=1.5))
+        ax.text(3.0, 7.25, "配列(本棚)", ha="center", fontsize=13, color=BROWN, fontweight="bold")
+        ax.text(2.75, 4.7, "↑ 3 番目の 1 冊がほしい", ha="center", fontsize=11, color=BROWN)
+    # 左: 改修前
+    ax = axes[0]
+    ax.set_title("改修前: 1 冊取るたびに申込書を書く", fontsize=15, color=RED, fontweight="bold")
+    ax.add_patch(FancyBboxPatch((0.6, 2.2), 3.4, 1.7, boxstyle="round,pad=0.05", fc="#FFFFFF", ec=RED, lw=2))
+    ax.text(2.3, 3.3, "閲覧申込書(新品)", ha="center", fontsize=12, color=RED, fontweight="bold")
+    ax.text(2.3, 2.6, "[ 3 番目 , 区切り文字 ]", ha="center", fontsize=11, color=BROWN)
+    ax.annotate("", xy=(5.6, 3.05), xytext=(4.1, 3.05), arrowprops=dict(arrowstyle="->", color=BROWN, lw=2))
+    ax.add_patch(Rectangle((5.7, 2.2), 1.7, 1.7, fc="#E6D2B8", ec=BROWN, lw=1.5))
+    ax.text(6.55, 3.05, "受付", ha="center", va="center", fontsize=13, color=BROWN)
+    ax.annotate("", xy=(8.7, 1.5), xytext=(7.5, 2.6), arrowprops=dict(arrowstyle="->", color=GRAY, lw=2))
+    ax.text(8.85, 0.9, "すぐ捨てる", ha="center", fontsize=12, color=GRAY)
+    ax.text(5.0, 0.35, "これを 1 フレームに何十万回も", ha="center", fontsize=13, color=RED, fontweight="bold")
+    # 右: 改修後
+    ax = axes[1]
+    ax.set_title("改修後: 棚を指さして、そのまま取る", fontsize=15, color=GREEN, fontweight="bold")
+    ax.annotate("", xy=(3.0, 5.15), xytext=(3.0, 3.2), arrowprops=dict(arrowstyle="->", color=GREEN, lw=3))
+    ax.text(3.0, 2.7, "3 番目! (整数ならこれで足りる)", ha="center", fontsize=13, color=GREEN, fontweight="bold")
+    ax.text(5.0, 1.2, "申込書は、複雑な指定のときだけ", ha="center", fontsize=13, color=BROWN)
+    ax.text(5.0, 0.35, "整数で 1 冊取るだけなら、紙は 1 枚も使わない", ha="center", fontsize=13, color=GREEN, fontweight="bold")
+    save(fig, "fig18_slip.png")
+
+# ------------------------------------------------------------
+# 19. 延長戦 2: 1 フレームの計算時間と、SSP 上のワーカーの速さ
+# ------------------------------------------------------------
+def fig_frame_budget():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 5.6), gridspec_kw={"width_ratios": [1.15, 1]})
+    fig.patch.set_facecolor(CREAM)
+    style(a1, "1 フレームの計算(yaya.exe 単体、ms)")
+    labels = ["全体", "3D 描画\n(render)", "文字列の組み立て\n(build)"]
+    before = [98, 75, 21]
+    after = [25, 21, 6]
+    x = np.arange(3)
+    a1.bar(x - 0.19, before, 0.36, color=RED, edgecolor=BROWN, label="Tc608-10 まで")
+    a1.bar(x + 0.19, after, 0.36, color=GREEN, edgecolor=BROWN, label="Tc608-11")
+    for i in range(3):
+        a1.text(x[i] - 0.19, before[i] + 2, "約 %d" % before[i], ha="center", fontsize=12, color=BROWN)
+        a1.text(x[i] + 0.19, after[i] + 2, "約 %d" % after[i], ha="center", fontsize=12, color=BROWN)
+    a1.set_xticks(x); a1.set_xticklabels(labels, fontsize=12, color=BROWN)
+    a1.set_ylim(0, 115); a1.tick_params(colors=BROWN)
+    a1.legend(loc="upper right", fontsize=11, facecolor=CREAM, edgecolor=BROWN)
+    a1.text(1.0, -26, "内訳の合計が全体にぴったり合わないのは、時計が約 15.6ms 刻みでゆらぐためです", ha="center", fontsize=10, color=GRAY)
+
+    style(a2, "SSP 上の、ワーカーが絵を作る速さ(回/秒)")
+    lab2 = ["tiles 方式", "balloon 方式"]
+    b2 = [9.3, 8.4]
+    n2 = [32.9, 31.3]
+    x2 = np.arange(2)
+    a2.bar(x2 - 0.19, b2, 0.36, color=RED, edgecolor=BROWN, label="Tc608-8 のころ")
+    a2.bar(x2 + 0.19, n2, 0.36, color=GREEN, edgecolor=BROWN, label="Tc608-11")
+    for i in range(2):
+        a2.text(x2[i] - 0.19, b2[i] + 0.8, "%.1f" % b2[i], ha="center", fontsize=12, color=BROWN)
+        a2.text(x2[i] + 0.19, n2[i] + 0.8, "%.1f" % n2[i], ha="center", fontsize=12, color=BROWN)
+    a2.axhline(17.5, xmax=0.69, color=BLUE, ls="--", lw=2)
+    a2.text(1.45, 17.5, "画面に出すのは\n約 17.5 回/秒\n(57ms ごと)", ha="left", va="center", fontsize=10.5, color=BLUE, fontweight="bold")
+    a2.axhline(35, xmax=0.69, color=GRAY, ls=":", lw=2)
+    a2.text(1.45, 35, "原作 DOOM の\n速さ 35 回/秒", ha="left", va="center", fontsize=10.5, color=GRAY)
+    a2.set_xticks(x2); a2.set_xticklabels(lab2, fontsize=12, color=BROWN)
+    a2.set_ylim(0, 46); a2.set_xlim(-0.6, 2.25); a2.tick_params(colors=BROWN)
+    a2.legend(loc="upper left", fontsize=11, facecolor=CREAM, edgecolor=BROWN, ncol=2)
+    a2.text(0.5, -7.5, "青い線より上の分は、作っても画面に出ない(約半分は捨てている見込み)。\n画面に出る回数そのものは、わたくしは測っていません", ha="center", fontsize=10, color=GRAY)
+    save(fig, "fig19_frame_budget.png")
+
+# ------------------------------------------------------------
+# 20. 延長戦 2: 半解像度と、原作解像度の見積もり
+# ------------------------------------------------------------
+def fig_fullres():
+    import numpy as np
+    fig = plt.figure(figsize=(13, 5.8))
+    fig.patch.set_facecolor(CREAM)
+    ax1 = fig.add_axes([0.02, 0.1, 0.27, 0.72])
+    ax1.set_xlim(0, 8); ax1.set_ylim(0, 6); ax1.set_aspect("equal"); ax1.axis("off")
+    for i in range(8):
+        for j in range(6):
+            picked = (i % 2 == 1 and j % 2 == 1)
+            ax1.add_patch(Rectangle((i, 5 - j), 1, 1, fc=ORANGE if picked else "#E6D2B8", ec=BROWN, lw=1))
+    ax1.set_title("いまは 4 画素に 1 画素だけ拾う", fontsize=12, color=BROWN, fontweight="bold")
+    ax1.text(4, -0.7, "橙 = 色を決めるマス(160×84)\n薄い色も、形の計算の座標には入っている(320×168)", ha="center", fontsize=9.5, color=GRAY)
+
+    ax2 = fig.add_axes([0.60, 0.16, 0.37, 0.66])
+    style(ax2, "1 フレームの長さ(ms)")
+    cats = ["320×168\nTc608-8 のころ\n(作者さんが SSP 上で実測)", "320×168\nTc608-11\n(見積もり)", "いまの 160×84\nTc608-11\n(実測)"]
+    ys = [2, 1, 0]
+    ax2.barh(ys[0], 258, color=GRAY, edgecolor=BROWN)
+    ax2.text(264, ys[0], "258ms\n約 4 回/秒", va="center", fontsize=12, color=BROWN)
+    ax2.barh(ys[1], 37, color=GOLD, edgecolor=BROWN, label="計算(実測)")
+    ax2.barh(ys[1], 25, left=37, color=GOLD, edgecolor=BROWN, hatch="//", alpha=0.7, label="組み立てなど(見積もり)")
+    ax2.text(65, ys[1], "約 62ms = 約 16 回/秒", va="center", fontsize=12, color=BROWN, fontweight="bold")
+    ax2.barh(ys[2], 18, color=GREEN, edgecolor=BROWN)
+    ax2.barh(ys[2], 7, left=18, color=GREEN, edgecolor=BROWN, alpha=0.6)
+    ax2.text(28, ys[2], "約 25ms = 約 40 回/秒", va="center", fontsize=12, color=BROWN, fontweight="bold")
+    ax2.set_yticks(ys); ax2.set_yticklabels(cats, fontsize=11, color=BROWN)
+    ax2.set_xlim(0, 400); ax2.tick_params(colors=BROWN)
+    ax2.legend(loc="lower right", fontsize=10.5, facecolor=CREAM, edgecolor=BROWN)
+    fig.text(0.70, 0.015, "「計算」は P_Ticker×2 + R_RenderPlayerView。組み立て(約 25ms)は、いまの約 7ms を、作者さんの測定の約 3.6 倍で換算した見積もり。\nSSP の描画の 4 倍化は含みません", ha="center", fontsize=9.5, color=GRAY)
+    save(fig, "fig20_fullres.png")
+
 if __name__ == "__main__":
     import sys
     os.makedirs(OUT, exist_ok=True)
     if "pona" in sys.argv[1:]:
         pona_face()
+        raise SystemExit
+    if "extra2" in sys.argv[1:]:
+        # 延長戦 2 の図だけ作る
+        fig_lunch_menu(); fig_slip(); fig_frame_budget(); fig_fullres()
         raise SystemExit
     if "extra" in sys.argv[1:]:
         # 延長戦の図だけ作る(ほかの図は、伺かDOOM が ver1.1 になった今の素材からは作り直さない)
