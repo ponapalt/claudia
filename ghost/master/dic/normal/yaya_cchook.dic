@@ -379,7 +379,7 @@ CCH.Ask
 	}
 	_nonce = CCH.NewNonce
 	if _argv[0] == 'install' {
-		_talk  = '\u\s[10]\0\s[0]Claude Code にプラグインを入れて、\w9\n鈴を付けますわ。\w9\nよろしくて？\w8\1あなたの Claude Code の設定に\w9\n書き加えることになります。\w9\n黒い窓が少しのあいだ開きます。'
+		_talk  = '\u\s[10]\0\s[0]Claude Code にプラグインを入れて、\w9\n鈴を付けますわ。\w9\nよろしくて？\w8\1お使いの Claude Code の設定に\w9\n書き加えることになります。\w9\n黒い窓が少しのあいだ開きます。'
 		_talk += '\0\n\n[half]\_q' + MENU.Grid('付ける|OnCCHookRun|install|' + _nonce, 'やめておく|Menu_CCHOOK') + '\_q'
 	}
 	elseif _argv[0] == 'remove' {

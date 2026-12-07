@@ -112,7 +112,7 @@ MouseDoubleClick0Bust
 
 MouseDoubleClick0Fan
 {
-	'\0\s[5]おーっほっほっほ！\w8\1お嬢様、扇はそのために開くものでは‥\w5‥\w5\w8\0\s[8]\n\nそのためのものですわ。\e'
+	'\u\s[10]\0\s[7]扇をつつくなんて、覚悟はよろしくて？\w8\1お嬢様、扇は相手を\w9\nはたくためのものでは‥\w5‥\w5\w8\0\s[8]\n\nそのためのものですわ。\e'
 }
 
 MouseDoubleClick0Skirt
