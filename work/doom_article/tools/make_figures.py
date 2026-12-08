@@ -392,6 +392,21 @@ def faces():
         out.save(os.path.join(OUT, "face_%s.png" % name))
     print("wrote faces")
 
+def face_from_png(name, path):
+    """画像を持たない表情(surfaces.txt で合成するもの。3・6 など)の顔アイコン。
+    scripts/dump-surface.ps1 -Surface 3 で SSP に合成させた PNG(333x500)を path に渡す。切り抜きは faces() と同じ。"""
+    im = Image.open(path).convert("RGBA")
+    face = im.crop((70, 10, 270, 210)).resize((140, 140), Image.LANCZOS)
+    bg = Image.new("RGBA", face.size, (255, 246, 230, 255))
+    bg.alpha_composite(face)
+    mask = Image.new("L", face.size, 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, 139, 139], fill=255)
+    out = Image.new("RGBA", face.size, (0, 0, 0, 0))
+    out.paste(bg, (0, 0), mask)
+    ImageDraw.Draw(out).ellipse([1, 1, 138, 138], outline=(217, 119, 43, 255), width=4)
+    out.save(os.path.join(OUT, "face_%s.png" % name))
+    print("wrote face_%s.png" % name)
+
 PONA = r"D:\seibihan\housekeeper\couperin\ponapalt\shell\master"  # ぽなさんの立ち絵(リポジトリの外。(0,0) のマゼンタが透過色)
 
 def pona_face():
@@ -687,11 +702,304 @@ def fig_fullres():
     fig.text(0.70, 0.015, "「計算」は P_Ticker×2 + R_RenderPlayerView。組み立て(約 25ms)は、いまの約 7ms を、作者さんの測定の約 3.6 倍で換算した見積もり。\nSSP の描画の 4 倍化は含みません", ha="center", fontsize=9.5, color=GRAY)
     save(fig, "fig20_fullres.png")
 
+# ------------------------------------------------------------
+# 21. 最終章: 黒点滅のしくみ(セルは 57ms で自分で消える)と、計算スレッドの稼働率
+# ------------------------------------------------------------
+def fig_flicker():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 5.6), gridspec_kw={"width_ratios": [1.35, 1]})
+    fig.patch.set_facecolor(CREAM)
+    a1.set_facecolor(CREAM)
+    a1.set_xlim(0, 150); a1.set_ylim(0, 10); a1.axis("off")
+    a1.set_title("1 つのセルの一生(各セルは 57ms で自分で消える)", fontsize=14, color=BROWN, fontweight="bold")
+    # 上: 間に合う
+    def row(y, label, next_at, ok):
+        a1.text(0, y + 2.6, label, fontsize=11.5, color=GREEN if ok else RED, fontweight="bold")
+        if ok:
+            a1.add_patch(Rectangle((10, y), next_at - 10, 1.6, fc=GOLD, ec=BROWN, lw=1.5))
+            a1.text(10 + (next_at - 10) / 2, y + 0.8, "絵 A", ha="center", va="center", fontsize=10.5, color=BROWN)
+            a1.add_patch(Rectangle((next_at, y), 57, 1.6, fc=GREEN, ec=BROWN, lw=1.5, alpha=0.85))
+            a1.text(next_at + 28.5, y + 0.8, "絵 B(間に合った)", ha="center", va="center", fontsize=9.5, color="white")
+        else:
+            a1.add_patch(Rectangle((10, y), 57, 1.6, fc=GOLD, ec=BROWN, lw=1.5))
+            a1.text(38.5, y + 0.8, "絵 A(57ms で消える)", ha="center", va="center", fontsize=10.5, color=BROWN)
+            a1.add_patch(Rectangle((67, y), next_at - 67, 1.6, fc=DARK, ec=BROWN, lw=1.5))
+            a1.text(67 + (next_at - 67) / 2, y + 0.8, "黒", ha="center", va="center", fontsize=11, color="white", fontweight="bold")
+            a1.add_patch(Rectangle((next_at, y), 57, 1.6, fc=GREEN, ec=BROWN, lw=1.5, alpha=0.85))
+            a1.text(next_at + 28.5, y + 0.8, "絵 B(遅刻)", ha="center", va="center", fontsize=10.5, color="white")
+            a1.plot([67, 67], [y - 0.2, y + 1.85], color=RED, lw=1.4, ls="--")
+            a1.text(67, y + 2.0, "57ms", ha="center", fontsize=10, color=RED, fontweight="bold")
+        a1.plot([10, 10], [y - 0.4, y + 2.0], color=BROWN, lw=1)
+        a1.annotate("", xy=(next_at, y - 0.15), xytext=(next_at, y - 0.9), arrowprops=dict(arrowstyle="<-", color=BLUE, lw=2))
+        a1.text(next_at, y - 1.5, "次の絵が届く", ha="center", fontsize=10, color=BLUE)
+    row(6.6, "計算が間に合ったとき: 途切れずにつながる", 52, True)
+    row(1.8, "計算が遅れたとき: 黒に戻って、画面が点滅する", 95, False)
+    a1.text(75, -0.9, "時間 →", fontsize=10, color=GRAY)
+
+    style(a2, "YAYA の計算スレッドの稼働率(%)")
+    labs = ["16 色版\n(参考)", "256 色版\n変更前", "全件の見回りを\n一覧に", "索引を\n1 冊に"]
+    vals = [75, 96, 81, 78]
+    cols = [GRAY, RED, GOLD, GREEN]
+    a2.bar(range(4), vals, color=cols, edgecolor=BROWN, width=0.62)
+    for i, v in enumerate(vals):
+        a2.text(i, v - 7 if v >= 95 else v + 1.5, "%d%%" % v, ha="center", fontsize=12, color="white" if v >= 95 else BROWN, fontweight="bold")
+    a2.axhline(100, color=RED, ls="--", lw=1.5)
+    a2.text(3.45, 102, "100% = 計算が 1 本で手一杯", ha="right", fontsize=10, color=RED)
+    a2.set_xticks(range(4)); a2.set_xticklabels(labs, fontsize=10.5, color=BROWN)
+    a2.set_ylim(0, 112); a2.tick_params(colors=BROWN)
+    fig.text(0.5, -0.02, "256 色版(1 つの絵あたり 245,760 個のアニメーション定義)の黒点滅は、CPU の取り合いで計算スレッドが 57ms に間に合わなくなったのが原因でした", ha="center", fontsize=10, color=GRAY)
+    save(fig, "fig21_flicker.png")
+
+# ------------------------------------------------------------
+# 22. 最終章: 天井に頭が届く(CPU が下がって平らになる)
+# ------------------------------------------------------------
+def fig_ceiling():
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 5.6), gridspec_kw={"width_ratios": [1.6, 0.8, 0.8]})
+    fig.patch.set_facecolor(CREAM)
+    a1, a2, a3 = axes
+    style(a1, "原作解像度 256 色版の全体 CPU(コア)")
+    labs = ["変更前", "走査を\n一覧に", "索引を\n1 冊に", "整理の\n3 段目", "番号 = 位置の\n近道"]
+    vals = [6.41, 3.83, 3.12, 3.64, None]
+    cols = [RED, GOLD, GREEN, GREEN, GRAY]
+    for i, v in enumerate(vals):
+        if v is None:
+            a1.text(i, 3.45, "ゆれの範囲。\n動いて見えず、\n数字なし", ha="center", va="center", fontsize=10.5, color=GRAY, fontweight="bold")
+        else:
+            a1.bar(i, v, color=cols[i], edgecolor=BROWN, width=0.62, hatch="//" if i == 3 else None, alpha=0.85 if i == 3 else 1)
+            a1.text(i, v + 0.12, "%.2f" % v, ha="center", fontsize=12, color=BROWN, fontweight="bold")
+    a1.axhspan(3.0, 3.9, color=BLUE, alpha=0.12)
+    a1.text(-0.4, 6.95, "青い帯 = 測るたびに ±数十% ゆれる幅(約 3.0〜3.9)", ha="left", fontsize=10.5, color=BLUE)
+    a1.set_xticks(range(5)); a1.set_xticklabels(labs, fontsize=10.5, color=BROWN)
+    a1.set_ylim(0, 7.3); a1.set_xlim(-0.6, 4.9); a1.tick_params(colors=BROWN)
+    fig.text(0.5, -0.03, "左: 3.64 が 3.12 より増えて見えるのも、測るたびのゆれの範囲です", ha="center", fontsize=9.5, color=GRAY)
+
+    style(a2, "台本スレッドの時間(秒)")
+    a2.bar([0, 1], [52.4, 37.5], color=[RED, GREEN], edgecolor=BROWN, width=0.6)
+    a2.text(0, 54, "52.4", ha="center", fontsize=12, color=BROWN, fontweight="bold")
+    a2.text(1, 39.1, "37.5", ha="center", fontsize=12, color=BROWN, fontweight="bold")
+    a2.annotate("-28%", xy=(1, 45), xytext=(0.5, 48), ha="center", fontsize=12, color=GREEN, fontweight="bold")
+    a2.set_xticks([0, 1]); a2.set_xticklabels(["近道の前", "近道のあと"], fontsize=10.5, color=BROWN)
+    a2.set_ylim(0, 62); a2.tick_params(colors=BROWN)
+
+    style(a3, "メモリ(Private、MB)")
+    a3.bar([0, 1], [2052, 1919], color=[RED, GREEN], edgecolor=BROWN, width=0.6)
+    a3.text(0, 2075, "2,052", ha="center", fontsize=12, color=BROWN, fontweight="bold")
+    a3.text(1, 1942, "1,919", ha="center", fontsize=12, color=BROWN, fontweight="bold")
+    a3.set_xticks([0, 1]); a3.set_xticklabels(["索引 56 冊", "索引 1 冊"], fontsize=10.5, color=BROWN)
+    a3.set_ylim(1500, 2200); a3.tick_params(colors=BROWN)
+    a3.text(0.5, 1432, "(縦軸は 1,500 から)", ha="center", fontsize=9.5, color=GRAY)
+    save(fig, "fig22_ceiling.png")
+
+# ------------------------------------------------------------
+# 23. 最終章: 作者さんの測定 ver1.2 → ver1.3(5 つの描き方)
+# ------------------------------------------------------------
+def fig_author_ver13():
+    import numpy as np
+    labs = ["160×84\nバルーン\n256 色", "160×84\nアニメ\n16 色", "160×84\nアニメ\n256 色", "320×168\nバルーン\n256 色", "320×168\nアニメ\n16 色"]
+    v12 = [11.29, 12.42, 12.20, 4.01, 3.65]
+    v13 = [21.67, 31.24, 30.30, 5.93, 19.44]
+    pct = ["+91.9%", "+151.5%", "+148.4%", "+47.9%", "+432.6%"]
+    fig, ax = plt.subplots(figsize=(13, 5.6))
+    fig.patch.set_facecolor(CREAM)
+    style(ax, "作者さんの PC での平均 FPS(表示)  ver1.2 → ver1.3")
+    x = np.arange(5)
+    ax.bar(x - 0.19, v12, 0.36, color=RED, edgecolor=BROWN, label="ver1.2(YAYA Tc608-10)")
+    ax.bar(x + 0.19, v13, 0.36, color=GREEN, edgecolor=BROWN, label="ver1.3(YAYA Tc608-11)")
+    for i in range(5):
+        ax.text(x[i] - 0.19, v12[i] + 0.6, "%.2f" % v12[i], ha="center", fontsize=11, color=BROWN)
+        ax.text(x[i] + 0.19, v13[i] + 0.6, "%.2f" % v13[i], ha="center", fontsize=11, color=BROWN)
+        ax.text(x[i] + 0.19, v13[i] / 2, pct[i], ha="center", va="center", fontsize=12, color="white", fontweight="bold")
+    ax.axhline(35, color=GRAY, ls=":", lw=2)
+    ax.text(4.5, 35.8, "原作 DOOM の速さ 35 FPS(ver1.3 の描画の上限)", ha="right", fontsize=10.5, color=GRAY)
+    ax.set_xticks(x); ax.set_xticklabels(labs, fontsize=11, color=BROWN)
+    ax.set_ylim(0, 44); ax.tick_params(colors=BROWN)
+    ax.legend(loc="upper left", fontsize=11, facecolor=CREAM, edgecolor=BROWN)
+    fig.text(0.5, -0.09, "出典: あーるでぃーさんの記事「伺かDOOM ver1.3」の表(作者さんの PC での測定。同じ描き方どうしの比較)", ha="center", fontsize=10, color=GRAY)
+    save(fig, "fig23_author_ver13.png")
+
+# ------------------------------------------------------------
+# 24. 最終章: OnKeyPress と、キーアサイン(仮想ゲームパッド 4)
+# ------------------------------------------------------------
+def fig_keyassign():
+    fig, ax = plt.subplots(figsize=(13, 7.2))
+    fig.patch.set_facecolor(CREAM)
+    ax.set_facecolor(CREAM); ax.set_xlim(-60, 1250); ax.set_ylim(0.5, 15.5); ax.axis("off")
+    ax.set_title("W キーを約 1 秒押しっぱなしにして、離したとき", fontsize=15, color=BROWN, fontweight="bold")
+    def axis_line(y):
+        ax.plot([0, 1200], [y, y], color=BROWN, lw=1.5)
+        for t in range(0, 1201, 200):
+            ax.plot([t, t], [y - 0.12, y + 0.12], color=BROWN, lw=1)
+        ax.text(1215, y, "ms", fontsize=10, color=GRAY, va="center")
+    y1 = 11.8
+    ax.text(-55, 15.0, "従来: OnKeyPress", fontsize=13, color=RED, fontweight="bold")
+    axis_line(y1)
+    ev = [0, 500] + [500 + 33 * k for k in range(1, 18)]
+    for i, t in enumerate(ev):
+        ax.plot([t, t], [y1, y1 + 1.2 if i < 2 else y1 + 0.8], color=RED, lw=2.2 if i < 2 else 1.4)
+    ax.text(0, y1 + 1.5, "1 回目", ha="center", fontsize=10, color=RED)
+    ax.text(500, y1 + 1.5, "2 回目\n(約 0.5 秒後)", ha="center", fontsize=10, color=RED)
+    ax.text(800, y1 + 1.15, "リピート(間隔は設定しだい)", ha="center", fontsize=10, color=RED)
+    ax.add_patch(Rectangle((1060, y1 - 0.5), 120, 1.0, fc="white", ec=GRAY, ls="--", lw=1.2))
+    ax.text(1120, y1, "離した ?", ha="center", va="center", fontsize=11, color=GRAY, fontweight="bold")
+    ax.text(0, y1 - 1.25, "離したことは届かない。ゴーストは「リピートの間隔を覚えて、それより少し待っても次が来なければ離した」と推測するしかない", fontsize=10.5, color=BROWN)
+    ax.text(0, y1 - 1.95, "Shift・Ctrl・Alt は単体では届かず、ほかのキーに付いてくる。いちどに 1 キーだけ(別のキーが来たら前を切る)", fontsize=10.5, color=BROWN)
+    y2 = 4.6
+    ax.text(-55, 8.6, "SSP 2.9.45: \\![gamepad,keyassign,w,LeftStickY+] で仮想パッド 4 に割り当てたとき", fontsize=13, color=GREEN, fontweight="bold")
+    axis_line(y2)
+    ax.plot([0, 0], [y2, y2 + 1.4], color=GREEN, lw=3)
+    ax.text(0, y2 + 1.7, "OnGamepadAxisMove\n(32767)=押した", ha="center", fontsize=10, color=GREEN, fontweight="bold")
+    ax.plot([1120, 1120], [y2, y2 + 1.4], color=GREEN, lw=3)
+    ax.text(1120, y2 + 1.7, "OnGamepadAxisMove\n(0)=離した", ha="center", fontsize=10, color=GREEN, fontweight="bold")
+    ax.plot([0, 1120], [y2 + 0.7, y2 + 0.7], color=GREEN, lw=1.5, ls=":")
+    ax.text(560, y2 + 0.9, "押している間は、何も送らない(オートリピートは落とす)", ha="center", fontsize=10.5, color=GREEN)
+    ax.text(0, y2 - 1.25, "離した瞬間が届く。押したままアプリが非アクティブになっても、約 100ms の見張りが「離した」を送る", fontsize=10.5, color=BROWN)
+    ax.text(0, y2 - 1.95, "左右の Shift を区別でき、同じ割り当て先に複数のキーを置ける(W と ↑ を両方「前進」に、など)", fontsize=10.5, color=BROWN)
+    fig.text(0.5, 0.03, "上の時間は目安です(リピートの間隔は Windows の設定で 33〜400ms ほど変わります)", ha="center", fontsize=9.5, color=GRAY)
+    save(fig, "fig24_keyassign.png")
+
+# ------------------------------------------------------------
+# 25. 最終章: 12 月 3 日から 8 日までの年表
+# ------------------------------------------------------------
+def fig_final_timeline():
+    days = ["12/03", "12/04", "12/05", "12/06", "12/07", "12/08"]
+    rows = [
+        ("伺かDOOM\n(あーるでぃーさん)", ["ver1.0 公開", "", "", "ver1.1", "ver1.2\nver1.3(readme)", "ver1.3 の記事"]),
+        ("SSP", ["", "2.9.42", "2.9.43", "2.9.44", "", "2.9.45"]),
+        ("YAYA", ["", "Tc608-7・8\n(12/04〜05)", "Tc608-9", "Tc608-10", "Tc608-11", ""]),
+        ("この記事", ["", "本編\n(12/04〜05)", "", "延長戦\n(第 11 章)", "延長戦 2\n(第 12 章)", "最終章\n(第 13 章)"]),
+    ]
+    W, H = 1500, 130 + 112 * len(rows) + 70
+    im = Image.new("RGB", (W, H), DARK)
+    d = ImageDraw.Draw(im)
+    d.text((30, 16), "12 月 3 日から 8 日までの、5 日間", fill=GOLD, font=pil_font(34, True))
+    d.text((30, 64), "本編は「48 時間」と名乗りましたが、数えたら 5 日(120 時間)でしたわ", fill="#E8D8C0", font=pil_font(19))
+    x0, cw = 250, 205
+    for i, dd in enumerate(days):
+        d.text((x0 + i * cw + 12, 104), dd, fill=GRAY, font=pil_font(20, True))
+    for r, (name, cells) in enumerate(rows):
+        y = 134 + r * 112
+        d.text((30, y + 30), name, fill="white", font=pil_font(20, True), spacing=6)
+        for i, c in enumerate(cells):
+            if not c:
+                continue
+            last = (r == 3 and i == 5)
+            d.rounded_rectangle([x0 + i * cw + 4, y + 4, x0 + (i + 1) * cw - 8, y + 100], 10, fill="#3A2420", outline=(ORANGE if last else GOLD), width=(4 if last else 2))
+            d.multiline_text((x0 + i * cw + 18, y + 22), c, fill=("#FF9B6B" if last else "white"), font=pil_font(20, True), spacing=6)
+    d.text((30, H - 44), "日付は、更新履歴と、あーるでぃーさんの記事によります", fill=GRAY, font=pil_font(15))
+    im.save(os.path.join(OUT, "fig25_final_timeline.png"))
+    print("wrote fig25")
+
+# ------------------------------------------------------------
+# 26. 最終章: 驚き屋風ポスター(SSP 編 / YAYA・作者さん編)
+# ------------------------------------------------------------
+def _fit_font(d, text, max_w, size, bold=True, min_size=22):
+    while size > min_size and d.textlength(text, font=pil_font(size, bold)) > max_w:
+        size -= 2
+    return pil_font(size, bold)
+
+def _burst_header(d, W, title, subtitle):
+    import math
+    cx, cy = W // 2, 120
+    for k in range(0, 360, 12):
+        a0, a1 = math.radians(k), math.radians(k + 5)
+        R = 2400
+        d.polygon([(cx, cy), (cx + R * math.cos(a0), cy + R * math.sin(a0)), (cx + R * math.cos(a1), cy + R * math.sin(a1))], fill="#201212")
+    d.rectangle([0, 0, W, 214], fill=RED)
+    for x in range(-200, W + 200, 60):
+        d.polygon([(x, 0), (x + 30, 0), (x - 30 + 214, 214), (x - 60 + 214, 214)], fill="#C41F28")
+    d.rectangle([0, 214, W, 226], fill=GOLD)
+    f_big = _fit_font(d, title, W - 100, 84)
+    tw = d.textlength(title, font=f_big)
+    for dx, dy in [(-4, -4), (4, -4), (-4, 4), (4, 4), (0, 6), (0, -6), (6, 0), (-6, 0)]:
+        d.text(((W - tw) / 2 + dx, 22 + dy), title, fill=DARK, font=f_big)
+    d.text(((W - tw) / 2, 22), title, fill="#FFF2B0", font=f_big)
+    f_sub = pil_font(28, True)
+    sw = d.textlength(subtitle, font=f_sub)
+    d.text(((W - sw) / 2, 148), subtitle, fill="white", font=f_sub)
+
+def _card(d, x, y, w, h, tag, tcol, big, sub, num_size=78, subject=""):
+    d.rounded_rectangle([x + 8, y + 8, x + w + 8, y + h + 8], 18, fill="#0A0606")
+    d.rounded_rectangle([x, y, x + w, y + h], 18, fill="#2B1A18", outline=tcol, width=4)
+    f_tag = pil_font(28, True)
+    tgw = d.textlength(tag, font=f_tag) + 32
+    d.rounded_rectangle([x + 20, y + 16, x + 20 + tgw, y + 62], 10, fill=tcol)
+    d.text((x + 36, y + 19), tag, fill="white", font=f_tag)
+    if subject:
+        f_subj = _fit_font(d, subject, w - tgw - 70, 34, min_size=20)
+        d.text((x + 20 + tgw + 18, y + 18), subject, fill="white", font=f_subj)
+    f_num = _fit_font(d, big, w - 48, num_size)
+    d.text((x + 24, y + 70), big, fill="#FFD84D", font=f_num)
+    f_s = _fit_font(d, sub, w - 48, 22, bold=False, min_size=16)
+    d.text((x + 24, y + h - 42), sub, fill="#D8C8B0", font=f_s)
+
+def fig_surprise():
+    W = 1400
+    PAD, GAP = 36, 28
+    CW = (W - PAD * 2 - GAP) // 2
+    CH, HB = 232, 64
+    top = 252
+    n = 3
+    cards_bottom = top + HB + 14 + n * (CH + 22)
+    H = cards_bottom + 20 + 250 + 120
+    im = Image.new("RGB", (W, H), "#160E0E")
+    d = ImageDraw.Draw(im)
+    _burst_header(d, W, "【速報】SSP と YAYA、爆速になりすぎる", "令嬢が 5 日間で、床下をぜんぶ掃除した結果がこちら!!")
+    cols = [
+        ("SSP(デスクトップマスコットの土台)", BLUE, [
+            ("【震撼】", RED, "約 270% 高速化!", "256 色版 5.9 → 1.6 コア(毎フレームの点呼をやめた)", "アニメーション演算"),
+            ("【衝撃】", ORANGE, "∞% メモリ削減!", "台本の膨張 約 219MB/分 → 横ばい(embedrestart)", "台本のメモリ膨張"),
+            ("【朗報】", GREEN, "約 32,000% 高速化!", "探し物 3,840 件 → 最大 12 回(二分探索)", "アニメーション番号の検索"),
+        ]),
+        ("YAYA(ゴーストの頭脳)", GREEN, [
+            ("【震撼】", RED, "約 290% 高速化!", "1 フレームの計算 98 → 25ms(yaya.exe 単体)", "配列演算"),
+            ("【衝撃】", ORANGE, "約 63% メモリ削減!", "辞書の読み込み直後 205 → 76MB(yaya.exe 単体)", "辞書のメモリ"),
+            ("【朗報】", GREEN, "12,400% 以上 高速化!", "10 万文字の置換 125ms → 1ms 未満", "文字列の置換"),
+        ]),
+    ]
+    for ci, (name, col, cards) in enumerate(cols):
+        x = PAD + ci * (CW + GAP)
+        d.rounded_rectangle([x, top, x + CW, top + HB], 14, fill=col)
+        f = _fit_font(d, name, CW - 40, 32)
+        d.text((x + 24, top + 12), name, fill="white", font=f)
+        for k, (tag, tcol, big, sub, subject) in enumerate(cards):
+            _card(d, x, top + HB + 14 + k * (CH + 22), CW, CH, tag, tcol, big, sub, subject=subject)
+    # 最下段: 結果
+    y = cards_bottom + 20
+    d.rounded_rectangle([PAD + 8, y + 8, W - PAD + 8, y + 250 + 8], 22, fill="#0A0606")
+    d.rounded_rectangle([PAD, y, W - PAD, y + 250], 22, fill="#3A1A14", outline="#FFD84D", width=6)
+    f_tag = pil_font(32, True)
+    tag = "【号外】その結果、作者さんの PC で"
+    d.rounded_rectangle([PAD + 26, y + 18, PAD + 26 + d.textlength(tag, font=f_tag) + 36, y + 72], 12, fill=RED)
+    d.text((PAD + 44, y + 22), tag, fill="white", font=f_tag)
+    big = "DOOM 16 色半解像度 → 原作完全再現"
+    f_num = _fit_font(d, big, W - PAD * 2 - 60, 104)
+    d.text((PAD + 30, y + 84), big, fill="#FFD84D", font=f_num)
+    d.text((PAD + 32, y + 200), "ver1.0 の 1/4 解像度・16 色(7〜15 FPS) → ver1.3 の原作解像度・256 色(17 FPS)", fill="#E8D8C0", font=pil_font(24, True))
+    note = "※個人の感想です"
+    f_note = pil_font(22, True)
+    d.text((W - PAD - 24 - d.textlength(note, font=f_note), y + 205), note, fill="#FF9B6B", font=f_note)
+    d.text((PAD, H - 92), "ゴースト界隈、震撼", fill="#FFF2B0", font=pil_font(36, True))
+    d.text((PAD, H - 44), "数字は各章の測定から、驚き屋の算数で出しました", fill="#B8A890", font=pil_font(20))
+    im.save(os.path.join(OUT, "fig26_surprise.png"))
+    print("wrote fig26_surprise.png")
+
 if __name__ == "__main__":
     import sys
     os.makedirs(OUT, exist_ok=True)
     if "pona" in sys.argv[1:]:
         pona_face()
+        raise SystemExit
+    if "surprise" in sys.argv[1:]:
+        fig_surprise()
+        raise SystemExit
+    if "face" in sys.argv[1:]:
+        # python make_figures.py face <名前> <dump-surface の PNG>
+        i = sys.argv.index("face")
+        face_from_png(sys.argv[i + 1], sys.argv[i + 2])
+        raise SystemExit
+    if "extra3" in sys.argv[1:]:
+        # 最終章(第 13 章)の図だけ作る
+        fig_flicker(); fig_ceiling(); fig_author_ver13(); fig_keyassign(); fig_final_timeline(); fig_surprise()
         raise SystemExit
     if "extra2" in sys.argv[1:]:
         # 延長戦 2 の図だけ作る

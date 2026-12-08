@@ -80,7 +80,16 @@ blockquote p { margin: 0 0 6px; } blockquote p:last-child { margin: 0; }
 /* ---- 図 ---- */
 .fig { margin: 28px -24px; text-align: center; }
 .fig img { margin: 0 auto; border-radius: 10px; box-shadow: var(--shadow); background: #FFF6E6; }
+.fig img[src$="final_return.jpg"] { max-width: 64%; }
 .fig figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; font-family: var(--font-ledger); }
+
+/* ---- 高笑いと、そのあとの間 ---- */
+.laugh {
+  text-align: center; margin: 64px 0 0; font-family: var(--font-title); font-weight: 700; letter-spacing: .08em;
+  font-size: clamp(26px, 6.4vw, 44px); line-height: 1.4; color: var(--hell);
+  text-shadow: 0 2px 0 var(--edge), 0 0 22px rgba(217,119,43,.35);
+}
+.beat { height: 110px; }
 
 /* ---- 吹き出し ---- */
 .talk { display: flex; align-items: flex-start; gap: 14px; margin: 26px 0; }

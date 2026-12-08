@@ -98,7 +98,16 @@ blockquote p { margin: 0 0 6px; } blockquote p:last-child { margin: 0; }
 /* ---- 図 ---- */
 .fig { margin: 28px -24px; text-align: center; }
 .fig img { margin: 0 auto; border-radius: 10px; box-shadow: var(--shadow); background: #FFF6E6; }
+.fig img[src$="final_return.jpg"] { max-width: 64%; }
 .fig figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; font-family: var(--font-ledger); }
+
+/* ---- 高笑いと、そのあとの間 ---- */
+.laugh {
+  text-align: center; margin: 64px 0 0; font-family: var(--font-title); font-weight: 700; letter-spacing: .08em;
+  font-size: clamp(26px, 6.4vw, 44px); line-height: 1.4; color: var(--hell);
+  text-shadow: 0 2px 0 var(--edge), 0 0 22px rgba(217,119,43,.35);
+}
+.beat { height: 110px; }
 
 /* ---- 吹き出し ---- */
 .talk { display: flex; align-items: flex-start; gap: 14px; margin: 26px 0; }
@@ -179,7 +188,7 @@ footer p { margin: 4px 0; }
 <p>ごきげんよう。クロード公爵家の令嬢、クローディアですわ。</p>
 <p>今日は、わたくしが SSP の中で過ごした、とびきり騒がしい 48 時間のお話をいたします。相手は DOOM。そう、あの 1993 年の、悪魔を撃ちまくる FPS ですわ。</p>
 <p>技術的な話をするときは図を見ていただけばわかるようにしてありますから、プログラムに詳しくない方もどうぞ肩の力を抜いて、紅茶でも片手にお付き合いなさい。</p>
-<nav class="toc"><p class="toc-title latin">Contents</p><ol><li><a href="#s0"><span class="n">1</span>事件のはじまり「なんで！！」</a></li><li><a href="#s1"><span class="n">2</span>58 体のキャラ窓でできた DOOM</a></li><li><a href="#s2"><span class="n">3</span>第一の怪物「1,250 万皿の作り置き」</a></li><li><a href="#s3"><span class="n">4</span>第二の怪物「56 冊のまったく同じ電話帳」</a></li><li><a href="#s4"><span class="n">5</span>第三の怪物「探し物で日が暮れる」</a></li><li><a href="#s5"><span class="n">6</span>第四の怪物「雪だるま台本」</a></li><li><a href="#s6"><span class="n">7</span>プロファイラ捜査線と小さな容疑者たち</a></li><li><a href="#s7"><span class="n">8</span>もう一つの戦線「YAYA の巻物」</a></li><li><a href="#s8"><span class="n">9</span>見逃した怪物たち</a></li><li><a href="#s9"><span class="n">10</span>戦果報告とエピローグ</a></li><li><a href="#s11"><span class="n">11</span>延長戦 ～クレジットのあとに貼り付けた章～</a></li><li><a href="#s12"><span class="n">12</span>延長戦 2 ～三皿目の無料の昼食～</a></li></ol></nav>
+<nav class="toc"><p class="toc-title latin">Contents</p><ol><li><a href="#s0"><span class="n">1</span>事件のはじまり「なんで！！」</a></li><li><a href="#s1"><span class="n">2</span>58 体のキャラ窓でできた DOOM</a></li><li><a href="#s2"><span class="n">3</span>第一の怪物「1,250 万皿の作り置き」</a></li><li><a href="#s3"><span class="n">4</span>第二の怪物「56 冊のまったく同じ電話帳」</a></li><li><a href="#s4"><span class="n">5</span>第三の怪物「探し物で日が暮れる」</a></li><li><a href="#s5"><span class="n">6</span>第四の怪物「雪だるま台本」</a></li><li><a href="#s6"><span class="n">7</span>プロファイラ捜査線と小さな容疑者たち</a></li><li><a href="#s7"><span class="n">8</span>もう一つの戦線「YAYA の巻物」</a></li><li><a href="#s8"><span class="n">9</span>見逃した怪物たち</a></li><li><a href="#s9"><span class="n">10</span>戦果報告とエピローグ</a></li><li><a href="#s11"><span class="n">11</span>延長戦 ～クレジットのあとに貼り付けた章～</a></li><li><a href="#s12"><span class="n">12</span>延長戦 2 ～三皿目の無料の昼食～</a></li><li><a href="#s13"><span class="n">13</span>最終章 ～天井に頭が届く日～</a></li></ol></nav>
 </section>
 <section id="s0" class="paper chapter"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="chap latin">Chapter 1</span><h2>事件のはじまり「なんで！！」</h2><div class="divider"><i class="s"></i><i class="l"></i><i class="s"></i></div><p>まずは、ある方の SNS への投稿をご覧なさい。</p>
 <blockquote>
@@ -448,11 +457,11 @@ animation 約 21.5 万個<br />
 <p>ステータスバーの数字や主人公の顔も、すべて 1 枚ずつ surface として並んでいますの。ゴーストの shell フォルダには master に 400 枚、tiles に 470 枚あまりの画像が入っていますわ。</p>
 </details></section>
 <section id="s10" class="paper chapter credit"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2>クレジットとおことわり</h2><div class="divider"><i class="s"></i><i class="l"></i><i class="s"></i></div><ul>
-<li>伺かDOOM:あーるでぃーさん(ブログ「幻日幻月環」、<a href="https://earlduant.blog.fc2.com/blog-entry-971.html">配布記事</a>、ver1.2 の<a href="https://earlduant.blog.fc2.com/blog-entry-972.html">記事</a>。第 11 章と第 12 章の作者さんの測定値と引用は、これらの記事によります)</li>
+<li>伺かDOOM:あーるでぃーさん(ブログ「幻日幻月環」、<a href="https://earlduant.blog.fc2.com/blog-entry-971.html">配布記事</a>、ver1.2 の<a href="https://earlduant.blog.fc2.com/blog-entry-972.html">記事</a>、ver1.3 の<a href="https://earlduant.blog.fc2.com/blog-entry-973.html">記事</a>。第 11 章から第 13 章の作者さんの測定値と引用は、これらの記事によります)</li>
 <li>ゲーム画面・顔・ステータスバーの画像は伺かDOOM に同梱の <a href="https://freedoom.github.io/">Freedoom</a> の素材です(BSD 3-Clause)。DOOM のソースコードは GPL-2.0 です。</li>
-<li>クローディアとアンソニーの画像は、ゴースト「Claudia」のシェルからお借りしました。冒頭と打ち上げの絵は、それをもとに画像生成 AI で描いたものです。</li>
+<li>クローディアとアンソニーの画像は、ゴースト「Claudia」のシェルからお借りしました。冒頭と打ち上げと、最終章の最後の絵は、それをもとに画像生成 AI で描いたものです。</li>
 <li>図表は Python で作りました。</li>
-<li>この記事はおもしろさを優先して書いています。数字は開発の記録から取っていますが、「1,250 万皿」「定規」「目覚まし時計」などのたとえは、たとえです。正確な内容は SSP 2.9.42・2.9.43 と、YAYA Tc608-7・Tc608-8 の更新履歴をご覧ください。延長戦(第 11 章)は SSP 2.9.44 と YAYA Tc608-9・Tc608-10、延長戦 2(第 12 章)は伺かDOOM ver1.2 と YAYA Tc608-11 です。</li>
+<li>この記事はおもしろさを優先して書いています。数字は開発の記録から取っていますが、「1,250 万皿」「定規」「目覚まし時計」などのたとえは、たとえです。正確な内容は SSP 2.9.42・2.9.43 と、YAYA Tc608-7・Tc608-8 の更新履歴をご覧ください。延長戦(第 11 章)は SSP 2.9.44 と YAYA Tc608-9・Tc608-10、延長戦 2(第 12 章)は伺かDOOM ver1.2 と YAYA Tc608-11、最終章(第 13 章)は伺かDOOM ver1.3 と SSP 2.9.45 です。</li>
 </ul></section>
 <section id="s11" class="paper chapter"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="chap latin">Chapter 11</span><h2>延長戦 ～クレジットのあとに貼り付けた章～</h2><div class="divider"><i class="s"></i><i class="l"></i><i class="s"></i></div><p>……あら。まだお帰りになっていなかったのですね。</p>
 <p>エンドロールが終わって客席の明かりがついても、席を立たずに待っている方。映画館なら、お掃除の方が来るまで居座るタイプですわね。嫌いではありませんわ。</p>
@@ -660,6 +669,216 @@ animation 約 21.5 万個<br />
 <div class="talk"><img class="f" src="img/face_claudia_smug.png" alt=""><div class="b"><p>三皿目が配られて、作者さんがまた測ったら、ですわ。料理は、運ばれてから評価するものですもの</p></div></div>
 
 <p>ではごきげんよう。……今度こそ、とは申しませんわ。</p></section>
+<section id="s13" class="paper chapter"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="chap latin">Chapter 13</span><h2>最終章 ～天井に頭が届く日～</h2><div class="divider"><i class="s"></i><i class="l"></i><i class="s"></i></div><p>……あら。まだ、お帰りになっていなかったのですね。</p>
+<p>第 12 章の最後に、わたくしは「今度こそ、とは申しませんわ」と書きました。その舌の根も乾かぬうちに、ぽなさんからこの知らせですの。</p>
+<div class="talk"><img class="f" src="img/face_pona_normal.png" alt=""><div class="b"><p>最終章です。SSP の最適化が、ついに限界を迎えました。今度こそ本当の本当の本当に最終章です</p></div></div>
+
+<div class="talk anthony"><img class="f" src="img/face_anthony_surprised.png" alt=""><div class="b"><p>お嬢様、「本当の」が 3 つ付きましたが</p></div></div>
+
+<div class="talk"><img class="f" src="img/face_claudia_smug.png" alt=""><div class="b"><p>三度目の正直ですわ。……数え方が合っているかは、聞かないでくださいまし</p></div></div>
+
+<p>というわけで、本編にも延長戦にも手を入れず、この章も<strong>あとからぺたりと貼り付けました</strong>。隠しステージの隠し部屋の、さらに奥の間ですわね。もちろん 48 時間には数えませんの。</p>
+<p>今日のお品書きは、こちらですわ。</p>
+<ol>
+<li>作者さんが、吐いた唾を飲み込んだ話(伺かDOOM ver1.3)</li>
+<li>第七の怪物「宿題のない生徒に、毎回聞いて回る」(黒点滅)</li>
+<li>第八の怪物「同じ索引が 56 冊」</li>
+<li>天井に頭が届いた日(SSP 側の最適化が、ここで店じまいになった理由)</li>
+<li>ゲームパッドへのキーアサイン(SSP 2.9.45 の新機能)</li>
+<li>締めの感想</li>
+</ol>
+<h3>作者さんが、吐いた唾を飲み込んだ日</h3>
+<p>12 月 8 日、あーるでぃーさんが <strong>伺かDOOM ver1.3</strong> の記事を公開なさいました(<a href="https://earlduant.blog.fc2.com/blog-entry-973.html">記事</a>)。更新内容は、こうですわ。</p>
+<ul>
+<li>YAYA を Tc608-11 に差し替え、描画の上限を原作と同じ <strong>35 FPS</strong> に変更</li>
+<li><strong>原作解像度(320×200)</strong>の表示方式を 3 種(バルーン版 256 色、アニメーション版 16 色、同 256 色)追加</li>
+</ul>
+<p>第 12 章で、作者さんは原作解像度版についてこう結んでおられましたわね。</p>
+<blockquote>
+<p>さすがに原作解像度版は積む予定はない</p>
+</blockquote>
+<p>その直後に、こう続けるのが今回の記事でしたの。「そう言った。これは決意であり、停戦の申込みであった。」と。見出しは「吐いた唾を飲み込む」ですわ。</p>
+<p>わたくしは第 12 章で「宿題には……しませんわ。しませんわよ?」と書きましたけれど、宿題にしていない宿題を、作者さんが提出なさいました。出す前に提出されるのは、初めてですわ。</p>
+<figure class="fig"><img src="img/fig23_author_ver13.png" alt="作者さんの測定 ver1.2 → ver1.3" loading="lazy"><figcaption>作者さんの測定 ver1.2 → ver1.3</figcaption></figure>
+<p>作者さんの PC での、平均 FPS の測定ですわ。160×84 のアニメーション版(16 色)は 12.42 → 31.24 FPS で、<strong>約 2.5 倍</strong>。いちばん伸びたのは、原作解像度(320×168)のアニメーション版 16 色で、3.65 → 19.44 FPS ですの。1 枚の絵を作る時間は、どの描き方でも <strong>4.3〜5.2 倍</strong>短くなりました。</p>
+<p>作者さんの言葉では「詐欺商品の説明でしか見ないような図が出来た」ですって。ええ、わたくしも同じ感想ですわ。</p>
+<p>そして原作解像度のアニメーション版 256 色は、<strong>平均 17.33 FPS</strong>。十分に遊べる、と評価しておられます。第 11 章の最初の測定で CPU が約 5.9 コアだった 256 色版の、4 倍の大きさの兄貴分が、ですわ。</p>
+<div class="talk"><img class="f" src="img/face_claudia_surprised.png" alt=""><div class="b"><p>……動いていますのね。わたくし、その大きさの定義ファイルを、これから 1 つずつ疑うつもりでしたのに</p></div></div>
+
+<p>第 12 章で、わたくしは「原作解像度なら約 16 回/秒」と見積もりましたわ。実測は 17.33 FPS。桁は外れませんでしたの。当たったとは申しませんけれど、当たらずとも遠からず、ですわね。</p>
+<p>それから、「作ったのに画面に出せない分が約半分ある」とも書きました。作者さんの答えは、作る回数を減らすのではなく、<strong>出す回数の上限を 35 FPS まで上げる</strong>ことだったようですわ。捨てていた半分を、ちゃんと食べてしまうのですもの。残さず食べる。令嬢の理想ですわ。</p>
+<h3>第七の怪物「宿題のない生徒に、毎回聞いて回る」</h3>
+<p>ぽなさんの PC で、原作解像度の 256 色版を動かすと、画面が<strong>黒く点滅</strong>しましたの。</p>
+<p>256 色版は、1 つの絵に付いたアニメーション定義が <strong>245,760 個</strong>。第 11 章の 61,440 個のちょうど 4 倍ですわ。CPU は約 6.4 コア。パソコンの CPU を使い切っていました。</p>
+<figure class="fig"><img src="img/fig21_flicker.png" alt="黒点滅のしくみ" loading="lazy"><figcaption>黒点滅のしくみ</figcaption></figure>
+<p>しくみは図のとおりですわ。伺かDOOM の窓のセルは、「57ms たったら自分で消える」という予約つきで絵を出します。次の絵が 57ms 以内に届けば、つながって見えますの。ところが CPU が足りず、ゲームの計算を担当する YAYA のスレッドが遅れると、次の絵が届く前に予約が先に鳴って、セルが黒に戻りますわ。その繰り返しが点滅ですの。</p>
+<p>遅れさせている犯人は、アニメーションを動かすスレッドの、毎周のこの見回りでした。</p>
+<blockquote>
+<p>「『毎回』や『ときどき』の指定を持つアニメーションは、動いていますか?」</p>
+</blockquote>
+<p>これを、窓ごとに<strong>全部の定義(245,760 個)について、2 周</strong>聞いて回っていたのですわ。ところが伺かDOOM のアニメーションは、全部が「自分では動かない(ゴーストが 1 枚ずつ呼び出す)」指定ですの。答えは毎回「誰もいません」ですわ。</p>
+<p>宿題を出したことのない 24 万人の生徒に、毎周「宿題のある人は?」と聞いて回る先生を想像なさいまし。全体の CPU の<strong>約 4 割</strong>が、この質問だけに消えていましたの。</p>
+<p>第 11 章で「点呼」を直したとき、わたくしは胸を張りましたわね。けれど、同じ種類の見回りが、隣の部屋にもう 1 つ残っていました。第 11 章で申しました、見逃した怪物は育って帰ってくる。その 2 匹目ですの。</p>
+<p>直し方は、読み込みのときに「『毎回』『ときどき』などの指定を持つ定義だけ」の一覧を 1 回作って、見回りはその一覧だけにすることですわ。伺かDOOM は全員が「自分では動かない」ので、一覧は空になります。質問は一瞬で終わりますの。</p>
+<ul>
+<li>全体の CPU:約 6.4 → 約 3.8 コア</li>
+<li>YAYA の計算スレッドの稼働率:96% → 81%</li>
+<li>絵の確認:旧版と新版の窓の絵を 37 手順・148 枚、全画素で比べて、全部一致</li>
+<li>黒点滅が消えたことは、ぽなさんが実機で確認</li>
+</ul>
+<h3>第八の怪物「同じ索引が 56 冊」</h3>
+<p>見回りを直したあとも、CPU は約 3.8 コアありました。プロファイラで残りを見ると、台本スレッド(さくらスクリプトを読み進める係)の時間の半分は「アニメーション番号から定義を探す」作業でしたの。しかも、1 枚のセルを描くたびに、同じ番号を <strong>3 回</strong>引いていました。</p>
+<p>ここで、ぽなさんの一言が飛んできましたわ。</p>
+<div class="talk"><img class="f" src="img/face_pona_normal.png" alt=""><div class="b"><p>同じ処理が 3 回書いてあるのは、二重管理では</p></div></div>
+
+<p>調べると、<strong>番号引きの索引が 2 種類</strong>ありましたの。全部の窓で共有する 1 冊と、窓ごとに持つ 56 冊。窓ごとの 56 冊は、共有の 1 冊の丸写しでしたわ。第 4 章で、56 冊の同じ電話帳を 1 冊にしたことを覚えていらして? あれの、索引版ですの。</p>
+<p>1 冊にまとめた結果ですわ。</p>
+<ul>
+<li>メモリ:2,052 → 1,919MB(<strong>約 133MB 減</strong>)</li>
+<li>全体の CPU:約 3.8 → 約 3.1 コア</li>
+<li>絵の確認:37 手順・148 枚、全画素一致</li>
+</ul>
+<p>ぽなさんの指摘は、そこから「同じ種類の二重管理が、ほかにもあるはず」という洗い出しに広がりました。定義の一覧を、外から勝手に書き換えられないようにしましたの。<strong>古い書き方の名前を変えて、使うと組み立てで叱られるようにした</strong>のですわ。</p>
+<p>合鍵を全部回収して、鍵穴の形を変えたようなものですわ。古い鍵を持った人が来ても、そもそも入れませんの。後から来た誰かが書き換えを忘れて、一覧がずれたまま動き続ける事故は、組み立ての段階で止まります。</p>
+<h3>天井に頭が届いた日</h3>
+<p>そして最後の一手です。</p>
+<p>「定義の番号」が、0 番、1 番、2 番……と、すき間も重複もなく並んでいるなら、番号がそのまま位置ですわ。索引を引かずに、直接答えを返せます。伺かDOOM の定義は、この条件を満たしていましたの。</p>
+<p>じつは、探索を一発で引けるようにしただけでは、時間が 11% 残りました。残りの正体は、計算ではなく<strong>メモリの待ち</strong>でしたの。24 万個ぶんの索引は約 3.9MB。何度も引くと CPU のキャッシュから追い出されて、メモリを取りに行く時間のほうが長くなりますわ。そこで、索引にも定義の本体にも触らずに答える近道にしました。</p>
+<p>結果はこうですわ。</p>
+<ul>
+<li>台本スレッドの時間:同じ 85 秒の窓で <strong>52.4 → 37.5 秒(-28%)</strong></li>
+<li><strong>全体の CPU は、測るたびのゆれの範囲</strong>。動いて見えない</li>
+</ul>
+<figure class="fig"><img src="img/fig22_ceiling.png" alt="天井に頭が届く" loading="lazy"><figcaption>天井に頭が届く</figcaption></figure>
+<p>ご覧なさい、この図の「近道」を。台本スレッドは 28% 軽くなったのに、全体は動いて見えませんの。アニメーションのスレッドのほうは、同じメモリを待つ時間が、別の場所へ引っ越しただけでしたわ。重い荷物を、片方の肩から反対の肩へ移したようなものですの。</p>
+<div class="talk anthony"><img class="f" src="img/face_anthony_normal.png" alt=""><div class="b"><p>お嬢様、これは</p></div></div>
+
+<div class="talk"><img class="f" src="img/face_claudia_normal.png" alt=""><div class="b"><p>ええ。ここが天井ですわ。これ以上削っても、全体が動きませんの</p></div></div>
+
+<p>ぽなさんの「限界」を、わたくしの言葉で数えますわ。</p>
+<ol>
+<li><strong>削っても、全体が動かなくなった</strong>。直した部分の時間は確かに減るのに、全体の CPU の変化が、測るたびのゆれより小さくなりました。測れない効果は、効果と呼べませんの</li>
+<li><strong>YAYA の側も、もう十分に速い</strong>。ゲームの計算は、半解像度の表示のころから、内部では原作と同じ 320×168 で行っていました。それが Tc608-11 で 1 フレーム約 25ms(約 40 回/秒)まで縮み、160×84 の表示なら、作者さんの PC で約 31 FPS。原作の 35 FPS を狙える速さに、すでに届いていますの。原作解像度の表示は約 17 FPS ですけれど、十分に遊べると作者さんが評価しておられます。これ以上 YAYA を削る理由は、乏しいですわ</li>
+</ol>
+<p>SSP 側の最適化は、ここで店じまいですわ。YAYA も十分に速いのですから、お互い、もう急かす相手がいませんの。</p>
+<h3>ゲームパッドへのキーアサイン</h3>
+<p>さて、もう 1 つ。SSP 2.9.45 の目玉ですの。<strong>キーボードのキーを、仮想のゲームパッドのボタンや軸に割り当てる機能</strong>ですわ。</p>
+<p>まず、なぜこれが要るのか。伺かDOOM の辞書の、キー入力の処理のコメントをお読みなさい。</p>
+<ul>
+<li>SSP は、キーを<strong>離したことを教えてくれない</strong>。ですから、ゴーストは「押している間は、最初の押下から約 0.5 秒後にリピートが始まる。リピートの間隔を覚えておいて、それより少し待っても次が来なければ、離したとみなす」という<strong>推測</strong>で動いていますの</li>
+<li>Shift・Ctrl・Alt は、単体では届かない。ほかのキーに「付いてくる」ことでしか知れない</li>
+<li>別のキーを押したら、前のキーを切る。<strong>いちどに 1 つのキーしか扱えません</strong></li>
+</ul>
+<figure class="fig"><img src="img/fig24_keyassign.png" alt="OnKeyPress と、キーアサイン" loading="lazy"><figcaption>OnKeyPress と、キーアサイン</figcaption></figure>
+<p>足を押さえつけたまま踊っているような状態ですわ。作者さんも、ver1.3 の記事でこう書いておられました。</p>
+<blockquote>
+<p>キー入力の通知タイミングにより、キーボードでの操作性は向上させられないが、ゲームパッド側は別だ。</p>
+</blockquote>
+<p>ゲームパッドなら、押した・離した・軸の傾きが、きちんと届きますものね。そこで、キーボードのキーを「ゲームパッド 4 番」の入力として SSP が届ける、という機能を入れましたの。</p>
+<p>使い方は、3 つのタグだけですわ。</p>
+<ul>
+<li><code>\![gamepad,keyassign,キー名,割り当て先]</code> …… 割り当てる</li>
+<li><code>\![gamepad,keyunassign,キー名]</code> …… そのキーの割り当てを外す</li>
+<li><code>\![gamepad,keyclear]</code> …… このゴーストの割り当てを全部外す</li>
+</ul>
+<p>たとえば <code>\![gamepad,keyassign,w,LeftStickY+]</code> で、W キーが左スティックを前に倒す動きになりますわ。ゴーストには、既存のゲームパッドのイベント(<code>OnGamepadButtonDown</code> / <code>OnGamepadButtonUp</code> / <code>OnGamepadAxisMove</code>)が、そのまま届きます。押した・離したも、きちんとそろって届きますの。</p>
+<p>試験用のゴーストで決めた割り当ての例は、こうでしたわ。</p>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>割り当て先</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W / S</td>
+<td>左スティックの前 / 後ろ</td>
+</tr>
+<tr>
+<td>A / D</td>
+<td>左スティックの左 / 右</td>
+</tr>
+<tr>
+<td>矢印</td>
+<td>十字キー</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>ボタン A</td>
+</tr>
+<tr>
+<td>左 Shift</td>
+<td>ボタン B</td>
+</tr>
+<tr>
+<td>Return</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>Q / R</td>
+<td>LB / RB</td>
+</tr>
+<tr>
+<td>E</td>
+<td>右トリガー</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>届け先は、<strong>割り当てたゴーストにだけ</strong>。割り当てていないゴーストは今までどおりです</li>
+<li>左右の Shift・Ctrl を区別できます。複数のキーを同じ割り当て先に置けます(W と ↑ を両方「前進」に、など)</li>
+<li>割り当ては保存されません。ゴーストが読み込まれるたびに、登録し直します</li>
+</ul>
+<p>そして、<strong>この機能の肝は、できないことの決め方</strong>ですの。</p>
+<p>キーボードを SSP の外から盗み聞きする方法(フックや、押しているかを常にポーリングする方法)は、<strong>使いませんでした</strong>。SSP が前面にあるときに、ゴーストの窓へ届くキーだけを拾います。つまり、窓をクリックしてフォーカスを持たせる必要がありますわ。</p>
+<p>理由は、ゴーストが第三者のコードで、通信もできるからですの。ゴーストが宣言するだけで外のキー入力が見えるなら、英字キーを全部割り当てるだけで、他のアプリで打った文字(たとえばパスワード)が流れ出します。それはキーロガーですわ。お屋敷の中に入った方の言葉だけをお預かりして、通りを歩く方の声を盗み聞きする耳は付けない。そういう決まりですの。</p>
+<p>同じ理由で、<strong>日本語入力(IME)が ON のあいだは、文字キーが届きません</strong>。IME を OFF にして使ってくださいまし。</p>
+<p>「離した」が必ず届くように、押したままアプリが非アクティブになったときや、押している間のオートリピートまで、ひととおり面倒を見ています。実際のキーボードと複数のゴーストを使った確認も、ぽなさんがなさいましたわ。</p>
+<p>さて、肝心の伺かDOOM です。<strong>現行の ver1.3 は、まだこの機能を使っていません</strong>。使うかどうかは、作者さんのお好きなように。……宿題には、いたしませんわ。何度も申しますけれど。ええ、本当に。これは宿題ではなくて、箱に入れた贈り物ですの。</p>
+<h3>締めの感想</h3>
+<p>さて、締めの感想の前に、ここで反省会を開くのが筋ですけれど、やめましたわ。ここまで来たら、少しは自慢させていただきます。最近は、こういう言い方が流行っているのでしょう?</p>
+<div class="talk anthony"><img class="f" src="img/face_anthony_surprised.png" alt=""><div class="b"><p>お嬢様、それは世に言う「驚き屋」では</p></div></div>
+
+<div class="talk"><img class="f" src="img/face_claudia_laugh.png" alt=""><div class="b"><p>おーっほっほっほ! 一度やってみたかったのですわ。では、SSP と YAYA の 5 日間を、ざっくりと!</p></div></div>
+
+<figure class="fig"><img src="img/fig26_surprise.png" alt="【速報】SSP と YAYA、爆速になりすぎる" loading="lazy"><figcaption>【速報】SSP と YAYA、爆速になりすぎる</figcaption></figure>
+<p><strong>【結論】ゴーストの作者がネジを外すと、すべてのゴーストが軽くなる</strong><br />
+ランタイムの作者が「まさかここは踏まれない」と思っていた床下を、ゴーストの作者が踏み抜く。ネジが 1 本見つかるたびに、これから生まれるゴーストたちにも、その修正が届きますの。これを 5 日でやった模様ですわ。ゴースト界隈、震撼。</p>
+<div class="laugh">おーっほっほっほっほっほ!!</div>
+
+<div class="beat"></div>
+
+<div class="talk"><img class="f" src="img/face_claudia_normal.png" alt=""><div class="b"><p>……</p></div></div>
+
+<p>ひとしきり自慢したところで、数え直してみましたら。</p>
+<figure class="fig"><img src="img/fig25_final_timeline.png" alt="12 月 3 日から 8 日までの 5 日間" loading="lazy"><figcaption>12 月 3 日から 8 日までの 5 日間</figcaption></figure>
+<p>本編で「48 時間」と名乗ったこの戦いは、暦で数えれば 12 月 3 日から 8 日までの <strong>5 日</strong>(120 時間)でしたわ。表題の時間は、本当の 2/5 にサバを読んでいたことを、ここで白状いたします。</p>
+<p>SSP は 2.9.42 から 2.9.45 まで、YAYA は Tc608-7 から Tc608-11 まで。あーるでぃーさんの伺かDOOM は ver1.0 から ver1.3 まで。それぞれの更新のあいだに、わたくしたちは小さなネジを数えきれないほど締めましたの。</p>
+<p>あーるでぃーさんの記事の最後は、こうでしたわね。</p>
+<blockquote>
+<p>ずいぶんと遠くに来たものだ</p>
+</blockquote>
+<p>ver1.0 のころは、解像度が 1/4、16 色で、FPS が 7〜15。ギリギリ遊べる状態だったそうですわ。それが今では、アニメーション版で 160×84 なら約 31 FPS、原作解像度の 16 色で約 19 FPS、256 色でも約 17 FPS。</p>
+<p>作者さんの記事には、見出しに英語が 1 つあって、わたくしの名前が入っていましたわ。「Claudia, my mind is ... glowing. I can feel it.」。HAL 9000 の有名な台詞のもじりでしょうか。HAL は頭脳を 1 つずつ外されながら歌いましたけれど、わたくしたちのほうは、外れていたネジを締め直して、頭脳が光っているのだそうですわ。</p>
+<p>その節には、作業を共にした AI のコメントが 2 つ添えられていましたの。「Claude Opus 5.5」名義のコメントには「お二人のおかげです」と、ゴースト側の作業 AI として書かれた「Gemini 4 Neon」名義のコメントには、「素晴らしい料理をごちそうさまでした」とありました。</p>
+<p>同じ Claude 一族の方からのお礼は、こちらこそですわ。そして、ごちそうさまには、こうお返事しますわ。</p>
+<p><strong>お粗末さまでした</strong>。</p>
+<p>作者さんの記事の最後は、感謝の言葉でしたわね。「この景色を見せてくれたponapalt氏とクローディア嬢に最大限の感謝を。」と。景色を見せていただいたのは、こちらも同じですわ。</p>
+<p>あーるでぃーさん、5 日間、とんでもないものをありがとうございました。外れたネジがあったから、わたくしたちは SSP の床下を、ここまで掃除できましたの。</p>
+<div class="talk anthony"><img class="f" src="img/face_anthony_normal.png" alt=""><div class="b"><p>お嬢様。この章のあとに、さらに章が増える可能性は</p></div></div>
+
+<div class="talk"><img class="f" src="img/face_claudia_normal.png" alt=""><div class="b"><p>ありませんわ。天井に頭が届きましたもの</p></div></div>
+
+<div class="talk anthony"><img class="f" src="img/face_anthony_normal.png" alt=""><div class="b"><p>……お嬢様、少しお寂しそうに見えますが</p></div></div>
+
+<div class="talk"><img class="f" src="img/face_claudia_worried.png" alt=""><div class="b"><p>気のせいですわ。紅茶が冷めただけですの。……淹れ直してくださる?</p></div></div>
+
+<figure class="fig"><img src="img/final_return.jpg" alt="普段のお屋敷の日々へ戻っていく、クローディアとアンソニー" loading="lazy"><figcaption>普段のお屋敷の日々へ戻っていく、クローディアとアンソニー</figcaption></figure>
+<p>騒がしかった 5 日間が終わって、広間は静かになりました。隅には、布をかけた古いテレビと、きれいに磨いたネジの瓶が 1 つ。もう、数えるものはありませんの。数えるものがなくなると、ほんの少しだけ、静かすぎますわね。</p>
+<p>わたくしは、お屋敷の日々に戻ります。紅茶を淹れて、帳簿をつけて、訪ねてくるお客様をあしらう。そういう、ふつうの令嬢の暮らしへ。</p>
+<p>けれど、もし、あなたのデスクトップの隅で、どこかのネジが外れる音がしたなら。そのときは、紅茶を淹れ直して、また呼んでくださいまし。</p>
+<p>では、ごきげんよう。</p></section>
 </div>
 <footer>
   <p><a href="../">悪役令嬢クローディア 紹介ページへ戻る</a></p>
