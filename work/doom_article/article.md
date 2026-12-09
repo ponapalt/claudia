@@ -1154,3 +1154,20 @@ ver1.0 のころは、解像度が 1/4、16 色で、FPS が 7〜15。ギリギ�
 けれど、もし、あなたのデスクトップの隅で、どこかのネジが外れる音がしたなら。そのときは、紅茶を淹れ直して、また呼んでくださいまし。
 
 では、ごきげんよう。
+
+<!--cover-->
+<div class="cover">
+<p class="ti">ほとんど DOOM</p>
+<p class="cr"><span class="a">あーるでぃー</span><span class="b">クローディア=最適化</span></p>
+<svg class="en" viewBox="0 0 190 139" width="150" height="110" role="img" aria-label="CLAUDIA &amp; RD's MOSTLY DOOM">
+<text class="w" x="0" y="17" font-size="22" textLength="190" lengthAdjust="spacing">CLAUDIA &amp; RD's</text>
+<line class="wl" x1="0" y1="25" x2="190" y2="25"/>
+<text class="r" x="0" y="66" font-size="46" textLength="190" lengthAdjust="spacing">MOSTLY</text>
+<text class="r" x="0" y="120" font-size="60" textLength="190" lengthAdjust="spacing">DOOM</text>
+<line class="rl" x1="9" y1="131" x2="181" y2="131"/>
+<line class="rl" x1="9" y1="136" x2="181" y2="136"/>
+</svg>
+<p class="stamp">DON'T PANIC!</p>
+<p class="bunko">公爵文庫</p>
+</div>
+<!--/cover-->

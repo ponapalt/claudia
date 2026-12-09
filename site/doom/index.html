@@ -163,6 +163,37 @@ footer p { margin: 4px 0; }
   table { font-size: 13px; }
 }
 
+/* ---- 紙の外(フッターの上)に置く、古い電子書籍の表紙のパロディ。地・文字・赤は、夜会(暗い装い)と --hell の暗い値で固定 ---- */
+.cover {
+  position: relative; overflow: hidden; width: 216px; height: 308px; margin: 56px auto 8px; padding: 20px 16px 14px; border-radius: 4px;
+  background-color: #1F1218; color: #F3E6D0; border: 1px solid #C9A15E; box-shadow: var(--shadow); font-family: var(--font-ledger);
+  background-image:
+    radial-gradient(circle, rgba(243,230,208,.55) 0 .8px, transparent 1.3px),
+    radial-gradient(circle, rgba(243,230,208,.35) 0 .7px, transparent 1.2px),
+    radial-gradient(circle, rgba(243,230,208,.7) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(243,230,208,.45) 0 .8px, transparent 1.3px),
+    radial-gradient(circle, rgba(243,230,208,.3) 0 .7px, transparent 1.2px);
+  background-size: 47px 53px, 71px 59px, 113px 97px, 139px 127px, 89px 101px;
+  background-position: 9px 14px, 31px 5px, 60px 40px, 100px 77px, 17px 63px;
+}
+.cover p { margin: 0; }
+.cover .ti { font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: .02em; white-space: nowrap; }
+.cover .cr { margin-top: 3px; white-space: nowrap; line-height: 1.4; }
+.cover .cr .a { font-size: 11px; font-weight: 700; }
+.cover .cr .b { font-size: 10px; font-weight: 700; margin-left: 10px; }
+.cover .en { display: block; margin-top: 34px; overflow: visible; }
+.cover .en text { font-family: var(--font-ledger); font-weight: 800; fill: none; }
+.cover .en .w { stroke: #F3E6D0; stroke-width: .9px; }
+.cover .en .r { stroke: #E2505A; stroke-width: 1.4px; }
+.cover .en .wl { stroke: #F3E6D0; stroke-width: 1.6px; }
+.cover .en .rl { stroke: #E2505A; stroke-width: 2px; }
+.cover .stamp {
+  position: absolute; right: 12px; bottom: 32px; transform: rotate(-12deg); transform-origin: right bottom;
+  padding: 2px 9px 1px; border: 2px solid #E2505A; border-radius: 5px; color: #E2505A;
+  font-weight: 800; font-size: 14px; letter-spacing: .03em; white-space: nowrap;
+}
+.cover .bunko { position: absolute; left: 16px; bottom: 12px; font-size: 10px; letter-spacing: .12em; color: #B8A48C; }
+
 </style>
 </head>
 <body>
@@ -879,6 +910,20 @@ animation 約 21.5 万個<br />
 <p>わたくしは、お屋敷の日々に戻ります。紅茶を淹れて、帳簿をつけて、訪ねてくるお客様をあしらう。そういう、ふつうの令嬢の暮らしへ。</p>
 <p>けれど、もし、あなたのデスクトップの隅で、どこかのネジが外れる音がしたなら。そのときは、紅茶を淹れ直して、また呼んでくださいまし。</p>
 <p>では、ごきげんよう。</p></section>
+<div class="cover">
+<p class="ti">ほとんど DOOM</p>
+<p class="cr"><span class="a">あーるでぃー</span><span class="b">クローディア=最適化</span></p>
+<svg class="en" viewBox="0 0 190 139" width="150" height="110" role="img" aria-label="CLAUDIA &amp; RD's MOSTLY DOOM">
+<text class="w" x="0" y="17" font-size="22" textLength="190" lengthAdjust="spacing">CLAUDIA &amp; RD's</text>
+<line class="wl" x1="0" y1="25" x2="190" y2="25"/>
+<text class="r" x="0" y="66" font-size="46" textLength="190" lengthAdjust="spacing">MOSTLY</text>
+<text class="r" x="0" y="120" font-size="60" textLength="190" lengthAdjust="spacing">DOOM</text>
+<line class="rl" x1="9" y1="131" x2="181" y2="131"/>
+<line class="rl" x1="9" y1="136" x2="181" y2="136"/>
+</svg>
+<p class="stamp">DON'T PANIC!</p>
+<p class="bunko">公爵文庫</p>
+</div>
 </div>
 <footer>
   <p><a href="../">悪役令嬢クローディア 紹介ページへ戻る</a></p>

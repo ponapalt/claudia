@@ -14,6 +14,11 @@ URL = "https://ponadocs.shillest.net/claudia/doom/"
 
 src = open(os.path.join(ROOT, "article.md"), encoding="utf-8").read()
 
+# ---- 最終章の紙の外(フッターの上)に置く表紙。<!--cover--> と <!--/cover--> のあいだを切り出す ----
+_m = re.search(r"<!--cover-->(.*?)<!--/cover-->", src, re.S)
+cover_html = _m.group(1).strip() if _m else ""
+src = re.sub(r"<!--cover-->.*?<!--/cover-->", "", src, flags=re.S)
+
 MD_EXT = ["tables", "md_in_html", "sane_lists", "nl2br"]
 
 def md(text):
@@ -111,6 +116,7 @@ page = """<!doctype html>
 <nav class="toc"><p class="toc-title latin">Contents</p><ol>{toc}</ol></nav>
 </section>
 {sections}
+{cover}
 </div>
 <footer>
   <p><a href="../">悪役令嬢クローディア 紹介ページへ戻る</a></p>
@@ -122,7 +128,7 @@ page = """<!doctype html>
 
 title_html = html.escape(title).replace("～", "<br><small>～", 1) + ("</small>" if "～" in title else "")
 out = page.format(title=html.escape(title), title_html=title_html, url=URL, css=CSS, intro=intro_html,
-                  toc="".join(toc), sections="\n".join(secs))
+                  toc="".join(toc), sections="\n".join(secs), cover=cover_html)
 
 os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n").write(out)
