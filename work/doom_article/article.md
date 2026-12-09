@@ -445,7 +445,7 @@ SSP のヘッダ(設計図の共通部分)を変えたら、全部を組み直�
 - ゲーム画面・顔・ステータスバーの画像は伺かDOOM に同梱の [Freedoom](https://freedoom.github.io/) の素材です(BSD 3-Clause)。DOOM のソースコードは GPL-2.0 です。
 - クローディアとアンソニーの画像は、ゴースト「Claudia」のシェルからお借りしました。冒頭と打ち上げと、最終章の最後の絵は、それをもとに画像生成 AI で描いたものです。
 - 図表は Python で作りました。
-- この記事はおもしろさを優先して書いています。数字は開発の記録から取っていますが、「1,250 万皿」「定規」「目覚まし時計」などのたとえは、たとえです。正確な内容は SSP 2.9.42・2.9.43 と、YAYA Tc608-7・Tc608-8 の更新履歴をご覧ください。延長戦(第 11 章)は SSP 2.9.44 と YAYA Tc608-9・Tc608-10、延長戦 2(第 12 章)は伺かDOOM ver1.2 と YAYA Tc608-11、最終章(第 13 章)は伺かDOOM ver1.3 と SSP 2.9.45 です。
+- この記事はおもしろさを優先して書いています。数字は開発の記録から取っていますが、「1,250 万皿」「定規」「目覚まし時計」などのたとえは、たとえです。正確な内容は SSP 2.9.42・2.9.43 と、YAYA Tc608-7・Tc608-8 の更新履歴をご覧ください。延長戦(第 11 章)は SSP 2.9.44 と YAYA Tc608-9・Tc608-10、延長戦 2(第 12 章)は伺かDOOM ver1.2 と YAYA Tc608-11、最終章(第 13 章)は伺かDOOM ver1.3 と SSP 2.9.45、？？？章(第 14 章)は SSP 2.9.46 です。
 
 ## 11. 延長戦 ～クレジットのあとに貼り付けた章～
 
@@ -1155,12 +1155,45 @@ ver1.0 のころは、解像度が 1/4、16 色で、FPS が 7〜15。ギリギ�
 
 では、ごきげんよう。
 
+## 14. ？？？章 <!--notoc-->
+
+<table><tr>
+<td width="80"><img src="img/face_claudia_surprised.png" width="72"></td>
+<td>
+
+アンソニー! たいへんですわ!
+
+</td></tr></table>
+
+<table><tr>
+<td width="80"><img src="img/face_anthony_normal.png" width="72"></td>
+<td>
+
+お嬢様。つい先ほど「ありませんわ。天井に頭が届きましたもの」と仰ったばかりでは
+
+</td></tr></table>
+
+<table><tr>
+<td width="80"><img src="img/face_claudia_surprised.png" width="72"></td>
+<td>
+
+それどころではありませんの! SSP が! SSP 2.9.46 が!
+
+</td></tr></table>
+
+| | 2.9.45 | 2.9.46 | 差 |
+|---|---|---|---|
+| CPU(コア) 無操作 | 3.285 | 3.039 | -7.5% |
+| CPU(コア) 操作中 | 4.083 | 3.915 | -4.1% |
+| プライベートメモリ | 1,762MB | 945MB | **-817MB(約 -46%)** |
+| ワーキングセット | 1,564MB | 820MB | -744MB(約 -48%) |
+
 <!--cover-->
 <div class="cover">
-<p class="ti">ほとんど DOOM</p>
+<p class="ti">ほとんど破滅</p>
 <p class="cr"><span class="a">あーるでぃー</span><span class="b">クローディア=最適化</span></p>
-<svg class="en" viewBox="0 0 190 139" width="150" height="110" role="img" aria-label="CLAUDIA &amp; RD's MOSTLY DOOM">
-<text class="w" x="0" y="17" font-size="22" textLength="190" lengthAdjust="spacing">CLAUDIA &amp; RD's</text>
+<svg class="en" viewBox="0 0 190 139" width="150" height="110" role="img" aria-label="EARLDUANT'S MOSTLY DOOM">
+<text class="w" x="0" y="17" font-size="22" textLength="190" lengthAdjust="spacing">EARLDUANT'S</text>
 <line class="wl" x1="0" y1="25" x2="190" y2="25"/>
 <text class="r" x="0" y="66" font-size="46" textLength="190" lengthAdjust="spacing">MOSTLY</text>
 <text class="r" x="0" y="120" font-size="60" textLength="190" lengthAdjust="spacing">DOOM</text>

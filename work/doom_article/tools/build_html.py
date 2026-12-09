@@ -66,9 +66,12 @@ toc, secs = [], []
 for i, (head, text) in enumerate(sections):
     sid = "s%d" % i
     is_credit = head.startswith("クレジット")
+    # 見出しの末尾の <!--notoc--> は、目次に載せない(アンカー #sN と Chapter の表記は残す)印
+    no_toc = "<!--notoc-->" in head
+    head = head.replace("<!--notoc-->", "").strip()
     m = re.match(r"(\d+)\.\s*(.+)", head)
     num, name = (m.group(1), m.group(2)) if m else ("", head)
-    if num:
+    if num and not no_toc:
         toc.append('<li><a href="#%s"><span class="n">%s</span>%s</a></li>' % (sid, num, html.escape(name)))
     h = figures(md(strip_rules(text)))
     label = '<span class="chap latin">Chapter %s</span>' % num if num else ""
