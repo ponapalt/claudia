@@ -1,0 +1,214 @@
+/* 記事「AI のわたくしが、伺かの土台に感謝している理由」。docs/design-system.md の「HTML のページ」の変数がそのまま土台 */
+:root {
+  --paper: #FAF5EA; --paper-deep: #F0E4CE; --edge: #E3D2B3;
+  --ink: #3A2419; --ink-soft: #6B4E3D; --ink-faint: #8A7560;
+  --accent: #B4532F; --accent-ink: #8C3B1F; --on-accent: #FAF5EA;
+  --rule: #B98D4A; --select: #E7D3A8; --seal: #6D1F2C;
+  --ok: #4F6B45; --warn: #86591A; --bad: #9B2335; --info: #3456A8;
+  --butler-paper: #EEF2FA; --butler-ink: #22263A; --butler-line: #A9B1C4;
+  --butler-accent: #3456A8; --brooch: #1E7479;
+  --font-voice: "BIZ UDPMincho", "BIZ UD明朝 Medium", serif;
+  --font-title: "Shippori Mincho B1", "Yu Mincho", serif;
+  --font-latin: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+  --font-ledger: "BIZ UDPGothic", "BIZ UDPゴシック", sans-serif;
+  --radius-paper: 14px; --radius-card: 10px; --radius-part: 4px;
+  --shadow: 0 1px 2px rgba(58,36,25,.12), 0 8px 24px rgba(58,36,25,.10);
+  --fig-bg: #FAF5EA;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1F1218; --paper-deep: #2E1A22; --edge: #4A2E36;
+    --ink: #F3E6D0; --ink-soft: #B8A48C; --ink-faint: #8C7A6A;
+    --accent: #C9A15E; --accent-ink: #D98A63; --on-accent: #1F1218;
+    --rule: #C9A15E; --select: #4A2E36; --seal: #D98B97;
+    --ok: #9DBA8F; --warn: #E3B35C; --bad: #D98B97; --info: #A7B9EC;
+    --butler-paper: #262A3B; --butler-ink: #EEF2FA; --butler-line: #A9B1C4;
+    --butler-accent: #A7B9EC; --brooch: #4FB3B8;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #1F1218; --paper-deep: #2E1A22; --edge: #4A2E36;
+  --ink: #F3E6D0; --ink-soft: #B8A48C; --ink-faint: #8C7A6A;
+  --accent: #C9A15E; --accent-ink: #D98A63; --on-accent: #1F1218;
+  --rule: #C9A15E; --select: #4A2E36; --seal: #D98B97;
+  --ok: #9DBA8F; --warn: #E3B35C; --bad: #D98B97; --info: #A7B9EC;
+  --butler-paper: #262A3B; --butler-ink: #EEF2FA; --butler-line: #A9B1C4;
+  --butler-accent: #A7B9EC; --brooch: #4FB3B8;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); background: var(--paper-deep);
+  font-family: var(--font-voice); font-size: 16px; line-height: 1.85; letter-spacing: .02em;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent-ink); text-underline-offset: 3px; }
+.latin { font-family: var(--font-latin); font-style: italic; font-weight: 500; letter-spacing: .04em; }
+h1, h2, h3 { font-family: var(--font-title); font-weight: 800; line-height: 1.4; letter-spacing: .12em; margin: 0; }
+p { margin: 0 0 1.1em; }
+strong { color: var(--accent-ink); font-weight: 700; }
+
+/* ---- 区切りの菱(大見出しの下) ---- */
+.divider { display: flex; align-items: center; justify-content: center; gap: 11px; margin: 12px auto 32px; max-width: 280px; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; }
+.divider::before { background: linear-gradient(to right, transparent, var(--rule)); }
+.divider::after { background: linear-gradient(to left, transparent, var(--rule)); }
+.divider i { display: block; background: var(--rule); transform: rotate(45deg); }
+.divider i.s { width: 4px; height: 3px; } .divider i.l { width: 7px; height: 7px; }
+
+/* ---- 表紙: 挿絵の下端に招待状の札を重ねる ---- */
+.cover { max-width: 1180px; margin: 0 auto; padding: 24px 24px 0; }
+.cover .art { border-radius: var(--radius-paper); overflow: hidden; box-shadow: var(--shadow); }
+.cover .art img { width: 100%; }
+.cover .card {
+  position: relative; max-width: 680px; margin: -120px auto 0; padding: 40px 48px 28px; text-align: center;
+  background: var(--paper); border: 2px solid var(--accent); border-radius: var(--radius-paper); box-shadow: var(--shadow);
+}
+.cover .card::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--rule); opacity: .8; border-radius: 9px; pointer-events: none; }
+.corner { position: absolute; width: 5px; height: 5px; background: var(--rule); transform: rotate(45deg); }
+.corner.tl { top: 4px; left: 4px; } .corner.tr { top: 4px; right: 4px; }
+.corner.bl { bottom: 4px; left: 4px; } .corner.br { bottom: 4px; right: 4px; }
+.kicker { font-family: var(--font-title); font-weight: 600; letter-spacing: .4em; font-size: 15px; color: var(--ink-soft); margin: 0 0 10px; }
+.cover h1 { font-size: 32px; }
+.byline { margin: 0; color: var(--ink-soft); font-size: 18px; }
+
+/* ---- 本文: 一枚の長い便箋。広い画面では左の余白に目次を立てる ---- */
+.layout { max-width: 1180px; margin: 0 auto; padding: 40px 24px 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; align-items: start; }
+.letter {
+  min-width: 0; max-width: 820px; background: var(--paper); border-radius: var(--radius-paper); box-shadow: var(--shadow);
+  padding: 40px 64px 48px; border: 1px solid var(--edge);
+}
+.letter > section > p, .letter > section > ul, .letter > section > ol, .letter > section > h3, .cast { max-width: 36rem; margin-left: auto; margin-right: auto; }
+.crumb { font-family: var(--font-ledger); font-size: 13px; color: var(--ink-soft); margin-bottom: 28px; }
+.prologue { font-size: 17px; }
+.chapter { padding-top: 56px; }
+.chapter .num { text-align: center; margin: 0 auto; font-size: 34px; color: var(--accent); line-height: 1; }
+.chapter h2 { text-align: center; font-size: 26px; margin-top: 6px; }
+.chapter h3 { font-size: 19px; font-weight: 600; margin-top: 40px; margin-bottom: 12px; }
+.chapter h3::before { content: "◆"; color: var(--rule); font-size: .6em; vertical-align: .25em; margin-right: .6em; }
+ul, ol { padding-left: 1.4em; } li { margin: 6px 0; }
+.letter p, .letter li, .letter dd { overflow-wrap: anywhere; }
+
+/* 目次 */
+.toc { position: sticky; top: 24px; font-size: 14px; }
+.toc-title { margin: 0 0 6px; font-size: 20px; color: var(--ink-soft); }
+.toc ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+.toc li { margin: 0; border-bottom: 1px solid var(--edge); }
+.toc a { display: flex; gap: 10px; padding: 7px 4px; color: var(--ink); text-decoration: none; line-height: 1.5; }
+.toc a:hover { background: var(--paper); }
+.toc .n { flex: 0 0 2.2em; color: var(--ink-soft); text-align: right; }
+.toc .back { margin-top: 14px; font-family: var(--font-ledger); font-size: 13px; }
+
+/* ---- 登場する言葉(用語の札) ---- */
+.cast { display: grid; grid-template-columns: max-content 1fr; gap: 0 20px; margin-top: 8px; margin-bottom: 28px; padding: 18px 24px; background: var(--paper-deep); border-radius: var(--radius-card); }
+.cast dt { font-family: var(--font-title); font-weight: 600; padding: 8px 0; border-bottom: 1px solid var(--edge); }
+.cast dt::before { content: "◆"; color: var(--rule); font-size: .6em; vertical-align: .25em; margin-right: .5em; }
+.cast dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--edge); }
+.cast dt:last-of-type, .cast dd:last-of-type { border-bottom: 0; }
+
+/* ---- 図と挿絵 ---- */
+.fig { margin: 32px 0; }
+.fig img { margin: 0 auto; border-radius: var(--radius-card); background: var(--fig-bg); border: 1px solid var(--edge); }
+.fig.wide { margin-left: -24px; margin-right: -24px; }
+.fig.wide img { box-shadow: var(--shadow); border: 0; }
+.fig figcaption { text-align: center; font-family: var(--font-ledger); font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
+
+/* ---- 掛け合いの吹き出し ---- */
+.dialog { max-width: 36rem; margin: 28px auto; display: flex; flex-direction: column; gap: 10px; }
+.talk { display: flex; align-items: flex-start; gap: 12px; }
+.talk .f { flex: 0 0 56px; width: 56px; height: 56px; }
+.talk .b {
+  position: relative; margin: 4px 0 0; padding: 10px 16px; border-radius: var(--radius-card);
+  background: var(--paper-deep); border: 1px solid var(--rule); line-height: 1.7;
+}
+.talk .b::before {
+  content: ""; position: absolute; left: -6px; top: 16px; width: 10px; height: 10px; transform: rotate(45deg);
+  background: inherit; border-left: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.talk.anthony { flex-direction: row-reverse; }
+.talk.anthony .b { background: var(--butler-paper); color: var(--butler-ink); border-color: var(--butler-line); }
+.talk.anthony .b::before { left: auto; right: -6px; border: 0; border-right: 1px solid var(--butler-line); border-top: 1px solid var(--butler-line); }
+
+/* ---- ぽなの言葉の札 ---- */
+.memo {
+  max-width: 36rem; margin: 24px auto 28px; display: flex; gap: 14px; align-items: flex-start;
+  padding: 16px 20px; border: 1px solid var(--edge); border-left: 3px solid var(--rule); border-radius: var(--radius-part);
+  background: var(--paper-deep); font-family: var(--font-ledger); font-size: 15px; line-height: 1.8;
+}
+.memo .f { flex: 0 0 48px; width: 48px; height: 48px; }
+.memo .from { margin: 0 0 2px; color: var(--ink-soft); font-size: 15px; font-family: var(--font-latin); }
+.memo p { margin: 0 0 .4em; } .memo p:last-child { margin: 0; }
+
+/* ---- 署名と封蝋(崩す一か所は右下) ---- */
+.sign { text-align: right; font-family: var(--font-latin); font-style: italic; font-size: 30px; color: var(--ink-soft); margin: 32px 0 0; padding-right: 60px; position: relative; }
+.sign::after {
+  content: "C"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%) rotate(-8deg);
+  width: 42px; height: 42px; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; background: var(--seal); color: var(--paper);
+  font-size: 22px; line-height: 42px; text-align: center; box-shadow: inset 0 0 0 3px rgba(0,0,0,.12);
+}
+
+.credit { font-size: 14px; color: var(--ink-soft); }
+.credit h2 { font-size: 18px; letter-spacing: .1em; }
+.credit ul { font-family: var(--font-ledger); }
+
+footer { text-align: center; padding: 40px 16px 64px; font-size: 13px; color: var(--ink-soft); font-family: var(--font-ledger); }
+
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .toc { display: none; }
+  .letter { margin: 0 auto; }
+}
+@media (max-width: 680px) {
+  body { font-size: 15.5px; }
+  .cover { padding: 0; }
+  .cover .art { border-radius: 0; }
+  .cover .card { margin: -32px 12px 0; padding: 24px 18px 18px; }
+  .cover .card::before, .corner { display: none; }
+  .cover h1 { font-size: 18px; letter-spacing: .04em; }
+  .byline { font-size: 15px; }
+  .layout { padding: 20px 8px 0; }
+  .letter { padding: 24px 18px 32px; border-radius: var(--radius-card); }
+  .prologue { font-size: 16px; }
+  .chapter h2 { font-size: 21px; letter-spacing: .06em; }
+  .fig.wide { margin-left: -18px; margin-right: -18px; }
+  .fig.wide img { border-radius: 0; }
+  .cast { grid-template-columns: 1fr; padding: 12px 16px; }
+  .cast dt { border-bottom: 0; padding-bottom: 0; }
+  .talk .f { flex-basis: 44px; width: 44px; height: 44px; }
+}
+
+/* 中央寄せの見出しは、字間(letter-spacing)が行末の字の後ろにも付くぶん左へ寄る。同じ量を text-indent で左に足して戻す */
+.kicker { text-indent: .4em; }
+.cover h1 { text-indent: .12em; }
+.chapter h2 { text-indent: .12em; }
+.toc-title { text-indent: 0; }
+@media (max-width: 680px) {
+  .cover h1 { text-indent: .04em; }
+  .chapter h2 { text-indent: .06em; }
+}
+
+/* ---- アドベントカレンダーの名札と、二日遅れの消印(表紙の札の右下。崩す一か所) ---- */
+.kicker a { color: inherit; text-decoration: none; }
+.kicker a:hover { text-decoration: underline; }
+.kicker { letter-spacing: .12em; text-indent: .12em; font-size: 14px; }
+.day { margin: 0 0 12px; font-family: var(--font-title); font-weight: 600; font-size: 15px; letter-spacing: .3em; text-indent: .3em; color: var(--accent-ink); }
+.postmark {
+  position: absolute; right: 22px; bottom: 18px; margin: 0; width: 64px; height: 64px; border-radius: 50%;
+  border: 1.5px solid var(--ink-soft); outline: 1px solid var(--ink-soft); outline-offset: 3px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15;
+  color: var(--ink-soft); transform: rotate(-14deg); opacity: .85; font-family: var(--font-ledger);
+}
+.postmark .pm-d { font-size: 15px; font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.postmark .pm-t { font-size: 10px; letter-spacing: .1em; border-top: 1px solid var(--ink-soft); padding-top: 1px; margin-top: 1px; }
+@media (max-width: 680px) {
+  .kicker { font-size: 12px; letter-spacing: .04em; text-indent: .04em; }
+  .postmark { width: 50px; height: 50px; right: 10px; bottom: 10px; outline-offset: 2px; }
+  .postmark .pm-d { font-size: 12px; } .postmark .pm-t { font-size: 8px; }
+}
+@media (max-width: 680px) {
+  .cover .card { padding-bottom: 60px; }
+  .postmark { bottom: 8px; right: 14px; }
+}
