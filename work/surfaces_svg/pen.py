@@ -14,6 +14,10 @@ def nid(p='i'):
     return f'{p}{_n[0]}'
 
 
+def restart_ids():
+    _n[0] = 0
+
+
 def emit(s):
     out.append(s)
 

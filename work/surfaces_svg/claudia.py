@@ -8,6 +8,8 @@
 
 python claudia.py          全部の衣装を描く（dress は claudia.svg / claudia.png、ほかは claudia_<名前>.*）
 python claudia.py base     指定した衣装だけを描く
+
+表情と姿勢の差分は surfaces.py が描く。ここには素の表情の絵と、差分のための差し込み口（LOOK）だけを置く。
 """
 import math
 import os
@@ -348,9 +350,9 @@ def chemise():
 
 
 # ---------------------------------------------------------------- 足とスカート
-def shoes():
-    for x in (462, 538):
-        fill(sp([(x - 28, 1440), (x - 20, 1480), (x + 20, 1480), (x + 28, 1440)]), '#F7C9B5')
+def shoes(at=(462, 538), instep='#F7C9B5'):
+    for x in at:
+        fill(sp([(x - 28, 1440), (x - 20, 1480), (x + 20, 1480), (x + 28, 1440)]), instep)
         d = [(x - 35, 1440, 'c'), (x - 34, 1488), (x - 21, 1508), (x, 1511), (x + 21, 1508), (x + 34, 1488), (x + 35, 1440, 'c'),
              (x + 26, 1452), (x, 1476), (x - 26, 1452)]
         with shape(d, BR, BRL, 3):
@@ -497,10 +499,19 @@ def bodice():
     ruffle([(420, 602), (450, 618), (476, 630), (498, 646, 'c'), (520, 630), (548, 618), (590, 594)], [(424, 626), (452, 642), (478, 655), (498, 672, 'c'), (518, 655), (544, 642), (588, 619)], 13, 6, WH, WHS, WHL, 2, folds=.8)
 
 
+def turn(deg, cx, cy):
+    """(cx, cy) を中心に、点を deg 度（時計回り）回す関数。"""
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    return lambda x, y: (cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c)
+
+
 @tailored
-def puff_sleeves():
+def puff_sleeves(swing=(0, 0)):
+    """パフスリーブ。swing は、腕を開いたときに袖を外へ振る角度（画面左、画面右）。"""
     for m in (0, 1):
-        q = (lambda p: p) if not m else (lambda p: mir(p, 502))
+        t = turn(swing[m], 400, 566)
+        w = (lambda p: [tuple(t(*a[:2])) + tuple(a[2:]) for a in p]) if swing[m] else (lambda p: p)
+        q = w if not m else (lambda p: mir(w(p), 502))
         ruffle(q([(346, 658), (385, 668), (424, 670)]), q([(324, 688), (372, 702), (424, 698)]), 8, 8, WH, WHS, WHL, 2.2, m)
         with shape(q([(394, 550, 'c'), (368, 564), (342, 596), (322, 622), (326, 646), (346, 663), (386, 670), (424, 668, 'c'), (430, 610), (416, 566)]), WH, WHL, 2.8):
             fill(sp(q([(424, 560), (404, 600), (398, 640), (372, 656), (330, 640), (346, 672), (440, 680)])), WHS)
@@ -557,10 +568,11 @@ def gem(x, y, rx, ry):
 
 
 # ---------------------------------------------------------------- 扇
-def fan():
-    cx, cy, R, r = 731, 786, 152, 58
+def fan(cx=731, cy=786, a0=125, a1=16, R=152):
+    """開いた扇。(cx, cy) は要、a0 から a1 は開く向き（度。右が 0、上が 90）。"""
+    r = R - 94 if R == 152 else R * .38
     pt = lambda a, q: (cx + q * math.cos(math.radians(a)), cy - q * math.sin(math.radians(a)))
-    a0, a1, n = 125, 16, 11
+    n = 11
     st = (a1 - a0) / n
     edge = []
     for i in range(n):
@@ -685,27 +697,91 @@ def inward(pts):
     return [(p[0] - EYE_INNER * max(0, -p[0] - 6) / 24,) + tuple(p[1:]) for p in pts]
 
 
+# まぶたの下ろし方。上まつげの弧を、直線 a + b * x へ k の割合だけ寄せる（b が負なら目尻が上がる）。
+# wide は、弧の形のまま上げる量
+LIDS = {
+    'drowsy': (-9, -.1, .82),  # 半目
+    'proud': (-13.5, -.12, .8),  # 目を細めた余裕の顔
+    'cross': (-14.5, -.16, .8),  # つんと澄ました不機嫌
+    'glare': (-7.5, -.14, .85),  # 不機嫌な半目
+    'worried': (-16, .09, .75),
+    'sad': (-7.5, .04, .8),
+}
+WIDE = 7.5
+
+# 閉じた目。まつげだけを描く。(まつげの形, 目尻の小さなまつげ, まぶたの線)
+# 帯の太さは、開いた目の上まつげ（LASH_TOP と LASH_BOTTOM の間）に見た目をそろえる。細いと顔が落ち着かない
+CLOSED_WIDTH = .88  # 閉じた目の幅。開いた目より少し狭くして控えめにする。太さは変わらない
+CLOSED = {
+    'closed': ([(-32, 5.5, 'c'), (-13, 8.4), (4, 9.2), (20, 7.8), (32, 4), (45, -1.5, 'c'), (39.5, 9), (24, 15.4), (4, 17.8), (-14, 16.2), (-24, 13), (-31, 8, 'c')],
+               [[(20, 13), (29, 20)], [(30, 11), (40, 15.5)]], [(-18, -5), (-2, -3), (14, -4.2)]),
+    # にっこりも高笑いも、弧の浅い、上品に細めた目にする
+    'smile': ([(-33, 10, 'c'), (-17, -.2), (0, -4.2), (15, -4), (29, 0), (44, 0, 'c'), (37, 6.2), (38, 12.5, 'c'), (27.5, 8.8), (14, 5), (0, 4.6), (-14, 7.6), (-23, 11), (-32, 12.2, 'c')],
+              [[(21, 6), (31, 13)]], [(-15, -12.5), (1, -16), (17, -14)]),
+}
+
+
+def lid_shift(lid):
+    """まぶたの動きを、x での上下の移動量を返す関数にする。"""
+    if lid == 'wide':
+        return lambda x: -WIDE * max(.35, 1 - (abs(x - 3) / 40) ** 2)
+    a, b, k = LIDS[lid]
+
+    def dy(x):
+        for (x0, y0), (x1, y1) in zip(LASH_TOP, LASH_TOP[1:]):
+            if x <= x1 or x1 == LASH_TOP[-1][0]:
+                t = min(1, max(0, (x - x0) / (x1 - x0)))
+                return k * (a + b * x - y0 - (y1 - y0) * t)
+    return dy
+
+
+def move_lid(pts, lid, part=1):
+    """上のまぶたに付く点だけを、lid に合わせて動かす。"""
+    if not lid:
+        return pts
+    dy = lid_shift(lid)
+    return [(p[0], p[1] + dy(p[0]) * part * min(1, max(.3, -p[1] / 10))) + tuple(p[2:]) for p in pts]
+
+
 def eye_frame(cx, cy, s=1):
     """目の座標系。s = -1 で左右を裏返す。"""
     emit(f'<g transform="translate({cx} {cy + EYE_BOTTOM * EYE_SIZE * (1 - EYE_TALL):.2f}) scale({s * EYE_SIZE} {EYE_SIZE * EYE_TALL:.3f})">')
 
 
-def upper_lash(cx, cy, m):
+def upper_lash(cx, cy, m, lid=None):
     """上まつげと二重の線。目尻が髪に隠れないように、横髪のあとに描く。"""
     s = -1 if m else 1
     eye_frame(cx, cy, s)
+    if lid in CLOSED:
+        narrow = lambda pts: [(5 + (p[0] - 5) * CLOSED_WIDTH,) + tuple(p[1:]) for p in pts]
+        lash, *small, crease = map(narrow, (CLOSED[lid][0], *CLOSED[lid][1], CLOSED[lid][2]))
+        fill(sp(inward(lash)), grad([(0, '#7A4132'), (.22, '#35201F'), (.82, '#35201F'), (1, '#7E4430')], x2=1, y2=.3))
+        for z in small:
+            ink(z, '#35201F', 3.4, .05, .8)
+        ink(inward(crease), '#B9785F', 2.2, .4, .6)
+        emit('</g>')
+        return
     # 目尻は外へ跳ね、下へも小さく折れる。目頭は二つに割れて抜ける
     lash = [(-30, -10, 'c')] + LASH_TOP[1:] + [(45, -14.5, 'c'), (38, -9)] + LASH_BOTTOM + [(-29, -4, 'c'), (-24, -10.5, 'c')]
+    if lid:
+        dy = lid_shift(lid)
+        lash = [(p[0], p[1] + dy(p[0])) + tuple(p[2:]) for p in lash]
     fill(sp(inward(lash)), grad([(0, '#7A4132'), (.22, '#35201F'), (.82, '#35201F'), (1, '#7E4430')], x2=1, y2=.3))
-    ink(inward([(-24, -23), (-8, -29.5), (11, -32)]), '#B9785F', 2.2, .4, .6)
+    ink(inward(move_lid([(-24, -23), (-8, -29.5), (11, -32)], lid, .75)), '#B9785F', 2.2, .4, .6)
     emit('</g>')
 
 
-def eye(cx, cy, m):
-    """目。m は画面左の目（左右反転）。上まつげは upper_lash が描く。"""
+def eye(cx, cy, m, lid=None, gaze=(0, 0)):
+    """目。m は画面左の目（左右反転）。上まつげは upper_lash が描く。gaze は瞳をずらす量（画面の向き）。"""
+    if lid in CLOSED:
+        return
     s = -1 if m else 1
     eye_frame(cx, cy, s)
-    with shape(inward(WHITE), '#FFFEFD'):
+    white = inward(move_lid(WHITE, lid))
+    looking = any(gaze)
+    with shape(white, '#FFFEFD'):
+        if looking:
+            emit(f'<g transform="translate({s * gaze[0]} {gaze[1]})">')
         with shape(IRIS, grad([(0, '#33205C'), (.5, '#5F409B'), (1, '#9A74D2')])):
             fill(sp([(-20, 5), (-10, 8), (0, 9), (10, 8), (20, 5), (18, 24), (-18, 24)]), '#A985E0')
             fill(sp([(-14, 13), (0, 15.5), (14, 13), (12, 24), (-12, 24)]), '#DDB8F6')
@@ -714,14 +790,27 @@ def eye(cx, cy, m):
         # 縁は底の中ほどから一周する。底は細く抜く
         ring = sample(IRIS[6:] + IRIS[:6], closed=True)
         ink(ring + ring[:1], '#2B174C', 2.8, .22, .22, raw=True)
+        if looking:
+            emit('</g>')
         # まぶたの影
-        fill(sp([(-40, -2), (-22, -8), (-7, -12.5), (6, -14), (19, -12), (27, -8), (33, 4), (40, -30), (-34, -34)]), '#8F7FA8', .36)
+        fill(sp(move_lid([(-40, -2), (-22, -8), (-7, -12.5), (6, -14), (19, -12), (27, -8), (33, 4), (40, -30), (-34, -34)], lid)), '#8F7FA8', .36)
     # 下まつげは小さな点だけ
     for x, y in ((18.5, 19.5), (23, 17)):
         ink([(x, y), (x + 1.8, y + 4)], '#7A4636', 2.2, .1, .6)
     emit('</g>')
     # 照りは左右とも同じ側に置く。大は瞳の左上の端、小は右の端に寄せる
     eye_frame(cx, cy)
+    if lid or looking:
+        # まぶたが下りた分だけ照りも下げて縮め、目の外へ出ないように切り抜く
+        d = lid_shift(lid)(-10 * s) if lid else 0
+        r = 1 - max(0, d) * .025
+        warp[0] = (lambda x, y: (-x, y)) if m else None
+        with shape(white, 'none'):
+            warp[0] = None
+            emit(f'<ellipse cx="{-10 + gaze[0]}" cy="{-11 + d * .8 + gaze[1]:.1f}" rx="{6.2 * r:.1f}" ry="{7.2 * r:.1f}" fill="#fff"/>'
+                 f'<ellipse cx="{11 + gaze[0]}" cy="{10 + gaze[1]}" rx="3.3" ry="4" fill="#fff" opacity=".95"/>')
+        emit('</g>')
+        return
     emit('<ellipse cx="-10" cy="-11" rx="6.2" ry="7.2" fill="#fff" transform="rotate(12 -10 -11)"/>'
          '<ellipse cx="11" cy="10" rx="3.3" ry="4" fill="#fff" opacity=".95"/></g>')
 
@@ -844,7 +933,68 @@ def ears():
             fill(sp(q([(408, 380), (396, 373), (388, 378), (389, 394), (396, 410), (408, 416)])), '#F8C9B8')
 
 
-def head(ornaments=True):
+# 眉。顔の中心線からの距離と高さ（眉頭から眉尻へ）
+BROWS = {
+    'calm': [(34, 322.5), (57, 324), (78, 329), (97, 338)],
+    'flat': [(34, 330), (57, 328), (78, 331), (97, 339)],
+    'raised': [(36, 311), (56, 309), (78, 315), (97, 327)],
+    'cross': [(32, 337), (50, 331.5), (71, 328), (94, 330)],
+    'worried': [(33, 318), (45, 326), (66, 334), (95, 339)],
+    'sad': [(32, 332), (45, 341), (66, 349), (94, 353)],
+}
+
+
+def mouth(kind, x, y):
+    """口。(x, y) は口の中心。"""
+    line = '#9A4A3A'
+    at = lambda *p: [(x + a, y + b) + tuple(c) for a, b, *c in p]
+    curve = {
+        'smile': ((-17, -2.5), (-8, .3), (0, 1.1), (8, .3), (17, -2.5)),
+        'shy': ((-8.5, -.9), (-4, .5), (0, .9), (4, .5), (8.5, -.9)),
+        'uneasy': ((-13, 1.5), (-7, -1.8), (-1, -1), (5, .8), (12, -1.5)),
+        'frown': ((-14, 4), (-8, -.6), (0, -2.4), (8, -.6), (14, 4)),
+        'pout': ((-9, 1.8), (-4.5, -.6), (0, -1.3), (4.5, -.6), (9, 1.8)),
+        'tiny': ((-7.5, 2), (-3.5, -.8), (0, -1.4), (3.5, -.8), (7.5, 2)),
+    }
+    if kind in curve:
+        ink(at(*curve[kind]), line, 2.4, .2, .2)
+        return
+    dark, tongue = '#B9544F', '#F49A93'
+    if kind == 'laugh':
+        # 高笑い。大口にせず、口角を上げた小さめの口にする。歯は上の縁に細く覗くだけ
+        lip = at((-17, -7, 'c'), (-8, -6.4), (0, -6.2), (8, -6.4), (17, -7, 'c'), (15, 2), (8, 10.5), (0, 13), (-8, 10.5), (-15, 2))
+        with shape(lip, dark, line, 2.4):
+            fill(sp(at((-15, 10), (-8, 4), (0, 2.6), (8, 4), (15, 10), (8, 18), (-8, 18))), tongue)
+            fill(sp(at((-14, -8, 'c'), (0, -7.4), (14, -8, 'c'), (8, -3.7), (0, -3.3), (-8, -3.7))), '#FFFDFA')
+        for m in (-1, 1):
+            ink(at((m * 17, -7), (m * 19.5, -8.2)), line, 2.2, .1, .7)
+        return
+    w, h = dict(open=(13.5, 15), o=(7, 7.5))[kind]
+    with shape(at((0, -h), (w * .8, -h * .62), (w, h * .15), (w * .68, h * .8), (0, h), (-w * .68, h * .8), (-w, h * .15), (-w * .8, -h * .62)), dark, line, 2.6):
+        fill(sp(at((-w, h * .5), (0, -h * .15), (w, h * .5), (w, h * 1.4), (-w, h * 1.4))), tongue)
+
+
+# 表情と姿勢の指定。ここにあるのは素の表情の値で、差分は surfaces.py の SURFACES にある
+LOOK = dict(
+    lid=None,  # LIDS か CLOSED の名前、または wide
+    gaze=(0, 0),  # 瞳をずらす量
+    brow='calm', mouth='smile',
+    blush=1,  # 頬の赤みの強さ
+    gloom=0,  # 額から目元へ落ちる影の濃さ
+    dip=0,  # うつむいて（正）、または仰いで（負）、目鼻が顔の中で動く量
+    head='',  # 頭と細い縦ロールに掛ける transform
+    stage='',  # 絵の全体に掛ける transform
+    body=None,  # 体と服の点を動かす関数。posture のあとに掛ける
+    hair=None,  # 後ろ髪と太い縦ロールの点を動かす関数
+    upper=None,  # 素肌の腕の代わり
+    legs=True,
+    swap={},  # 衣装の部品の差し替え
+    front=(),  # 頭より手前に描くもの。腕、扇、手をここで描くときは held を False にする
+    held=True,  # 素の姿の扇と、それを握る手を描くか
+)
+
+
+def head(ornaments=True, look=LOOK):
     emit(f'<g transform="rotate({-TILT} 502 500)">')
     warp[0] = upright
     strays()
@@ -853,7 +1003,8 @@ def head(ornaments=True):
     warp[0] = None
     ears()
     # 顔
-    bl = rgrad([(0, '#F79C88', .42), (.55, '#F9A694', .22), (1, '#FFC2B2', 0)])
+    dip, blush = look['dip'], look['blush']
+    bl = rgrad([(0, '#F79C88', .42), (.55, '#F9A694', .22), (1, '#FFC2B2', 0)] if blush == 1 else [(0, '#F4836F', min(.9, .42 * blush)), (.55, '#F79684', .22 * blush), (1, '#FFC2B2', 0)])
     # 輪郭。こめかみから頬まではほぼ直線、頬で曲がり、顎先へまっすぐ落として、先だけ小さく丸める
     face = [(FACE_CX - w, y) for w, y in ((94.5, 295), (94.5, 350), (94, 378), (92.5, 402), (89, 419), (83, 434), (74, 449), (61, 462), (34, 478.5), (13, 489.5), (0, 492))]
     with shape(face + mir(face[-2::-1], FACE_CX) + [(500, 240)], SK, SKL, 3):
@@ -867,28 +1018,31 @@ def head(ornaments=True):
             fill(sp([(500 - d * 40, 200, 'c')] + b[3:] + [(500 - d * 40, 520, 'c')]), '#F6C4B2')
         warp[0] = None
         fill(sp([(FACE_CX + x, y) for x, y in ((-96, 408), (-80, 433), (-58, 453), (-30, 470), (0, 485), (30, 470), (58, 453), (80, 433), (96, 408), (120, 520), (-120, 520))]), '#FBD9CB', .8)
+        if look['gloom']:
+            fill(sp([(390, 200), (610, 200), (610, 470), (390, 470)]), grad([(0, '#6C5C96', look['gloom']), (.55, '#75649C', look['gloom'] * .8), (.95, '#8F7FA8', 0)]))
         for x in (FACE_CX - 71, FACE_CX + 71):
-            emit(f'<ellipse cx="{x}" cy="431" rx="27" ry="13" fill="{bl}"/>')
-            for k in (-8, -1, 6):
-                ink([(x + k + 3, 427), (x + k - 2, 436)], '#F0A08E', 1.5, .4, .4, .55)
-    eye(FACE_CX - EYE_GAP, EYE_Y, 1)
-    eye(FACE_CX + EYE_GAP, EYE_Y, 0)
+            emit(f'<ellipse cx="{x}" cy="{431 + dip}" rx="{27 if blush == 1 else 32}" ry="{13 if blush == 1 else 16}" fill="{bl}"/>')
+            for k in (-8, -1, 6) if blush == 1 else (-15, -8, -1, 6, 13):
+                ink([(x + k + 3, 427 + dip), (x + k - 2, 436 + dip)], '#F0A08E' if blush == 1 else '#E9826F', 1.5 if blush == 1 else 1.9, .4, .4, .55 if blush == 1 else .7)
+    lid, gaze = look['lid'], look['gaze']
+    eye(FACE_CX - EYE_GAP, EYE_Y + dip, 1, lid, gaze)
+    eye(FACE_CX + EYE_GAP, EYE_Y + dip, 0, lid, gaze)
     # 鼻は点、口は浅い弧だけ
-    ink([(FACE_CX, 424.5), (FACE_CX + .4, 428.5)], '#D58A74', 2.4, .3, .3)
-    ink([(FACE_CX + x, y) for x, y in ((-17, 450), (-8, 452.8), (0, 453.6), (8, 452.8), (17, 450))], '#9A4A3A', 2.4, .2, .2)
+    ink([(FACE_CX, 424.5 + dip), (FACE_CX + .4, 428.5 + dip)], '#D58A74', 2.4, .3, .3)
+    mouth(look['mouth'], FACE_CX, 452.5 + dip)
     warp[0] = upright
     bangs()
     warp[0] = None
     # 前髪から透ける眉。目の上端が上がった量だけ、一緒に上げる
     up = (EYE_BOTTOM - min(y for _, y in LASH_TOP)) * EYE_SIZE * (EYE_TALL - 1)
     for m in (-1, 1):
-        ink([(FACE_CX + m * x, y - up) for x, y in ((34, 322.5), (57, 324), (78, 329), (97, 338))], '#8E5F38', 3.2, .3, .5, .85)
+        ink([(FACE_CX + m * x, y - up + dip) for x, y in BROWS[look['brow']]], '#8E5F38', 3.2, .3, .5, .85)
     warp[0] = upright
     front_locks()
     sweeps()
     warp[0] = None
-    upper_lash(FACE_CX - EYE_GAP, EYE_Y, 1)
-    upper_lash(FACE_CX + EYE_GAP, EYE_Y, 0)
+    upper_lash(FACE_CX - EYE_GAP, EYE_Y + dip, 1, lid)
+    upper_lash(FACE_CX + EYE_GAP, EYE_Y + dip, 0, lid)
     if ornaments:
         hair_ornaments()
     emit('</g>')
@@ -908,46 +1062,78 @@ OUTFITS = {
 }
 
 
-def draw(outfit):
+def draw(outfit, look=None):
     o = OUTFITS[outfit]
+    k = dict(LOOK, **(look or {}))
 
     def wear(layer):
         for part in o.get(layer, ()):
+            k['swap'].get(part, part)()
+
+    def group(transform, *parts):
+        if transform:
+            emit(f'<g transform="{transform}">')
+        for part in parts:
             part()
-    back_hair()
-    big_curls()
-    pose[0] = posture
-    legs()
-    wear('feet')
-    trunk()
-    wear('body')
-    arm_down(Skin, bare=True)
-    arm_up(Skin, bare=True)
-    wear('arms')
-    pose[0] = None
-    curl_rolls()
-    wear('item')
-    fist(o['hand'])
-    head(o.get('ornaments', True))
+        if transform:
+            emit('</g>')
+
+    def figure():
+        pose[0] = k['hair']
+        back_hair()
+        big_curls()
+        body = k['body']
+        pose[0] = (lambda x, y: body(*posture(x, y))) if body else posture
+        if k['legs']:
+            legs()
+        wear('feet')
+        trunk()
+        wear('body')
+        if k['upper']:
+            k['upper']()
+        else:
+            arm_down(Skin, bare=True)
+            arm_up(Skin, bare=True)
+        wear('arms')
+        pose[0] = None
+        group(k['head'], curl_rolls)
+        if k['held']:
+            wear('item')
+            fist(o['hand'])
+        group(k['head'], lambda: head(o.get('ornaments', True), k))
+        for part in k['front']:
+            part()
+    group(k['stage'], figure)
 
 
-def render(src, dst, scale=1):
+def start():
+    """新しい絵を描き始める。"""
+    out.clear()
+    defs.clear()
+    restart_ids()
+
+
+def render(sources, scale=1):
+    """SVG を、同じ名前の PNG にする。"""
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch(channel='chrome')
         g = b.new_page(viewport=dict(width=1024, height=1536), device_scale_factor=scale)
-        g.set_content('<style>*{margin:0}svg{display:block}</style>' + open(src, encoding='utf-8').read())
-        g.screenshot(path=dst, omit_background=True)
+        for s in sources:
+            with open(s, encoding='utf-8') as fp:
+                g.set_content('<style>*{margin:0}svg{display:block}</style>' + fp.read())
+            g.screenshot(path=s[:-3] + 'png', omit_background=True)
         b.close()
 
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
+    done = []
     for name in sys.argv[1:] or OUTFITS:
-        out.clear()
-        defs.clear()
+        start()
         draw(name)
         s = os.path.join(here, 'claudia.svg' if name == 'dress' else f'claudia_{name}.svg')
         with open(s, 'w', encoding='utf-8', newline='\n') as fp:
             fp.write(svg())
-        render(s, s[:-3] + 'png')
+        done.append(s)
+    render(done)
