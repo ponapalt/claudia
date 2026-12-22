@@ -383,21 +383,22 @@ POSES[1010]['arms'] = arms(pinched_arm(0, 0, 0))
 POSES[1011]['arms'] = arms(pinched_arm(-48, -12, 6))
 
 SURFACES = {**FACES, **POSES}
+ANTHONY = (10, 11, 19)
 UNDER = {29: ground_shadow}  # 絵のいちばん下に、動かさずに描くもの
 
 
 def sheet(here):
-    """描いてある絵を並べた見本。上の段に顔、下の段に全身を置く。"""
+    """描いてある絵を並べた見本。上の段に顔、下の段に全身を置く。アンソニー（anthony.py）の絵もあれば最後に並べる。"""
     from PIL import Image, ImageDraw
     ims = {}
-    for n in SURFACES:
+    for n in (*SURFACES, *ANTHONY):
         p = os.path.join(here, f'surface{n:02}.png')
         if os.path.exists(p):
             im = Image.open(p).convert('RGBA')
             ims[n] = Image.alpha_composite(Image.new('RGBA', im.size, '#dde4ea'), im).convert('RGB')
     W, box, cols = 256, (330, 250, 670, 530), 6
     fh, ph = round(W * 280 / 340), round(W * 1.5)
-    faces, poses = [n for n in ims if n in FACES], [n for n in ims if n in POSES]
+    faces, poses = [n for n in ims if n in FACES], [n for n in ims if n not in FACES]
     pw = W * cols // 4
     ph = round(pw * 1.5)
     rows = lambda k, n: (len(k) + n - 1) // n
