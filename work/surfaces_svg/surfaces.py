@@ -234,17 +234,31 @@ def startled_arm():
          [(388, 746), (371, 756), (354, 748)], creases=([(394, 706), (384, 712), (373, 711)],))
 
 
+# 浮いた足。(靴の外側の縁, 履き口の縁, 照りの位置)。縁はどちらも画面左の上から爪先を回って右の上まで。上の端は裾に隠れる
+DANGLING = [
+    ([(441, 1376), (439, 1424), (443, 1456), (456, 1482), (474, 1491), (491, 1483), (500, 1458), (500, 1424), (496, 1376)],
+     [(449, 1376), (451, 1418), (460, 1441), (472, 1447.5), (484, 1440), (491, 1418), (490, 1376)], (463, 1466)),
+    ([(511, 1376), (510, 1420), (507, 1454), (506, 1484), (514, 1508), (531, 1517), (549, 1509), (561, 1484), (567, 1450), (571, 1420), (566, 1376)],
+     [(518, 1376), (518, 1420), (519, 1450), (524, 1468), (535, 1474), (546, 1465), (554, 1444), (560, 1418), (558, 1376)], (525, 1492)),
+]
+
+
+@seen
 def dangling_shoes():
-    """つま先を下へ向けて垂れた足。スカートの広がりは受けない。"""
-    keep, pose[0] = pose[0], c.posture
-    # 脚は足首から先を細くすぼめて、靴の中に収める
-    k = lambda y: ease((y - 1390) / 60)
-    moved(lambda x, y: (x + ((464 if x < 500 else 536) - x) * .35 * k(y), min(y, 1480)), c.legs)()
-    for x, y, a in ((462, 1432, 5), (537, 1450, -5)):
-        def f(px, py, t=turn(a, x, y), x=x, y=y):
-            return t(x + (px - 462) * .93, y + (py - 1440) * 1.32)
-        moved(f, lambda: c.shoes((462,), Skin.fill))()
-    pose[0] = keep
+    """つま先を下へ向けて垂れた足。足首は履き口にそのまま収まる。"""
+    for out_, mouth, (hx, hy) in DANGLING:
+        x0, x1 = mouth[0][0], mouth[-1][0]
+        with shape([mouth[0] + ('c',)] + mouth[1:-1] + [mouth[-1] + ('c',)], Skin.fill):
+            # 裾の落ち影と、足首の陰
+            fill(sp([(x0 - 9, 1370), (x1 + 9, 1370), (x1 + 9, 1412), ((x0 + x1) / 2, 1420), (x0 - 9, 1412)]), '#F7C9B5')
+            fill(sp([(x1 + 4, 1376), (x1 + 6, 1440), (x1 - 14, 1470), (x1 - 8, 1420), (x1 - 8, 1376)]), Skin.shade)
+        with shape([out_[0] + ('c',)] + out_[1:-1] + [out_[-1] + ('c',), mouth[-1] + ('c',)] + mouth[-2:0:-1] + [mouth[0] + ('c',)], BR, BRL, 3):
+            n = len(out_) // 2
+            bx, by = out_[n]
+            fill(sp([(out_[1][0] - 8, by - 30), (bx - 18, by - 12), (bx, by - 7), (bx + 18, by - 13), (out_[-2][0] + 8, by - 34), (out_[-2][0] + 8, by + 10), (out_[1][0] - 8, by + 10)]), BRS)
+            fill(sp([(out_[-1][0] + 10, 1376), (out_[-1][0] - 5, 1430), (bx + 16, by - 32), (bx + 10, by - 6), (bx + 50, by - 6)]), BRS, .6)
+            ink([(p[0] + 3.5, p[1]) for p in out_[1:4]], BRH, 3, .4, .5, .8)
+            fill(sp([(hx - 7, hy), (hx - 2, hy - 6), (hx + 5, hy - 5), (hx + 3, hy + 3), (hx - 4, hy + 5)]), '#C99B88')
 
 
 def ground_shadow():
@@ -276,7 +290,7 @@ def pinched_arm(dx, dy, elbow):
 
 
 def curtsy(sink, grab, hem, feet):
-    """お辞儀の体。sink は腰を落とす量、grab は布をつまんで動かす量、hem は左の裾を上げる量。足は動かさない。"""
+    """お辞儀の体。sink は腰を落とす量、grab は布をつまんで動かす量、hem は左の裾を上げる量。feet は靴の (x, 底の y, 大きさ, 傾き)。足は動かさない。"""
     P = (312, 938)  # つまむ所の、動かす前の位置
 
     def skirt(x, y):
@@ -312,8 +326,12 @@ def curtsy(sink, grab, hem, feet):
         fill(sp([(190, 1350, 'c'), (356, 1340, 'c'), (350, 1425, 'c'), (190, 1418, 'c')]), '#CDB9AB')
 
     def shoes():
-        for x, y, s in feet:
-            moved(lambda px, py, x=x, y=y, s=s: (x + (px - 462) * s, y + (py - 1511) * s), lambda: c.shoes((462,)))()
+        # 裾の変形には巻き込まず、腰を落とした分だけ戻して床に置く
+        keep, pose[0] = pose[0], lambda x, y: (x, y - sink)
+        for x, y, s, a in feet:
+            t = turn(a, x, y)
+            moved(lambda px, py: t(x + (px - 462) * s, y + (py - 1511) * s), lambda: c.shoes((462,)))()
+        pose[0] = keep
 
     return dict(body=body, swap={c.shoes: shoes, c.underskirt: lambda: (lining(), c.underskirt()), c.overskirt: lambda: (c.overskirt(), folds())}, stage=f'translate(0 {sink})')
 
@@ -376,8 +394,8 @@ POSES = {
              arms=arms(elbow(2 * MID - 362, 750, 1), None),
              swap={c.shoes: dangling_shoes},
              front=(startled_arm, lambda: grip(396, 572, 4, True), lambda: fan(731, 786, 112, 3), lambda: c.fist(wearing('hand')))),
-    1010: dict(curtsy(6, (-14, -44), 26, ((462, 1511, 1), (538, 1511, 1))), dip=2, head='translate(0 3)'),
-    1011: dict(curtsy(20, (-62, -56), 84, ((440, 1494, .86), (500, 1511, 1.04))), dip=5, head='translate(0 9)'),
+    1010: dict(curtsy(6, (-14, -44), 26, ((462, 1511, 1, 0), (538, 1511, 1, 0))), dip=2, head='translate(0 3)'),
+    1011: dict(curtsy(20, (-62, -56), 84, ((447, 1492, .88, 9), (500, 1511, 1.04, 0))), dip=5, head='translate(0 9)'),
 }
 POSES[1010]['arms'] = arms(pinched_arm(0, 0, 0))
 POSES[1011]['arms'] = arms(pinched_arm(-48, -12, 6))
