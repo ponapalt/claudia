@@ -430,7 +430,7 @@ POSES = {
             arms=arms(elbow(2 * MID - 356, 746, 1), elbow(614, 764)), front=(hand_on_chest, raised_arm)),
     4: dict(lid='sad', brow='sad', mouth='frown', gloom=.62, dip=8, head='translate(0 15)', fan=(655, 958, -33, -122, 128), hand=(hanging_hand,),
             arms=arms(arms_hanging, none)),
-    5: dict(lid='smile', brow='calm', mouth='laugh', blush=1.4, dip=-6, head='translate(0 -4) rotate(-5 500 490)', swing=(24, 0), fan=(646, 562, 124, 15, 146), hand=(lambda: grip(637, 546, 1),),
+    5: dict(lid='smile', brow='calm', mouth='laugh', blush=1.4, dip=-6, head='translate(0 -4) rotate(-11 500 490)', swing=(24, 0), fan=(646, 562, 124, 15, 146), hand=(lambda: grip(637, 546, 1),),
             arms=arms(hand_on_hip, elbow(646, 748), 24), front=(arm_aloft,)),
     8: dict(lid='drowsy', brow='flat', fan=(541, 588, 151, 29, 132), hand=(lambda: grip(543, 567, -3),),
             arms=arms(None, elbow(620, 766)), front=(arm_across,)),
