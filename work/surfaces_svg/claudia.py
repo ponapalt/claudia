@@ -1231,7 +1231,8 @@ def render(sources, scale=1):
     """SVG を、同じ名前の PNG にする。"""
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch(channel='chrome')
+        # GPU で描くと、同じ SVG でも Chrome を起動するたびに画素が変わることがある
+        b = p.chromium.launch(channel='chrome', args=['--disable-gpu'])
         g = b.new_page(viewport=dict(width=1024, height=1536), device_scale_factor=scale)
         for s in sources:
             with open(s, encoding='utf-8') as fp:

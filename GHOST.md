@@ -110,7 +110,7 @@
      - 扇の種類は `fans.py`。要の位置、向き、大きさを受け取って、開いた形と閉じた形（27 番で口元に当てる）を描く。姿勢ごとの位置は `surfaces.py` の `fan` と `closed`。足すときは、`fans.py` の `FANS`、`build_shell.py` の `FANS`、`descript.txt`、`surfacetable.txt` に足す。姿を見るのは `python surfaces.py --fan harisen`（出力はコミットしない）。
   2. `python build_shell.py --hits` で、`shell/master/` の画像と `surfaces.txt` を作る。クローディアは 333x500 に縮小、アンソニーは高さ 300px に縮小して 333x500 の下端中央に置く。`--hits` を付けると、当たり判定の塗り分け図 `surfaces/hits.png` も作る。
   - 当たり判定は、部品を描く関数ごとに 1 色で塗った絵（`dye`）を Chrome に描かせ、その色の範囲を多角形にする。部品を足したら `dye` に色を、`regions` に判定の名前との対応を足す。
-  - ブラウザの描画は、同じ SVG でも実行のたびに値が数段揺れることがある。表情のパーツは顔の外の揺らぎを捨て、値で 10 を超える差があれば止まる。
+  - Chrome は `--disable-gpu` で起動する（`claudia.py` の `render`）。GPU で描くと、同じ SVG でも起動のたびに画素が変わることがあり、直していない画像まで差分に出る。CPU で描いても、Chrome の版や PC が変われば変わりうる。表情のパーツは顔の外の揺らぎを捨て、値で 10 を超える差があれば止まる。
   - `descript.txt` と `surfacetable.txt` は手で書く。
   - `delete.txt` に載っている名前（`shell\master\surface1.png`、`6`、`7`、`11`、`25`、`26`）の画像は、更新のときに消されるので作らない。
 - 各シェルの `thumbnail.png`（SSP のシェルのメニューで、カーソルを重ねると出る）は、`work/thumbnail/make-shell-thumbnails.ps1` がシェルのフォルダの `surface0.png` と `surface10.png` から作る。名前は `descript.txt`、添え書きは `work/thumbnail/shell-text.txt` から取る。シェルを足したら、添え書きの行とスクリプトの `-Shell` の既定値にも足す。
