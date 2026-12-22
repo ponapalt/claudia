@@ -4,7 +4,7 @@ craftman,ponapalt&claudia
 craftmanw,ponapalt&claudia
 craftmanurl,https://ponadocs.shillest.net/claudia/
 
-name,Master
+name,Premiere
 type,shell
 
 seriko.use_self_alpha,1

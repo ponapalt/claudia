@@ -26,7 +26,7 @@
 
 - ゴースト全体（辞書、シェル画像を含む）を Unlicense（パブリックドメイン）とする。ルートの `LICENSE` を参照。
 - 辞書などは紺野ややめ（Public Domain / Unlicense）がもと。
-- シェル `shell/master/` の画像は、作者が Claude と相談しながら gpt-image-2.5-flare で生成したもの（元素材は `work/surfaces/`、1024x1536 を縮小。クローディアは高さ 500px（333x500）、アンソニーは高さ 300px に縮小して 333x500 の透明キャンバスの下端中央に配置）。Unlicense なので編集してよい。
+- シェル `shell/master/`（`Premiere`）の画像は、Claude が書いた Python（`work/surfaces_svg/`）が座標から描く SVG で、画像生成は使っていない。`shell/master_old/`（`Classic`）の画像は、作者が Claude と相談しながら gpt-image-2.5-flare で生成したもの（元素材は `work/surfaces/`）。`shell/small/`（`Small`）も画像生成（「ちびシェル」の節）。どれも Unlicense なので編集してよい。
 
 ## 辞書の構成
 
@@ -44,7 +44,7 @@
 | `yaya_menu.dic` | メニュー `OpenMenu` と、選択肢ごとの処理 `Menu_*` |
 | `yaya_communicate.dic` | ユーザーとの会話（`TalkToUser`。言葉ごとの分岐は上から順に見る）、他のゴーストとの会話（`TalkTo*` / `ReplyTo*`。紺野ややめとは `TalkTo_紺野ややめ` / `ReplyTo_紺野ややめ`） |
 | `yaya_change.dic` | ゴーストの切り替えや呼び出しのときのトーク |
-| `yaya_etc.dic` | シェル変更（`OnShellChanging` / `OnShellChanged`。通常シェル `Master` とちびシェル `Small` のあいだの切り替えには専用のトークがあり、それ以外は汎用のトーク。`OnShellChanged` には切り替え前のシェル名が来ないので、`OnShellChanging` の Reference1 を一時変数 `shellnow` に覚えて見分ける。そのため、`OnShellChanging` が送られない切り替え方で起動直後に `Small` から `Master` へ戻したときは、汎用のトークになる）、インストール、消滅（vanish）、ネットワーク更新、ヘッドライン、時刻合わせなどのイベント。PC の様子（バッテリー、デバイスの抜き差し、壁紙の変更、音楽の再生） |
+| `yaya_etc.dic` | シェル変更（`OnShellChanging` / `OnShellChanged`。ふつうの大きさのシェル（`Premiere`、`Classic`）とちびシェル `Small` のあいだと、`Premiere` と `Classic` のあいだの切り替えには専用のトークがあり、それ以外は汎用のトーク。`Classic` は以前の肖像画に見立てる。`OnShellChanged` には切り替え前のシェル名が来ないので、`OnShellChanging` の Reference1 を一時変数 `shellnow` に覚えて見分ける。そのため、`OnShellChanging` が送られない切り替え方で起動直後に `Small` から戻したときは、汎用のトークになる）、インストール、消滅（vanish）、ネットワーク更新、ヘッドライン、時刻合わせなどのイベント。PC の様子（バッテリー、デバイスの抜き差し、壁紙の変更、音楽の再生） |
 | `yaya_string.dic` | メニュー項目やおすすめサイトなどのリソース（`On_*`） |
 | `yaya_word.dic` | トーク中に埋め込む単語（`%(tea)` 紅茶、`%(sweets)` お菓子、`%(food)` 料理） |
 | `yaya_claudecode.dic` | Claude Code のセッションの見張り（`CC.*`）。`%USERPROFILE%\.claude\sessions\*.json` を `\![execute,filewatch]` で見張り（`OnClaudeCodeDir` / `OnClaudeCodeFile`）、返事待ちのベルと 5 分ごとのリマインダ、長考と完了、新しいセッション、会話の記録（`%USERPROFILE%\.claude\projects\...\<sessionId>.jsonl`）から拾ったセッションの題名（`ai-title`）での呼びかけ、長考が片付いたときの働きぶりの報告（`CC.TurnStats`。依頼を受けてから使ったツールと失敗の数）、休憩のすすめ（続けて 2 時間ごと）、通知領域のアイコンの切り替えを行う。見張りは `OnBoot` の `CC.Start` で立てる。メニュー「Claude Code は？」（`Menu_CLAUDECODE`。Claude Code を使っている PC では動いていなくても出る）は、上端の見出しで切り替える 5 頁で、「実行中」（`CC.PageRun`。動いていなければ空欄のひとこと）、「作業履歴」（`CC.PageHist`）、「新規起動」（`CC.PageNew`）、「お知らせ」（`CCH.Page`。`yaya_cchook.dic`）、「導入物」（`CCI.Page`。`yaya_ccinv.dic`）がある。見出しは全角 23 字の 1 行に収めるので、今の 22 字から頁を足すときは名前を短くする。履歴は `history.jsonl` の末尾から sessionId ごとの最後の依頼を拾い（`CC.HistScan`。約 60 日まで。`FREADJSONL`（yaya.dll Tc608-6 以降）で時刻・sessionId・作業フォルダだけを取り出して読む。この起動で最初の 1 回だけ末尾から遡り、読んだ位置と結果を保存しない一時変数 `cchist*` に覚えて、以後は増えた行だけを足す。履歴が縮んだら捨てて読み直す）、会話の記録が残っているもの（Claude Code が約 30 日で片付けるので、履歴の大半は開けない）だけを新しい順に 6 件ずつ並べる。各件には、会話の記録の最後のメッセージの時刻（`CC.LineSec`。行の `timestamp`。ファイルの更新時刻は開いただけで変わるので使わない）と、そこから 1 時間以内かどうかの印（温／冷。プロンプトキャッシュの目安。`CC.HistFresh`）を添える。選ぶと `OnCCResume`（`CC.Resume`）が、作業フォルダを cwd にして `EXECUTE('claude', '-r "<sessionId>"', 作業フォルダ)` で続きを開く（**第 3 引数の作業フォルダは yaya.dll Tc604-1 以降**）。動いているセッションは印を付けて選べなくする。「新規起動」は、同じ `history.jsonl` から作業フォルダを重ねずに最後に使った新しい順で 6 件ずつ並べ（`CC.DirList`。実在するものだけ。約 60 日分）、選ぶと `OnCCNew`（`CC.NewSession`）が、そのフォルダを cwd にして `EXECUTE('claude', '', 作業フォルダ)` で新しく始める。選択肢にはパスを載せず、そのフォルダで最後に依頼したセッションの sessionId を載せて、開くときに引き直す。作業履歴と新規起動の頁の下端には、起動先を切り替える選択肢「起動先：CLI／アプリ」がある（`CC.LaunchItem`、`OnCCLaunch`。選んだ先をグローバル変数 `ccapp` に覚える。1 がアプリ、0 が CLI）。まだ切り替えていない（`ccapp` が未設定の）間は、入っているほうに自動で合わせる（`CC.UseApp`）。CLI が入っていれば CLI（両方入っていても CLI）、アプリだけならアプリ、どちらも見つからなければ CLI。CLI は `%USERPROFILE%\.local\bin\claude.exe`、`%APPDATA%\npm\claude.cmd`、PATH のフォルダ（`WindowsApps` 以下は除く）の `claude.exe` / `claude.cmd` の有無（`CC.HasCli`）、アプリは `%LOCALAPPDATA%\Packages` の下に、名前が `Claude` / `Anthropic.Claude` / `AnthropicPBC.Claude` のどれかで、あとに `_` と 13 文字が付くフォルダ（例: `AnthropicPBC.Claude_fnn82j28hfe8t`。公式の説明では `Claude_pzs8sxrjxfjjc`）があるか（`CC.HasApp`。パッケージ名は配布や署名で変わりうるので列挙して正規表現で探す。`WindowsApps` 本体は一般ユーザーには一覧できない）で見る。`%USERPROFILE%\.claude` はアプリの Code も作るので判定に使わない。アプリは Claude のデスクトップアプリ（MSIX。`claude://` を受け付ける）で、`EXECUTE` に URL を渡して開く。続きは `claude://resume?session=<sessionId>`（CLI の記録をアプリに取り込む。作業フォルダは使わない）、新規は `claude://code/new?folder=<STRENCODE で URL エンコードした作業フォルダ>`（Code の新規セッションの作業フォルダを埋めて開くだけで、依頼は始めない）。アプリが入っていないと `EXECUTE` の戻り値が 33 未満になり、その旨を話す。実行中の頁は CLI の見張り（セッションのファイル）の結果なので、起動先に関係しない詳しい仕組みは先頭のコメントにある |
@@ -71,30 +71,51 @@
   - 3 不安は困惑、心配、ちょっとした困りごと（失敗の知らせ、入力の誤りなど）。4 落胆は、寂しさや傷心など、はっきり気落ちした場面だけ
   - 7 不機嫌は、拗ねる、叱る、反発する場面。照れ隠しは 9、困っているだけなら 3
   - 27 考え中は、答えを探して考えている場面（思案、思い出そうとする、何にするか選ぶ）。考えあぐねて困っているなら 3、目を閉じて静かに物思いにふけるなら 6、企みなら 26
-- 28 お辞儀は、挨拶やお礼、お見送りなど、令嬢らしく礼をする場面で使う。`\s[28]` にすると、`animation100`（`runonce`、`exclusive`）が `base` で 0 → 1010 → 1011（1.2 秒止まる）→ 1010 → 0 と動き、そのあとは 0 番と同じ姿（まばたきもする）になる。1010（膝を曲げ始め）と 1011（いちばん深いお辞儀）はそのためのコマで、トークでは使わない（`__parts`）。元素材は `work/surfaces/surface1010.png`（682x1024）と `surface1011.png`（1024x1536）で、他の立ち絵と同じく 333x500 に縮小し、1011 は靴の下端を 0 番（y=491）にそろえるため 3px 下へずらした。1010 と 1011 には当たり判定を置いていないので、動いている間（約 1.6 秒）はなでもつつきも効かない
-- ドラッグ中の浮いた姿として、クローディアの 29 番とアンソニーの 19 番がある（元素材は `work/surfaces/`、他の立ち絵と同じ縮小と配置）。`yaya_mouse.dic` の `OnMouseDragStart` / `OnMouseDragEnd` だけで使い、トークでは使わない。
-- 1000（目閉じ）と 1001（半目）は、0 番のまばたき（`animation0`、1001→1000→1001）に使うパーツ。1700（目閉じ）と 1701（半目）は、7 番と 9 番のまばたき（同じ順）に使うパーツ。1910 は 9 番の頬紅。どれもトークでは使わない（`surfacetable.txt` で `__parts` に入れている）。
-- クローディアの 1・3・6・7・9・25・26 番は画像を持たず、`surfaces.txt` の `element` で 0 番の上に表情のパーツを重ねて作っている（1 は `claudia_eyes_1.png`、3 は `claudia_eyes_3.png`、6 は 1000、7 と 9 は `claudia_eyes_7.png`、25 は `claudia_eyes_25.png`、26 は `claudia_eyes_26.png`）。9 番は、さらに `animation9999`（`runonce`）で頬紅の 1910 を重ねている。
-- クローディアの表情のパーツ（1000、1001、1700、1701、1910、`claudia_eyes_*.png`）は、立ち絵の左上から顔のまわりまでを切り出した大きさで、どれも `0,0` に重ねる。
-- アンソニーの 11 番は画像を持たず、`surfaces.txt` の `element` で 10 番の上に目と眉のパーツ `anthony_eyes11.png` を重ねて作っている（体の色味を 10 番とそろえるため）。
-- 当たり判定（`surfaces.txt` の `collision`）:
-  - クローディア: `Head`、`Face`、`Bust`、`Hair`（左右の巻き髪）、`Fan`（扇。サーフェスごとに位置が違い、2・4・5・8・27 は別の位置。27 は閉じた扇が口元にあり、`Face` を口の上までに縮めている。8 は扇が口元にあるので、`Face` を扇より上の目のまわりまでに縮め、右の `Hair` も扇と重ならないよう狭めている）、`Skirt`（裾）、`Foot`（左右の靴）
-  - アンソニー: `Tray`、`Head`（頭のひれ）、`Face`、`Body`、`Foot`
+- 28 お辞儀は、挨拶やお礼、お見送りなど、令嬢らしく礼をする場面で使う。`\s[28]` にすると、`animation100`（`runonce`、`exclusive`）が `base` で 0 → 1010 → 1011（1.2 秒止まる）→ 1010 → 0 と動き、そのあとは 0 番と同じ姿（まばたきもする）になる。1010（膝を曲げ始め）と 1011（いちばん深いお辞儀）はそのためのコマで、トークでは使わない（`__parts`）。1010 と 1011 には当たり判定を置いていないので、動いている間（約 1.6 秒）はなでもつつきも効かない
+- ドラッグ中の浮いた姿として、クローディアの 29 番とアンソニーの 19 番がある。`yaya_mouse.dic` の `OnMouseDragStart` / `OnMouseDragEnd` だけで使い、トークでは使わない。
+
+次は `shell/master/`（`Premiere`）の作り。画像と `surfaces.txt` は `work/surfaces_svg/build_shell.py` が作るので、手で直さない（「シェルの構成と作り方」の節）。
+
+- 1000（目閉じ）と 1001（半目）は、0 番のまばたき（`animation0`、1001→1000→1001）に使うパーツ。1700（目閉じ）と 1701（半目）は 7 番の、1900 と 1901 は 9 番（頬紅つき）のまばたき（同じ順）に使うパーツ。1910 は 9 番の頬紅。どれもトークでは使わない（`surfacetable.txt` で `__parts` に入れている）。
+- クローディアの 1・3・6・7・9・25・26 番は画像を持たず、`surfaces.txt` の `element` で 0 番の上に表情のパーツを重ねて作っている（1 は `claudia_eyes_1.png`、3 は `claudia_eyes_3.png`、6 は 1000、7 と 9 は `claudia_eyes_7.png`、25 は `claudia_eyes_25.png`、26 は `claudia_eyes_26.png`）。9 番は、さらに `element` で頬紅の 1910 を重ねている。
+- 表情のパーツ（1000、1001、1700、1701、1900、1901、1910、`claudia_eyes_*.png`、`anthony_eyes11.png`）は、土台の絵と違う画素だけを不透明で持ち、立ち絵の左上からその範囲までを切り出した大きさで、どれも `0,0` に重ねる。
+- アンソニーの 11 番は画像を持たず、`surfaces.txt` の `element` で 10 番の上に目と眉のパーツ `anthony_eyes11.png` を重ねて作っている。
+- 当たり判定（`surfaces.txt` の `collisionex` の `polygon`）は、部品の見えている形そのままの多角形。手前の部品に隠れた所は、手前の判定になる。
+  - クローディア: `Head`（眉より上の髪とティアラ）、`Rose`（髪の白薔薇と葉。`Premiere` だけにあり、反応は `MouseMove0Rose` と `MouseDoubleClick0Rose`）、`Face`（顔。目のあいだに垂れる前髪も含む）、`Bust`（胴着の上のほう）、`Hair`（眉より下の髪。巻き髪も含む）、`Fan`、`Skirt`（裾。y=400 より下だけ）、`Foot`（左右の靴）
+  - アンソニー: `Tray`（カップとクッキーも含む）、`Head`（頭のひれと、眉より上）、`Face`、`Body`（胴。腕と燕尾は含めない）、`Foot`
+  - スカートの上のほうと腕に判定を置かないのは、メニューが「反応の無い所のダブルクリック」で開くため。広げるときは、メニューを開ける余白が残るかを考える。
 - シェルは `seriko.use_self_alpha,1` で PNG のアルファを使う。
-- 生成した画像は体の内側のアルファが 252〜253 で、255 になっていない。元素材やシェルの画像を足したり作り直したりしたら、`powershell -NoProfile -ExecutionPolicy Bypass -File work/surfaces/fix-alpha.ps1` で、アルファ 240〜254 を 255 にそろえる（既定で `work/surfaces/` と `shell/master/` の全部。`-DryRun` で数えるだけ、`-Path` で対象を絞る）。
+
+## シェルの構成と作り方（`shell/master/`、`shell/master_old/`）
+
+| フォルダ | 名前 | 中身 |
+|---|---|---|
+| `shell/master/` | `Premiere` | 既定のシェル。SVG で描いた立ち絵 |
+| `shell/master_old/` | `Classic` | 2026-12 まで `shell/master/`（`Master`）だった、画像生成の立ち絵。nar と更新にも入れる |
+| `shell/small/` | `Small` | ちびシェル（次の節） |
+
+- SSP は、選択中のシェルを名前ではなくフォルダ（`ghost/master/profile/ghost.dat` の `shell,shell\master\`）で覚える。`Master` を使っていた利用者は、更新するとそのまま `Premiere` になる。
+- `Premiere` の作り方（Python に numpy、opencv-python、Pillow、playwright と、Chrome が要る）:
+  1. `work/surfaces_svg/` の `claudia.py`（素の絵、衣装）、`surfaces.py`（クローディアの表情と姿勢）、`anthony.py` で絵を直し、`python surfaces.py [番号...]` と `python anthony.py [番号...]` で `surfaces/` の SVG と PNG（1024x1536）を描く。
+  2. `python build_shell.py --hits` で、`shell/master/` の画像と `surfaces.txt` を作る。クローディアは 333x500 に縮小、アンソニーは高さ 300px に縮小して 333x500 の下端中央に置く。`--hits` を付けると、当たり判定の塗り分け図 `surfaces/hits.png` も作る。
+  - 当たり判定は、部品を描く関数ごとに 1 色で塗った絵（`dye`）を Chrome に描かせ、その色の範囲を多角形にする。部品を足したら `dye` に色を、`regions` に判定の名前との対応を足す。
+  - ブラウザの描画は、同じ SVG でも実行のたびに値が数段揺れることがある。表情のパーツは顔の外の揺らぎを捨て、値で 10 を超える差があれば止まる。
+  - `descript.txt` と `surfacetable.txt` は手で書く。
+  - `delete.txt` に載っている名前（`shell\master\surface1.png`、`6`、`7`、`11`、`25`、`26`）の画像は、更新のときに消されるので作らない。
+- `Classic` の画像は体の内側のアルファが 252〜253 で生成される。元素材（`work/surfaces/`）や画像を直したら、`powershell -NoProfile -ExecutionPolicy Bypass -File work/surfaces/fix-alpha.ps1` で、アルファ 240〜254 を 255 にそろえる（既定で `work/surfaces/` と `shell/master_old/` の全部。`-DryRun` で数えるだけ、`-Path` で対象を絞る）。`surfaces.txt` は手で書いた矩形などの当たり判定で、9 番の頬紅（1910）は `animation9999` で重ね、1900・1901 は無い。
 
 ## ちびシェル（`shell/small/`）
 
-- 名前は `Small`。2.5 頭身のちびキャラのシェルで、Codex Pets の 1 セル（192x208）に合わせて作った。サーフェス番号（0〜9、25〜29、10・11・19）と、当たり判定の名前（`Head` `Face` `Bust` `Hair` `Fan` `Skirt` `Foot`、`Tray` `Body`）は master と同じなので、辞書はそのまま使える。
-- 大きさ: クローディアは 192x208 のキャンバスに高さ約 200px（足元 y=204、中心 x=96。元画像 1024x1536 の倍率 148/1024）、アンソニーは 112x128 に高さ約 120px（足元 y=124、中心 x=56。倍率 104/1024）。高さの比は master と同じ 5:3。
-- 元素材と作り方（master の `work/surfaces/` とは別）:
-  - 画像は gpt-image-2.6-flare で作った。まず `work/surfaces/` の master の絵を参照にちびの基準（クローディアは `src/claudia_0.png`、アンソニーは `src/anthony_10.png`）を作り、表情と姿は基準を編集して派生させた。Unlicense。
+- 名前は `Small`。2.5 頭身のちびキャラのシェルで、Codex Pets の 1 セル（192x208）に合わせて作った。サーフェス番号（0〜9、25〜29、10・11・19）と、当たり判定の名前（`Head` `Face` `Bust` `Hair` `Fan` `Skirt` `Foot`、`Tray` `Body`）は master と同じ（master だけの `Rose` は無い）なので、辞書はそのまま使える。
+- 大きさ: クローディアは 192x208 のキャンバスに高さ約 200px（足元 y=204、中心 x=96。元画像 1024x1536 の倍率 148/1024）、アンソニーは 112x128 に高さ約 120px（足元 y=124、中心 x=56。倍率 104/1024）。高さの比は master_old と同じ 5:3。
+- 元素材と作り方（master_old の `work/surfaces/` とは別）:
+  - 画像は gpt-image-2.6-flare で作った。まず `work/surfaces/` の master_old の絵を参照にちびの基準（クローディアは `src/claudia_0.png`、アンソニーは `src/anthony_10.png`）を作り、表情と姿は基準を編集して派生させた。Unlicense。
   - 表情の差分は、顔の矩形だけを編集させて基準に貼り、色味を合わせてから縮小した小さなパーツ（`claudia_eyes_*.png`、`anthony_eyes11.png`。クローディアは (67,56) に重ねる。顔全体は 59x32、まばたきの 1000・1001・1700・1701 は目と眉だけの 59x26）。貼る矩形（`tools.py` の `FACE_RECT` / `EYE_RECT`）は、基準（0 番）の睫毛や眉の端まで覆う広さにする。狭いと、閉じた目で基準の睫毛・眉が矩形の外に残る。ただし 7 番は、生成した絵があごや頬の髪の形まで描き直していて、顔だけ貼ると継ぎ目が出るので、パーツにせず立ち絵まるごと（`surface7.png`）にした。まばたきの 1700・1701 は、7 の絵（`src/e07.png`）を入力にして目だけ作り直した絵（候補 `e1700c`、`e1701c`）を、7 の絵の上に貼って作る（0 番ではなく）。広げたら、顔のパーツの位置（`build-info.json`）に合わせて `surfaces.txt` の重ね位置を直す。26 と 1001 は、目つきが鋭いと「怖い」ので、睫毛を短く細く、目を丸く残した絵（候補 `e26c`、`e1001c`）を使う。
   - `work/surfaces_small/src/` に採用した生成画像だけを置く（顔の編集は顔まわりの切り抜き）。候補を全部入れた `draft/` は約 120MB（72 枚）あるのでコミットしない（`.gitignore`）。
   - `python work/surfaces_small/build.py` が `src/` から `shell/small/*.png` を作る（Pillow・numpy・scipy が要る）。縮小、足元の位置そろえ、アルファ 240〜254 の 255 化、アルファ 15 以下（SSP が描く 9〜15 の縮小のすそを含む）の透明化、小さな島の除去までを行う。`--import-picks` を付けると、先に `draft/` の採用分を `src/` に取り込む（`PICKS` に候補の名前がある）。`python work/surfaces_small/review.py` で、合成した全サーフェスの見本を作れる。
   - `surfaces.txt`（座標と当たり判定）と `descript.txt` は手で書いている。画像を作り直して位置が動いたら、`build-info.json`（`build.py` が書く）の座標と見比べて直す。
-- 確かめ方: **`scripts/check-shell.ps1` は master しか見ない**（small の `surfaces.txt` を壊しても通る。実験で確かめた）。small は `scripts/dump-surface.ps1 -Shell small -Surface 0-9,25-29,1000,1001,1010,1011,1700,1701`（アンソニーは `-Scope 1 -Surface 10,11,19`。`-Collision` で当たり判定、`-Animation 100 -Sheet` でお辞儀のコマ）で、SSP に合成させて見る。試験用 SSP が動いていると、数回に 1 回 `no frame ... was written` で失敗することがある（繰り返せば通る）。
-- master との違い:
+- 確かめ方: **`scripts/check-shell.ps1` は master しか見ない**（master_old も同じ。small の `surfaces.txt` を壊しても通る。実験で確かめた）。small は `scripts/dump-surface.ps1 -Shell small -Surface 0-9,25-29,1000,1001,1010,1011,1700,1701`（アンソニーは `-Scope 1 -Surface 10,11,19`。`-Collision` で当たり判定、`-Animation 100 -Sheet` でお辞儀のコマ）で、SSP に合成させて見る。試験用 SSP が動いていると、数回に 1 回 `no frame ... was written` で失敗することがある（繰り返せば通る）。
+- master_old との違い:
   - 7 番は 0 番に表情のパーツを重ねず、立ち絵の画像（`surface7.png`）を持つ。顔の形が 0 番と少し違う（あごが数 px 下がる）。
   - 9 番は頬紅のアニメ（1910）を使わず、頬紅つきの顔のパーツ（`claudia_eyes_9.png`）を重ねる。まばたきは付けていない（目の差分で頬紅が消えてしまうため）。
   - 28 番（お辞儀）の 1010 は頭が 9px、1011 は 25px ほど沈む。足元はそろえてある。1010・1011 と、ドラッグ中の 19・29 には当たり判定を置いていない。

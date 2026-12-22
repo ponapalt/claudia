@@ -7,12 +7,12 @@
 # antialiased edges and the feathered edges of parts) keep their alpha.
 #
 # By default it fixes the full-size sources (work/surfaces/*.png) and the shell images
-# (shell/master/*.png) in place; the files are in git, so compare and revert there.
+# (shell/master_old/*.png) in place; the files are in git, so compare and revert there.
 # Files that need no change are not rewritten.
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File work/surfaces/fix-alpha.ps1 -DryRun
 #   powershell -NoProfile -ExecutionPolicy Bypass -File work/surfaces/fix-alpha.ps1
-#   ... fix-alpha.ps1 -Path shell/master/surface0.png   (only these files or folders)
+#   ... fix-alpha.ps1 -Path shell/master_old/surface0.png   (only these files or folders)
 
 param(
     [string[]]$Path,
@@ -65,7 +65,7 @@ public static class ClaudiaFixAlpha
 '@
 }
 
-if (-not $Path) { $Path = @('work/surfaces', 'shell/master') }
+if (-not $Path) { $Path = @('work/surfaces', 'shell/master_old') }
 $files = @()
 foreach ($item in @($Path | ForEach-Object { $_ -split ',' } | Where-Object { $_ })) {
     $full = if ([IO.Path]::IsPathRooted($item)) { $item } else { Join-Path $root $item }

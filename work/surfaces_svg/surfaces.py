@@ -377,6 +377,8 @@ FACES = {
     1001: dict(lid='drowsy'),
     1700: dict(lid='closed', brow='cross', mouth='pout'),
     1701: dict(lid='glare', brow='cross', mouth='pout'),
+    1900: dict(lid='closed', brow='cross', mouth='pout', blush=2.1),  # 9 のまばたき
+    1901: dict(lid='glare', brow='cross', mouth='pout', blush=2.1),
 }
 
 POSES = {

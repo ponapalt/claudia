@@ -39,5 +39,7 @@ group,__disabled
 	1011,__parts
 	1700,__parts
 	1701,__parts
+	1900,__parts
+	1901,__parts
 	1910,__parts
 }
