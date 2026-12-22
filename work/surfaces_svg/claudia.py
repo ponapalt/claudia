@@ -704,10 +704,14 @@ LIDS = {
     'proud': (-13.5, -.12, .8),  # 目を細めた余裕の顔
     'cross': (-14.5, -.16, .8),  # つんと澄ました不機嫌
     'glare': (-7.5, -.14, .85),  # 不機嫌な半目
-    'worried': (-16, .09, .75),
     'sad': (-7.5, .04, .8),
 }
 WIDE = 7.5
+# 弧の丸みを残したまま、上まつげを c + d * x だけ動かす（d が正なら目頭側が開き、目尻側が下がる）
+LEANS = {
+    'worried': (1, .15),  # 心配そうに目尻を下げる
+    'musing': (-2.5, .1),  # 思案。目を丸く開いて、睨んで見えないようにする
+}
 
 # 閉じた目。まつげだけを描く。(まつげの形, 目尻の小さなまつげ, まぶたの線)
 # 帯の太さは、開いた目の上まつげ（LASH_TOP と LASH_BOTTOM の間）に見た目をそろえる。細いと顔が落ち着かない
@@ -725,6 +729,9 @@ def lid_shift(lid):
     """まぶたの動きを、x での上下の移動量を返す関数にする。"""
     if lid == 'wide':
         return lambda x: -WIDE * max(.35, 1 - (abs(x - 3) / 40) ** 2)
+    if lid in LEANS:
+        c, d = LEANS[lid]
+        return lambda x: c + d * max(-30, min(40, x))
     a, b, k = LIDS[lid]
 
     def dy(x):
@@ -807,8 +814,8 @@ def eye(cx, cy, m, lid=None, gaze=(0, 0)):
         warp[0] = (lambda x, y: (-x, y)) if m else None
         with shape(white, 'none'):
             warp[0] = None
-            emit(f'<ellipse cx="{-10 + gaze[0]}" cy="{-11 + d * .8 + gaze[1]:.1f}" rx="{6.2 * r:.1f}" ry="{7.2 * r:.1f}" fill="#fff"/>'
-                 f'<ellipse cx="{11 + gaze[0]}" cy="{10 + gaze[1]}" rx="3.3" ry="4" fill="#fff" opacity=".95"/>')
+            emit(f'<ellipse cx="{-10 + gaze[0]}" cy="{-11 + d * .8 + gaze[1] * .4:.1f}" rx="{6.2 * r:.1f}" ry="{7.2 * r:.1f}" fill="#fff"/>'
+                 f'<ellipse cx="{11 + gaze[0]}" cy="{10 + gaze[1] * .6:.1f}" rx="3.3" ry="4" fill="#fff" opacity=".95"/>')
         emit('</g>')
         return
     emit('<ellipse cx="-10" cy="-11" rx="6.2" ry="7.2" fill="#fff" transform="rotate(12 -10 -11)"/>'
@@ -933,13 +940,15 @@ def ears():
             fill(sp(q([(408, 380), (396, 373), (388, 378), (389, 394), (396, 410), (408, 416)])), '#F8C9B8')
 
 
-# 眉。顔の中心線からの距離と高さ（眉頭から眉尻へ）
+# 眉。顔の中心線からの距離と高さ（眉頭から眉尻へ）。左右で変えるときは、LOOK の brow を（画面左, 画面右）の組にする
 BROWS = {
     'calm': [(34, 322.5), (57, 324), (78, 329), (97, 338)],
     'flat': [(34, 330), (57, 328), (78, 331), (97, 339)],
+    'arched': [(35, 319), (56, 319.5), (78, 324.5), (97, 334.5)],  # calm よりわずかに上げる
     'raised': [(36, 311), (56, 309), (78, 315), (97, 327)],
     'cross': [(32, 337), (50, 331.5), (71, 328), (94, 330)],
     'worried': [(33, 318), (45, 326), (66, 334), (95, 339)],
+    'anxious': [(32, 313), (45, 324), (66, 336), (94, 345)],
     'sad': [(32, 332), (45, 341), (66, 349), (94, 353)],
 }
 
@@ -950,8 +959,9 @@ def mouth(kind, x, y):
     at = lambda *p: [(x + a, y + b) + tuple(c) for a, b, *c in p]
     curve = {
         'smile': ((-17, -2.5), (-8, .3), (0, 1.1), (8, .3), (17, -2.5)),
+        'smug': ((-13, -.6), (-6, 1.4), (2, 1.6), (10, -.6), (18, -5.6)),  # 片方の口角だけを上げる
         'shy': ((-8.5, -.9), (-4, .5), (0, .9), (4, .5), (8.5, -.9)),
-        'uneasy': ((-13, 1.5), (-7, -1.8), (-1, -1), (5, .8), (12, -1.5)),
+        'downturned': ((-17, 2.2), (-8, -.6), (0, -1.4), (8, -.6), (17, 2.2)),  # smile の上下反転
         'frown': ((-14, 4), (-8, -.6), (0, -2.4), (8, -.6), (14, 4)),
         'pout': ((-9, 1.8), (-4.5, -.6), (0, -1.3), (4.5, -.6), (9, 1.8)),
         'tiny': ((-7.5, 2), (-3.5, -.8), (0, -1.4), (3.5, -.8), (7.5, 2)),
@@ -1035,8 +1045,9 @@ def head(ornaments=True, look=LOOK):
     warp[0] = None
     # 前髪から透ける眉。目の上端が上がった量だけ、一緒に上げる
     up = (EYE_BOTTOM - min(y for _, y in LASH_TOP)) * EYE_SIZE * (EYE_TALL - 1)
-    for m in (-1, 1):
-        ink([(FACE_CX + m * x, y - up + dip) for x, y in BROWS[look['brow']]], '#8E5F38', 3.2, .3, .5, .85)
+    brow = look['brow'] if isinstance(look['brow'], tuple) else (look['brow'],) * 2
+    for m, b in zip((-1, 1), brow):
+        ink([(FACE_CX + m * x, y - up + dip) for x, y in BROWS[b]], '#8E5F38', 3.2, .3, .5, .85)
     warp[0] = upright
     front_locks()
     sweeps()
