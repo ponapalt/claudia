@@ -4,7 +4,7 @@ python build_shell.py          全部を作る（numpy、opencv-python、Pillow�
 python build_shell.py --hits   当たり判定の塗り分け図（surfaces/hits.png）も作る
 
 - 画像: クローディアは 1024x1536 を 333x500 に縮小する。アンソニーは高さ 300 に縮小し、333x500 の下端中央に置く。
-  表情だけの差分は、土台の絵と違う画素だけを切り出したパーツにする（重ねると、元の絵と 1 画素も違わない）
+  表情だけの差分は、土台の絵と違う画素を GROW だけ広げた範囲で切り出したパーツにする（重ねると、元の絵と 1 画素も違わない）
 - 着せ替え: 素体の上に、服と腕、服より手前の髪の先と腕、ティアラ、扇、扇を握る手の順に重ねる。
   握る手は衣装で違う（手袋か素手か、袖口）ので、衣装の addid（descript.txt）で一緒に出す
 - 当たり判定: 部品ごとに 1 色で塗った絵を SVG から描かせ、見えている形を多角形（collisionex の polygon）に起こす。
@@ -31,11 +31,13 @@ W, H = 333, 500
 CLAUDIA = (H / 1536, 0, 0)  # 倍率、置く位置
 ANTHONY = (300 / 1536, 66, 200)
 FACE = (115, 90, 205, 165)  # 表情だけの差分で、絵が変わってよい範囲
+GROW = 3  # 表情のパーツの切り抜きを、違う画素から広げる幅（px）。たまたま土台と同じ色の画素が穴にならず、切り抜きを目で確かめやすい
 # 着せ替え。アニメーション ID、衣装のパーツのサーフェス番号（+ 姿の番号）、ファイル名の頭。メニューの名前は descript.txt に書く
 OUTFITS = {'dress': (10, 10000), 'gerbera': (11, 20000)}
 TIARA = (20, 30000)
-CHIN = 466  # 1024x1536 での、表情のパーツより下で、服より上の高さ。手前のパーツはここから下だけを使う
+CHIN = 466  # 1024x1536 での、表情のパーツより下で、服より上の高さ。手前のパーツの髪はここから下だけを使う
 FRONT = 5000  # 衣装のパーツの番号に足すと、服より手前のパーツ（髪の先、腕）の番号になる
+CHIN_LINE = {'dress': (4,), 'gerbera': (4, 1010, 1011)}  # 襟があごに深く重なり、輪郭線が隠れる姿。服のパーツに線を描き足す
 FANS = {'western': (30, 40000), 'sensu': (31, 42000), 'harisen': (32, 44000), 'hotate': (33, 46000), 'icho': (34, 48000), 'pizza': (35, 50000)}
 HAND = (30, 8000)  # 扇を握る手。衣装のアニメーション ID とパーツの番号に足す。扇より手前になる ID にする
 
@@ -77,7 +79,9 @@ def over(base, part):
 
 
 def part(base, new, face=FACE):
-    """base に重ねると new になるパーツ。左上から、違う画素の右下までの大きさで、0,0 に重ねる。
+    """base に重ねると new になるパーツ。左上から、描いてある画素の右下までの大きさで、0,0 に重ねる。
+
+    違う画素を GROW だけ広げて切り抜く。アルファは 0 か 255 だけ。広げた先が土台の半透明の縁なら、そこは含めない。
 
     顔の外の差は、ブラウザの描画の揺らぎ（値で数段まで）なので捨てる。"""
     x0, y0, x1, y1 = face
@@ -87,8 +91,8 @@ def part(base, new, face=FACE):
     new = np.where(away[..., None], base, new)
     d = (base != new).any(-1)
     assert (new[d][:, 3] == 255).all() and (base[d][:, 3] == 255).all(), '輪郭が動いている'
-    ys, xs = np.nonzero(d)
-    p = np.where(d[..., None], new, 0).astype(np.uint8)[:ys.max() + 1, :xs.max() + 1]
+    d = cv2.dilate(d.astype(np.uint8), np.ones((GROW * 2 + 1,) * 2, np.uint8)).astype(bool) & (new[..., 3] == 255)
+    p = crop(np.where(d[..., None], new, 0).astype(np.uint8))
     assert (over(base, p) == new).all()
     return p
 
@@ -102,9 +106,10 @@ def crop(p):
 def costume_pictures(ns, tmp):
     """着せ替えの絵を描いて、(名前, 番号) → 配列にする。
 
-    素体の上に、服と腕（cloth）、その手前に来る髪の先と腕（front）、扇（fan）、扇を握る手（hand）を、そのまま重ねる。
-    ティアラは髪飾りごと重ねる。"""
-    jobs = [('surface', 'body', None), ('tiara_', 'body', 'tiara')] + [(name + part, name, look) for name in OUTFITS for part, look in (('_', 'cloth'), ('_front_', 'front'), ('_hand_', 'hand'))] + [(f'fan_{k}_', 'body', 'fan') for k in FANS]
+    素体の上に、服と腕（cloth）、その手前に来る髪の先と腕（front。顔は含めない）、扇（fan）、扇を握る手（hand）を、そのまま重ねる。
+    顔は素体のものを見せるので、服の、顔の肌（face）に隠れる所は抜いておく。輪郭線の所は抜かず、
+    CHIN_LINE の姿では、服の上に線を描き足す。ティアラは髪飾りごと重ねる。"""
+    jobs = [('surface', 'body', None), ('face', 'body', 'face'), ('outline', 'body', 'outline'), ('tiara_', 'body', 'tiara')] + [(name + part, name, look) for name in OUTFITS for part, look in (('_', 'cloth'), ('_front_', 'front'), ('_hand_', 'hand'))] + [(f'fan_{k}_', 'body', 'fan') for k in FANS]
     files = {}
     for n in ns:
         for name, outfit, layer in jobs:
@@ -119,11 +124,19 @@ def costume_pictures(ns, tmp):
     pics = {k: tidy(place(Image.open(f[:-3] + 'png').convert('RGBA'), CLAUDIA)) for k, f in files.items()}
     for (name, n), p in pics.items():
         if name.endswith('_front_'):
-            # 上は素体と同じ絵で、表情のパーツが重なる所なので捨てる。縮小の前に切ると、切り口に明るい線が出る
+            # 髪の上のほうは素体と同じ絵で、表情のパーツが重なる所なので捨てる。縮小の前に切ると、切り口に明るい線が出る
             stage = s.SURFACES[n].get('stage', '')
             dy = float(stage.split()[1].rstrip(')')) if stage else 0
             p[:round((CHIN + dy) * CLAUDIA[0]) + 1] = 0
-    return pics
+        elif name[:-1] in OUTFITS:
+            if n in CHIN_LINE.get(name[:-1], ()):
+                # 服のある所にだけ載せる。外側の線は素体のものが見える
+                line = pics['outline', n]
+                k = line[..., 3:] / 255
+                p[..., :3] = np.round(p[..., :3] * (1 - k) + line[..., :3] * k)
+            p[..., 3] = np.round(p[..., 3] * (1 - pics['face', n][..., 3] / 255))
+            tidy(p)
+    return {k: p for k, p in pics.items() if k[0] not in ('face', 'outline')}
 
 
 # ---------------------------------------------------------------- 当たり判定

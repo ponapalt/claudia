@@ -1009,8 +1009,36 @@ LOOK = dict(
     hand=None,  # 扇を握る手。扇の手前に描く。None は素の姿の、曲げた腕の手
     item='western',  # 扇の種類（FANS の名前）
     tiara=True,  # ティアラを着けるか
-    layer=None,  # 着せ替えのパーツだけを描く。cloth（服と腕）、front（服より手前の髪の先と腕）、tiara、fan（扇）、hand（扇を握る手）。None は全部
+    layer=None,  # 着せ替えのパーツだけを描く。cloth（服と腕）、front（服より手前の髪と腕。顔は描かない）、face（顔の肌の形）、outline（顔の輪郭線）、tiara、fan（扇）、hand（扇を握る手）。None は全部
 )
+
+
+def face_line():
+    # 輪郭。こめかみから頬まではほぼ直線、頬で曲がり、顎先へまっすぐ落として、先だけ小さく丸める
+    face = [(FACE_CX - w, y) for w, y in ((94.5, 295), (94.5, 350), (94, 378), (92.5, 402), (89, 419), (83, 434), (74, 449), (61, 462), (34, 478.5), (13, 489.5), (0, 492))]
+    return face + mir(face[-2::-1], FACE_CX) + [(500, 240)]
+
+
+def face_shape():
+    """顔の肌の形だけ（輪郭線の内側まで）。着せ替えの服から、顔に隠れる所を抜くのに使う。"""
+    d = sp(face_line())
+    emit(f'<g transform="rotate({-TILT} 502 500)"><mask id="skin" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1536">'
+         f'<path d="{d}" fill="#fff" stroke="#000" stroke-width="3"/></mask><path d="{d}" fill="{SK}" mask="url(#skin)"/></g>')
+
+
+def face_outline():
+    """顔の輪郭線だけ。襟があごに重なる姿で、服の上に描き足すのに使う。"""
+    emit(f'<path transform="rotate({-TILT} 502 500)" d="{sp(face_line())}" fill="none" stroke="{SKL}" stroke-width="3"/>')
+
+
+def side_hair():
+    """頭の横に垂れる髪だけ。服より手前のパーツに使う。"""
+    emit(f'<g transform="rotate({-TILT} 502 500)">')
+    warp[0] = upright
+    front_locks()
+    sweeps()
+    warp[0] = None
+    emit('</g>')
 
 
 def head(ornaments=True, look=LOOK):
@@ -1024,9 +1052,7 @@ def head(ornaments=True, look=LOOK):
     # 顔
     dip, blush = look['dip'], look['blush']
     bl = rgrad([(0, '#F79C88', .42), (.55, '#F9A694', .22), (1, '#FFC2B2', 0)] if blush == 1 else [(0, '#F4836F', min(.9, .42 * blush)), (.55, '#F79684', .22 * blush), (1, '#FFC2B2', 0)])
-    # 輪郭。こめかみから頬まではほぼ直線、頬で曲がり、顎先へまっすぐ落として、先だけ小さく丸める
-    face = [(FACE_CX - w, y) for w, y in ((94.5, 295), (94.5, 350), (94, 378), (92.5, 402), (89, 419), (83, 434), (74, 449), (61, 462), (34, 478.5), (13, 489.5), (0, 492))]
-    with shape(face + mir(face[-2::-1], FACE_CX) + [(500, 240)], SK, SKL, 3):
+    with shape(face_line(), SK, SKL, 3):
         # 前髪と横髪の落ち影
         warp[0] = lambda x, y: upright(x + 2, y + 11)
         for le, tips, ri, *_ in BANGS:
@@ -1145,7 +1171,7 @@ def draw(outfit, look=None):
 
     def front():
         group(k['head'], curl_rolls)
-        group(k['head'], lambda: head(o.get('ornaments', True), k))
+        group(k['head'], side_hair if layer else lambda: head(o.get('ornaments', True), k))
         for part in k['front']:
             part()
 
@@ -1167,6 +1193,8 @@ def draw(outfit, look=None):
     def figure():
         if layer == 'tiara':
             return group(k['head'], lambda: group(f'rotate({-TILT} 502 500)', hair_ornaments))
+        if layer in ('face', 'outline'):
+            return group(k['head'], face_shape if layer == 'face' else face_outline)
         pose[0] = k['hair']
         if not layer:
             behind()
