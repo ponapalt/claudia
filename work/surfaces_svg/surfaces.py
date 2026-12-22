@@ -3,9 +3,12 @@
 python surfaces.py            全部を描く（surfaces/surface00.svg と .png など）
 python surfaces.py 5 1011     指定した番号だけを描く
 python surfaces.py --sheet    描いてある絵を並べた見本 surfaces/sheet.png を作り直す
+python surfaces.py --outfit base [番号...]
+                              ほかの衣装で描く（claudia.py の OUTFITS の名前。surfaces_base/ に出す）
 
 表情だけの差分は、素の絵に目、眉、口、頬の指定（claudia.py の LOOK）を渡して描く。
 姿勢の差分は、さらに腕、扇、手、頭の傾き、スカートの形をここで描いて差し替える。
+衣装ごとの違い（手の色、スカートの有無、着ている部品）は OUTFITS から読むので、衣装を足してもここは直さなくてよい。
 腕と手の座標は、姿勢の補正（posture）が掛かったあとの見た目の座標で書く。
 """
 import math
@@ -13,7 +16,7 @@ import os
 import sys
 from pen import *
 import claudia as c
-from claudia import BR, BRH, BRL, BRS, DRD, DRS, GO, GOH, GOL, Glove, Skin, fan, turn
+from claudia import BR, BRH, BRL, BRS, DRD, DRS, GO, GOH, GOL, Skin, fan, turn, wearing
 
 MID = c.CX  # 左右を裏返す軸
 
@@ -50,13 +53,10 @@ def upper_arm(m, swing=0):
         pass
 
 
-def upper_arms(swing=0):
-    return lambda: (upper_arm(0, swing), upper_arm(1))
-
-
 @seen
-def limb(a, b, end=(), shade=1, C=Glove, creases=()):
+def limb(a, b, end=(), shade=1, creases=()):
     """腕。a と b は肘から手首への左右の縁、end は肘の先で b から a へ回る点。影は shade の側（1 が b、0 が a）に付ける。"""
+    C = wearing('hand')
     edge = b[::-1] + list(end) + a if end else None
     body = edge or a[:-1] + [a[-1] + ('c',), b[-1] + ('c',)] + b[-2::-1]
     with strand([body[0] + ('c',)] + body[1:-1] + [body[-1] + ('c',)], (), C.fill, C.line, 2.6):
@@ -78,14 +78,16 @@ def elbow(x, y, m=0):
     @seen
     def f():
         q = (lambda p: mir(p, MID)) if m else (lambda p: p)
+        C = wearing('hand')
         a = q([(597, 686), (601, 712), (x - 16, y - 20), (x, y)])
-        with strand([a[0] + ('c',)] + a[1:] + q([(x + 2, y - 14), (644, 716), (644, 686, 'c')]), (a,), Glove.fill, Glove.line, 2.6):
-            c.tone(a, q([(644, 686), (644, 716), (x + 2, y - 14)]), -.1, .4, Glove.shade)
+        with strand([a[0] + ('c',)] + a[1:] + q([(x + 2, y - 14), (644, 716), (644, 686, 'c')]), (a,), C.fill, C.line, 2.6):
+            c.tone(a, q([(644, 686), (644, 716), (x + 2, y - 14)]), -.1, .4, C.shade)
     return f
 
 
-def finger(p, w, C=Glove, lo=True):
+def finger(p, w, lo=True):
     """指。p は付け根から指先への中心線、w は付け根の太さ。指先は丸く閉じ、付け根は開けておく。"""
+    C = wearing('hand')
     s = resample(sample(p), 16)
     L, R = [], []
     for i, (x, y) in enumerate(s):
@@ -105,8 +107,9 @@ def finger(p, w, C=Glove, lo=True):
 
 
 @seen
-def grip(x, y, deg=0, flip=False, C=Glove):
+def grip(x, y, deg=0, flip=False):
     """立てた腕の先で、扇の要を握った手。(x, y) は指が要を掴む所。四本の指が左へ巻き付く。"""
+    C = wearing('hand')
     emit(f'<g transform="translate({x} {y}) rotate({deg}) scale({-1 if flip else 1} 1)">')
     back = [(-6, 0), (4, -6), (17, -5), (28, 3), (34, 16), (37, 34), (39, 54), (43, 76)]
     low = [(-10, 53), (-2, 60), (2, 68), (3, 80)]
@@ -114,7 +117,7 @@ def grip(x, y, deg=0, flip=False, C=Glove):
     fill(poly([(0, 58), (3, 80), (10, 88), (36, 86), (43, 76), (39, 54)]), C.fill)  # 手首。腕の線の端とちょうど合う
     fill(sp([(36, 26, 'c'), (30, 50), (18, 60), (-4, 56, 'c'), (3, 68), (16, 69), (30, 60), (39, 48, 'c')]), C.shade, .9)
     for p, w in (([(16, 47), (2, 49), (-11, 47.5)], 13), ([(18, 36), (0, 37.5), (-17, 36)], 14), ([(18, 24), (0, 25), (-20, 23.5)], 14.5), ([(18, 11), (0, 11), (-19, 11)], 14.5)):
-        finger(p, w, C)
+        finger(p, w)
     # 指の付け根を隠す手の甲
     fill(sp([(9, -2, 'c'), (18, -4), (27, 4), (33, 16), (36, 34), (30, 50), (16, 54, 'c'), (13, 42), (15, 30), (11, 18), (12, 8)]), C.fill)
     for z in ([(10, 17.5), (17, 18), (22, 20)], [(12, 30), (18, 30.5), (23, 32)], [(12, 42.5), (17, 43), (21, 44)]):
@@ -151,14 +154,14 @@ def closed_fan(x, y, deg, L=142):
 def hand_on_chest():
     limb([(349, 728), (351, 700), (362, 664), (378, 630), (392, 602)], [(404, 726), (412, 700), (422, 668), (432, 642), (442, 624)],
          [(396, 744), (380, 755), (362, 752), (352, 742)], creases=([(352, 706), (362, 712), (374, 712)],))
-    C = Glove
+    C = wearing('hand')
     # 甲から指へ。小指から順に重ねる
     for p, w in (([(424, 616), (448, 614), (474, 606)], 13), ([(424, 604), (454, 594), (484, 580)], 14), ([(420, 594), (450, 576), (478, 556)], 14.5), ([(412, 590), (434, 568), (454, 545)], 14.5)):
-        finger(p, w, C)
+        finger(p, w)
     fill(sp([(393, 600), (400, 588), (412, 577, 'c'), (424, 580), (434, 590), (438, 604), (436, 620), (442, 624, 'c'), (430, 648), (384, 622)]), C.fill)
     fill(sp([(441, 622, 'c'), (428, 620), (421, 632), (414, 660, 'c'), (426, 654), (436, 634)]), C.shade)
     # 親指は甲に添う
-    finger([(400, 600), (406, 578), (416, 556)], 14.5, C, False)
+    finger([(400, 600), (406, 578), (416, 556)], 14.5, False)
     fill(sp([(388, 608), (394, 594), (404, 590), (414, 600), (404, 622)]), C.fill)
     ink([(380, 626), (386, 614), (392, 602), (394.5, 594), (397, 585)], C.line, 2.6, .1, .2)
     ink([(425, 660), (432, 642), (438, 630), (441, 622), (440, 617)], C.line, 2.4, .2, .3)
@@ -176,9 +179,9 @@ def raised_arm():
 def hand_on_hip():
     limb([(306, 640), (292, 668), (279, 694), (280, 710), (298, 726), (336, 748), (370, 766), (394, 775)],
          [(366, 666), (355, 690), (346, 704), (358, 716), (376, 730), (398, 741)], creases=([(344, 706), (332, 708), (322, 704)],))
-    C = Glove
+    C = wearing('hand')
     for p, w in (([(408, 772), (426, 778), (440, 787)], 12.5), ([(416, 764), (438, 768), (455, 776)], 13.5), ([(418, 754), (442, 754), (462, 761)], 14), ([(412, 744), (434, 739), (454, 742)], 14)):
-        finger(p, w, C)
+        finger(p, w)
     fill(sp([(388, 738, 'c'), (402, 739), (414, 736, 'c'), (424, 746), (424, 760), (416, 774), (404, 779, 'c'), (386, 773, 'c')]), C.fill)
     ink([(386, 735.5), (394, 739.5), (402, 741), (412, 737.5), (424, 734)], C.line, 2.5, .3, .3)
     ink([(376, 769.5), (388, 773.5), (399, 776.5), (412, 780), (424, 784)], C.line, 2.5, .3, .3)
@@ -205,13 +208,23 @@ def arm_to_chin():
          [(668, 774), (652, 782), (634, 775)], shade=0, creases=([(669, 734), (657, 740), (645, 739)],))
 
 
+def left_down():
+    """素の姿の、下ろした左腕（画面左）。"""
+    c.arm_down(wearing('hand'), bare=wearing('hand') is Skin)
+
+
+def right_up():
+    """素の姿の、曲げた右腕（画面右）。"""
+    c.arm_up(wearing('hand'), bare=wearing('hand') is Skin)
+
+
 # ---- 4 落胆: 両腕を下ろし、扇を力なく下げる
 def arms_hanging():
     w = turn(-11.5, 384, 590)
     m = lambda x, y: (2 * MID - w(x, y)[0], w(x, y)[1])
-    moved(w, lambda: c.arm_down(Glove))()
+    moved(w, left_down)()
     seen(fan)(655, 958, -33, -122, 128)
-    moved(m, lambda: c.arm_down(Glove))()
+    moved(m, left_down)()
 
 
 # ---- 29 ドラッグ中: 左手を握って上げ、足が宙に浮く
@@ -222,7 +235,8 @@ def startled_arm():
 
 
 def dangling_shoes():
-    """つま先を下へ向けて垂れた足。"""
+    """つま先を下へ向けて垂れた足。スカートの広がりは受けない。"""
+    keep, pose[0] = pose[0], c.posture
     # 脚は足首から先を細くすぼめて、靴の中に収める
     k = lambda y: ease((y - 1390) / 60)
     moved(lambda x, y: (x + ((464 if x < 500 else 536) - x) * .35 * k(y), min(y, 1480)), c.legs)()
@@ -230,6 +244,7 @@ def dangling_shoes():
         def f(px, py, t=turn(a, x, y), x=x, y=y):
             return t(x + (px - 462) * .93, y + (py - 1440) * 1.32)
         moved(f, lambda: c.shoes((462,), Skin.fill))()
+    pose[0] = keep
 
 
 def ground_shadow():
@@ -245,14 +260,14 @@ def pinched_arm(dx, dy, elbow):
         e = lambda p: [(x + dx * k - elbow * math.sin(k * math.pi) , y + dy * k) for (x, y), k in zip(p, [i / (len(p) - 1) for i in range(len(p))])]
         limb(e([(344, 698), (341, 730), (332, 762), (315, 795), (298, 824), (284, 846)]), e([(398, 702), (394, 736), (380, 772), (356, 808), (334, 836), (318, 856)]),
              creases=(e([(343, 742), (354, 749), (366, 748)]),))
-        C = Glove
+        C = wearing('hand')
         emit(f'<g transform="translate({dx} {dy})">')
         # つまんだ布の先
         for p, w in (([(288, 852), (272, 868), (266, 890)], 12), ([(291, 854), (276, 874), (272, 900)], 13), ([(296, 858), (283, 878), (281, 906)], 13.5), ([(303, 860), (293, 878), (292, 900)], 13.5)):
-            finger(p, w, C)
+            finger(p, w)
         fill(sp([(284, 846, 'c'), (276, 857), (278, 868), (290, 876), (306, 876), (314, 866), (316, 857, 'c'), (304, 842)]), C.fill)
         fill(sp([(316, 856, 'c'), (308, 864), (302, 880), (308, 880), (314, 868)]), C.shade)
-        finger([(309, 858), (306, 876), (297, 896)], 14, C, False)
+        finger([(309, 858), (306, 876), (297, 896)], 14, False)
         fill(sp([(300, 850), (312, 855), (312, 864), (303, 866)]), C.fill)
         ink([(284, 846), (276, 855), (268, 866)], C.line, 2.6, 0, .3)
         ink([(318, 856), (315.5, 863), (313.5, 874)], C.line, 2.6, 0, .4)
@@ -271,7 +286,7 @@ def curtsy(sink, grab, hem, feet):
         return x + grab[0] * k - hem * .22 * h, y + grab[1] * k - hem * h
 
     def body(x, y):
-        if y > 790:
+        if y > 790 and wearing('skirt'):
             x, y = skirt(x, y)
         return x, y - sink * ease((y - 820) / 560)
 
@@ -300,16 +315,18 @@ def curtsy(sink, grab, hem, feet):
         for x, y, s in feet:
             moved(lambda px, py, x=x, y=y, s=s: (x + (px - 462) * s, y + (py - 1511) * s), lambda: c.shoes((462,)))()
 
-    return dict(body=body, legs=False, swap={c.shoes: shoes, c.underskirt: lambda: (lining(), c.underskirt()), c.overskirt: lambda: (c.overskirt(), folds())}, stage=f'translate(0 {sink})', upper=upper_arms())
+    return dict(body=body, swap={c.shoes: shoes, c.underskirt: lambda: (lining(), c.underskirt()), c.overskirt: lambda: (c.overskirt(), folds())}, stage=f'translate(0 {sink})')
 
 
 # ---------------------------------------------------------------- 一覧
 def arms(left=None, right=None, swing=0):
-    """腕の差し替え。None の側は素の姿の腕のまま。"""
-    def gloves():
-        (left or (lambda: c.arm_down(Glove)))()
-        (right or (lambda: c.arm_up(Glove)))()
-    return {c.gloves: gloves, c.puff_sleeves: lambda: c.puff_sleeves((swing, 0))}
+    """腕の差し替え。None の側は素の姿の腕。swing は、画面左の腕を外へ開く角度。"""
+    def g():
+        upper_arm(0, swing)
+        upper_arm(1)
+        (left or left_down)()
+        (right or right_up)()
+    return g
 
 
 none = lambda: None
@@ -323,19 +340,10 @@ def flare(x, y):
 
 def float_body(x, y):
     """浮いて広がったスカート。"""
-    if y < 800:
+    if y < 800 or not wearing('skirt'):
         return x, y
     t = (y - 800) / 600
     return MID + (x - MID) * (1 + .1 * t), 800 + (y - 800) * .915
-
-
-def float_skirt(part):
-    def g():
-        keep = pose[0]
-        pose[0] = lambda x, y: float_body(*c.posture(x, y))
-        part()
-        pose[0] = keep
-    return g
 
 
 FACES = {
@@ -354,24 +362,25 @@ FACES = {
 }
 
 POSES = {
-    2: dict(lid='wide', brow='raised', mouth='open', blush=1.3, dip=-2, head='translate(0 -5)', upper=upper_arms(), held=False,
-            swap=arms(elbow(2 * MID - 356, 746, 1), elbow(614, 764)), front=(hand_on_chest, raised_arm, lambda: fan(704, 613), lambda: grip(694, 598, 12))),
-    4: dict(lid='sad', brow='sad', mouth='frown', gloom=.62, dip=8, head='translate(0 15)', upper=upper_arms(), held=False,
-            swap=arms(arms_hanging, none)),
-    5: dict(lid='smile', brow='calm', mouth='laugh', blush=1.4, dip=-6, head='translate(0 -4) rotate(-5 500 490)', upper=upper_arms(24), held=False,
-            swap=arms(hand_on_hip, elbow(646, 748), 24), front=(arm_aloft, lambda: fan(646, 562, 124, 15, 146), lambda: grip(637, 546, 1))),
-    8: dict(lid='drowsy', brow='flat', upper=upper_arms(), held=False,
-            swap=arms(None, elbow(620, 766)), front=(arm_across, lambda: fan(541, 588, 151, 29, 132), lambda: grip(543, 567, -3))),
-    27: dict(lid='musing', gaze=(8, -8), brow=('calm', 'arched'), mouth='tiny', upper=upper_arms(), held=False,
-             swap=arms(None, elbow(644, 774)), front=(arm_to_chin, lambda: closed_fan(584, 592, 32), lambda: grip(585, 574, -4))),
-    29: dict(lid='wide', brow='worried', mouth='o', blush=1.3, stage='translate(0 -74)', legs=False, upper=upper_arms(), hair=flare, held=False,
-             swap={**arms(elbow(2 * MID - 362, 750, 1), None), c.shoes: dangling_shoes, c.underskirt: float_skirt(c.underskirt), c.overskirt: float_skirt(c.overskirt)},
-             front=(startled_arm, lambda: grip(396, 572, 4, True), lambda: fan(731, 786, 112, 3), lambda: c.fist(Glove))),
+    2: dict(lid='wide', brow='raised', mouth='open', blush=1.3, dip=-2, head='translate(0 -5)', held=False,
+            arms=arms(elbow(2 * MID - 356, 746, 1), elbow(614, 764)), front=(hand_on_chest, raised_arm, lambda: fan(704, 613), lambda: grip(694, 598, 12))),
+    4: dict(lid='sad', brow='sad', mouth='frown', gloom=.62, dip=8, head='translate(0 15)', held=False,
+            arms=arms(arms_hanging, none)),
+    5: dict(lid='smile', brow='calm', mouth='laugh', blush=1.4, dip=-6, head='translate(0 -4) rotate(-5 500 490)', swing=(24, 0), held=False,
+            arms=arms(hand_on_hip, elbow(646, 748), 24), front=(arm_aloft, lambda: fan(646, 562, 124, 15, 146), lambda: grip(637, 546, 1))),
+    8: dict(lid='drowsy', brow='flat', held=False,
+            arms=arms(None, elbow(620, 766)), front=(arm_across, lambda: fan(541, 588, 151, 29, 132), lambda: grip(543, 567, -3))),
+    27: dict(lid='musing', gaze=(8, -8), brow=('calm', 'arched'), mouth='tiny', held=False,
+             arms=arms(None, elbow(644, 774)), front=(arm_to_chin, lambda: closed_fan(584, 592, 32), lambda: grip(585, 574, -4))),
+    29: dict(lid='wide', brow='worried', mouth='o', blush=1.3, stage='translate(0 -74)', body=float_body, hair=flare, held=False,
+             arms=arms(elbow(2 * MID - 362, 750, 1), None),
+             swap={c.shoes: dangling_shoes},
+             front=(startled_arm, lambda: grip(396, 572, 4, True), lambda: fan(731, 786, 112, 3), lambda: c.fist(wearing('hand')))),
     1010: dict(curtsy(6, (-14, -44), 26, ((462, 1511, 1), (538, 1511, 1))), dip=2, head='translate(0 3)'),
     1011: dict(curtsy(20, (-62, -56), 84, ((440, 1494, .86), (500, 1511, 1.04))), dip=5, head='translate(0 9)'),
 }
-POSES[1010]['swap'].update(arms(pinched_arm(0, 0, 0)))
-POSES[1011]['swap'].update(arms(pinched_arm(-48, -12, 6)))
+POSES[1010]['arms'] = arms(pinched_arm(0, 0, 0))
+POSES[1011]['arms'] = arms(pinched_arm(-48, -12, 6))
 
 SURFACES = {**FACES, **POSES}
 UNDER = {29: ground_shadow}  # 絵のいちばん下に、動かさずに描くもの
@@ -406,14 +415,19 @@ def sheet(here):
 
 
 if __name__ == '__main__':
-    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces')
-    os.makedirs(here, exist_ok=True)
     args = sys.argv[1:]
+    outfit = 'dress'
+    if '--outfit' in args:
+        i = args.index('--outfit')
+        outfit = args[i + 1]
+        del args[i:i + 2]
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces' if outfit == 'dress' else f'surfaces_{outfit}')
+    os.makedirs(here, exist_ok=True)
     done = []
     for n in [] if args == ['--sheet'] else map(int, args or SURFACES):
         c.start()
         UNDER.get(n, none)()
-        c.draw('dress', SURFACES[n])
+        c.draw(outfit, SURFACES[n])
         s = os.path.join(here, f'surface{n:02}.svg')
         with open(s, 'w', encoding='utf-8', newline='\n') as fp:
             fp.write(svg())

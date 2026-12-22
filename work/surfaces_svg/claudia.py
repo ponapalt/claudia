@@ -506,8 +506,9 @@ def turn(deg, cx, cy):
 
 
 @tailored
-def puff_sleeves(swing=(0, 0)):
-    """パフスリーブ。swing は、腕を開いたときに袖を外へ振る角度（画面左、画面右）。"""
+def puff_sleeves():
+    """パフスリーブ。腕を開いた姿では、LOOK の swing に合わせて袖を外へ振る。"""
+    swing = now['look']['swing']
     for m in (0, 1):
         t = turn(swing[m], 400, 566)
         w = (lambda p: [tuple(t(*a[:2])) + tuple(a[2:]) for a in p]) if swing[m] else (lambda p: p)
@@ -815,7 +816,7 @@ def eye(cx, cy, m, lid=None, gaze=(0, 0)):
         with shape(white, 'none'):
             warp[0] = None
             emit(f'<ellipse cx="{-10 + gaze[0]}" cy="{-11 + d * .8 + gaze[1] * .4:.1f}" rx="{6.2 * r:.1f}" ry="{7.2 * r:.1f}" fill="#fff"/>'
-                 f'<ellipse cx="{11 + gaze[0]}" cy="{10 + gaze[1] * .6:.1f}" rx="3.3" ry="4" fill="#fff" opacity=".95"/>')
+                 f'<ellipse cx="{11 + gaze[0]}" cy="{10 + gaze[1] * .6:g}" rx="3.3" ry="4" fill="#fff" opacity=".95"/>')
         emit('</g>')
         return
     emit('<ellipse cx="-10" cy="-11" rx="6.2" ry="7.2" fill="#fff" transform="rotate(12 -10 -11)"/>'
@@ -996,9 +997,9 @@ LOOK = dict(
     stage='',  # 絵の全体に掛ける transform
     body=None,  # 体と服の点を動かす関数。posture のあとに掛ける
     hair=None,  # 後ろ髪と太い縦ロールの点を動かす関数
-    upper=None,  # 素肌の腕の代わり
-    legs=True,
-    swap={},  # 衣装の部品の差し替え
+    swing=(0, 0),  # 腕を開いて、袖を外へ振る角度（画面左、画面右）
+    arms=None,  # 腕の差し替え。素肌の腕と手袋の代わりに、手の色（wearing('hand')）で描く
+    swap={},  # 衣装の部品の差し替え。衣装に無い部品の分は使われない
     front=(),  # 頭より手前に描くもの。腕、扇、手をここで描くときは held を False にする
     held=True,  # 素の姿の扇と、それを握る手を描くか
 )
@@ -1066,16 +1067,28 @@ def gloves():
 
 
 # 着る物を層ごとに並べる。素体はいつも全身を描き、その上に重ねる。新しい衣装はここに足す
-#   feet: 足の上、body: 胴と脚の上（腕の下）、arms: 腕の上、item: 持ち物、hand: 持ち物を握る手の色
+#   feet: 足の上、body: 胴と脚の上（腕の下）、gloves: 素の姿の腕に重ねる手袋、arms: 腕の上、item: 持ち物
+#   hand: 手と前腕の色。素手なら Skin、長手袋なら Glove
+#   skirt: 裾の長いスカートか。お辞儀でつまむ、浮いて広がる、といった形の変化はスカートにだけ掛け、隠れる脚は省く
+# 表情と姿勢の差分（surfaces.py）は、ここの値だけを見て、どの衣装でも同じように描く
 OUTFITS = {
-    'base': dict(body=[drawers, chemise], hand=Skin, ornaments=False),
-    'dress': dict(feet=[shoes], body=[underskirt, overskirt, bodice], arms=[gloves, puff_sleeves, bow], item=[fan], hand=Glove),
+    'base': dict(body=[drawers, chemise], hand=Skin, skirt=False, ornaments=False),
+    'dress': dict(feet=[shoes], body=[underskirt, overskirt, bodice], gloves=[gloves], arms=[puff_sleeves, bow], item=[fan], hand=Glove, skirt=True),
 }
+
+
+now = {}  # いま描いている絵の、衣装（outfit）と表情・姿勢（look）
+
+
+def wearing(key):
+    """いま着ている衣装の指定。"""
+    return now['outfit'].get(key)
 
 
 def draw(outfit, look=None):
     o = OUTFITS[outfit]
     k = dict(LOOK, **(look or {}))
+    now.update(outfit=o, look=k)
 
     def wear(layer):
         for part in o.get(layer, ()):
@@ -1095,16 +1108,17 @@ def draw(outfit, look=None):
         big_curls()
         body = k['body']
         pose[0] = (lambda x, y: body(*posture(x, y))) if body else posture
-        if k['legs']:
+        if not (o['skirt'] and k['body']):  # 動かしたスカートの下の脚は、靴の差し替えが受け持つ
             legs()
         wear('feet')
         trunk()
         wear('body')
-        if k['upper']:
-            k['upper']()
+        if k['arms']:
+            k['arms']()
         else:
             arm_down(Skin, bare=True)
             arm_up(Skin, bare=True)
+            wear('gloves')
         wear('arms')
         pose[0] = None
         group(k['head'], curl_rolls)
