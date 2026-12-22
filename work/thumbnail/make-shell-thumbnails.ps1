@@ -181,6 +181,18 @@ foreach ($name in $Shell) {
     $attr.Dispose(); $bmp.Dispose()
 
     $c = New-Object System.Drawing.Bitmap (Join-Path $dir 'surface0.png')
+    # a shell with dress-up parts keeps only the common pixels in surface0; put the default parts on
+    foreach ($part in @('dress_0.png', 'dress_front_0.png', 'tiara_0.png')) {
+        $file = Join-Path $dir $part
+        if (Test-Path -LiteralPath $file) {
+            $layer = New-Object System.Drawing.Bitmap $file
+            $full = New-Object System.Drawing.Bitmap $c.Width, $c.Height, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+            $fg = [System.Drawing.Graphics]::FromImage($full)
+            foreach ($src in @($c, $layer)) { $fg.DrawImage($src, (New-Object System.Drawing.Rectangle 0, 0, $src.Width, $src.Height)) }
+            $fg.Dispose(); $layer.Dispose(); $c.Dispose()
+            $c = $full
+        }
+    }
     $a = New-Object System.Drawing.Bitmap (Join-Path $dir 'surface10.png')
     $cr = Get-Bounds $c
     $ar = Get-Bounds $a

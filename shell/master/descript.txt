@@ -24,3 +24,15 @@ kero.balloon.offsetx,70
 kero.balloon.offsety,220
 kero.balloon.offsetxc,0
 kero.balloon.offsetyc,220
+
+// 着せ替え。番号は surfaces.txt の animation の番号（work/surfaces_svg/build_shell.py）
+sakura.bindgroup10.name,衣装,ドレス
+sakura.bindgroup10.default,1
+sakura.bindgroup11.name,衣装,ガーベラ
+sakura.bindgroup20.name,髪飾り,ティアラ
+sakura.bindgroup20.default,1
+sakura.bindoption0.group,衣装,mustselect
+sakura.menuitem0,10
+sakura.menuitem1,11
+sakura.menuitem2,-
+sakura.menuitem3,20

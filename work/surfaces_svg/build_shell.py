@@ -17,6 +17,7 @@ import numpy as np
 from PIL import Image
 
 import pen
+import gerbera as g
 import claudia as c
 import surfaces as s
 import anthony as a
@@ -28,6 +29,11 @@ W, H = 333, 500
 CLAUDIA = (H / 1536, 0, 0)  # 倍率、置く位置
 ANTHONY = (300 / 1536, 66, 200)
 FACE = (115, 90, 205, 165)  # 表情だけの差分で、絵が変わってよい範囲
+# 着せ替え。アニメーション ID、衣装のパーツのサーフェス番号（+ 姿の番号）、ファイル名の頭。メニューの名前は descript.txt に書く
+OUTFITS = {'dress': (10, 10000), 'gerbera': (11, 20000)}
+TIARA = (20, 30000)
+CHIN = 466  # 1024x1536 での、表情のパーツより下で、服より上の高さ。手前のパーツはここから下だけを使う
+FRONT = 5000  # 衣装のパーツの番号に足すと、服より手前のパーツ（髪の先、扇、手）の番号になる
 
 
 # ---------------------------------------------------------------- 画像
@@ -43,6 +49,10 @@ def place(im, how):
 
 def load(n):
     p = place(Image.open(os.path.join(SRC, f'surface{n:02}.png')).convert('RGBA'), ANTHONY if n in s.ANTHONY else CLAUDIA)
+    return tidy(p)
+
+
+def tidy(p):
     al = p[..., 3]
     al[al >= 240] = 255  # 部品の継ぎ目の、わずかな透け
     p[al <= 8] = 0  # SSP が描かない薄さ
@@ -77,6 +87,38 @@ def part(base, new, face=FACE):
     p = np.where(d[..., None], new, 0).astype(np.uint8)[:ys.max() + 1, :xs.max() + 1]
     assert (over(base, p) == new).all()
     return p
+
+
+def crop(p):
+    """左上から、描いてある画素の右下まで。"""
+    ys, xs = np.nonzero(p[..., 3])
+    return p[:ys.max() + 1, :xs.max() + 1]
+
+
+def costume_pictures(ns, tmp):
+    """着せ替えの絵を描いて、(名前, 番号) → 配列にする。
+
+    素体の上に、服と腕（cloth）、その手前に来る髪の先と扇と手（front）を、そのまま重ねる。ティアラは髪飾りごと重ねる。"""
+    jobs = [('surface', 'body', None), ('tiara_', 'body', 'tiara')] + [(name + part, name, look) for name in OUTFITS for part, look in (('_', 'cloth'), ('_front_', 'front'))]
+    files = {}
+    for n in ns:
+        for name, outfit, layer in jobs:
+            c.start()
+            if name == 'surface':
+                s.UNDER.get(n, s.none)()
+            c.draw(outfit, dict(s.SURFACES[n], tiara=layer == 'tiara', layer=layer))
+            files[name, n] = os.path.join(tmp, f'{name}{n}.svg')
+            with open(files[name, n], 'w', encoding='utf-8') as fp:
+                fp.write(pen.svg())
+    c.render(files.values())
+    pics = {k: tidy(place(Image.open(f[:-3] + 'png').convert('RGBA'), CLAUDIA)) for k, f in files.items()}
+    for (name, n), p in pics.items():
+        if name.endswith('_front_'):
+            # 上は素体と同じ絵で、表情のパーツが重なる所なので捨てる。縮小の前に切ると、切り口に明るい線が出る
+            stage = s.SURFACES[n].get('stage', '')
+            dy = float(stage.split()[1].rstrip(')')) if stage else 0
+            p[:round((CHIN + dy) * CLAUDIA[0]) + 1] = 0
+    return pics
 
 
 # ---------------------------------------------------------------- 当たり判定
@@ -122,14 +164,16 @@ def dye():
     c.tiara, c.rose = tag('crown', c.tiara), tag('rose', c.rose)
     fan = tag('fan', c.fan)
     s.fan, s.closed_fan = fan, tag('fan', s.closed_fan)
-    kinds = {c.shoes: 'foot', c.underskirt: 'skirt', c.overskirt: 'skirt', c.bodice: 'torso', c.bow: 'torso'}
+    kinds = {c.shoes: 'foot', c.underskirt: 'skirt', c.overskirt: 'skirt', c.bodice: 'torso', c.bow: 'torso',
+             g.boots: 'foot', g.petticoat: 'skirt', g.drapes: 'skirt', g.blouse: 'torso', g.chain: 'torso', g.collar: 'torso'}
     dyed = {f: tag(k, f) for f, k in kinds.items()}
     dyed[c.fan] = fan
     c.trunk = tag('torso', c.trunk)
-    o = dict(c.OUTFITS['dress'])
-    for layer in ('feet', 'body', 'arms', 'item'):
-        o[layer] = [dyed.get(f, f) for f in o[layer]]
-    c.OUTFITS['dress'] = o
+    for name in OUTFITS:
+        o = dict(c.OUTFITS[name])
+        for layer in ('feet', 'body', 'arms', 'item'):
+            o[layer] = [dyed.get(f, f) for f in o[layer]]
+        c.OUTFITS[name] = o
     for names, k in ((('tray', 'saucer', 'cup', 'cookie'), 'tray'), (('horn',), 'horn'), (('head',), 'head'),
                      (('feet',), 'foot'), (('belly', 'coat', 'shirt', 'lapels', 'flap', 'bow_tie', 'brooch'), 'body')):
         for n in names:
@@ -137,18 +181,18 @@ def dye():
 
 
 def dyed_pictures(ns, tmp):
-    """塗り分け図を描いて、番号 → 1024x1536 の配列にする。"""
+    """塗り分け図を描いて、(衣装, 番号) → 1024x1536 の配列にする。アンソニーの衣装は None。"""
     dye()
-    files = []
-    for n in ns:
+    files = {}
+    for o, n in [(o, n) for n in ns for o in ([None] if n in s.ANTHONY else OUTFITS)]:
         c.start()
         pen.defs.extend(map(flat, INK))
-        a.draw(n) if n in s.ANTHONY else c.draw('dress', s.SURFACES[n])
-        files.append(os.path.join(tmp, f'hit{n}.svg'))
-        with open(files[-1], 'w', encoding='utf-8') as fp:
+        c.draw(o, s.SURFACES[n]) if o else a.draw(n)
+        files[o, n] = os.path.join(tmp, f'hit_{o}_{n}.svg')
+        with open(files[o, n], 'w', encoding='utf-8') as fp:
             fp.write(pen.svg())
-    c.render(files)
-    return {n: np.array(Image.open(f[:-3] + 'png').convert('RGBA')) for n, f in zip(ns, files)}
+    c.render(files.values())
+    return {k: np.array(Image.open(f[:-3] + 'png').convert('RGBA')) for k, f in files.items()}
 
 
 def regions(pic, n):
@@ -212,12 +256,13 @@ def polygons(m, how, eps=.9):
 
 
 def collisions(pic, n):
+    """(名前, 座標) の列。上にあるものほど手前。"""
     r = regions(pic, n)
     lines = []
     for name in COLLISION_ORDER:
         if name in r:
             for ring in polygons(r[name], ANTHONY if n in s.ANTHONY else CLAUDIA):
-                lines.append(f'collisionex{len(lines)},{name},polygon,' + ','.join(f'{x},{y}' for x, y in ring))
+                lines.append(f'{name},polygon,' + ','.join(f'{x},{y}' for x, y in ring))
     return lines
 
 
@@ -226,8 +271,9 @@ def blink(half, shut):
     return ['animation0.interval,sometimes'] + [f'animation0.pattern{i},overlay,{p},{t},0,0' for i, (p, t) in enumerate(((half, 0), (shut, 30), (half, 50), (-1, 80)))]
 
 
+# base だと、28 番の着せ替え（立ち姿の服）がコマの上に重なる。replace なら、着せ替えより大きい ID で、透明な所も含めて上書きする
 BOW = ['animation100.interval,runonce', 'animation100.option,exclusive'] + [
-    f'animation100.pattern{i},base,{p},{t},0,0' for i, (p, t) in enumerate(((1010, 100), (1011, 150), (1010, 1200), (-1, 150)))]
+    f'animation100.pattern{i},replace,{p},{t},0,0' for i, (p, t) in enumerate(((1010, 100), (1011, 150), (1010, 1200), (-1, 150)))]
 # 表情だけの差分: 番号 → (0 番に順に重ねるパーツ, アニメーション)
 LAYERS = {
     1: (['claudia_eyes_1'], []), 3: (['claudia_eyes_3'], []), 6: (['surface1000'], []),
@@ -238,10 +284,14 @@ LAYERS = {
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    whole = (0, 2, 4, 5, 8, 27, 29, 1010, 1011, 10, 19)
+    whole = (0, 2, 4, 5, 8, 27, 29, 1010, 1011)
     im = {n: load(n) for n in (*s.SURFACES, *s.ANTHONY)}
-    for n in whole:
+    for n in s.ANTHONY[::2]:
         save(im[n], f'surface{n}')
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        for (name, n), p in costume_pictures(whole, tmp).items():
+            save(p if name == 'surface' else crop(p), f'{name}{n}')
     parts = {'claudia_eyes_1': (0, 1), 'claudia_eyes_3': (0, 3), 'claudia_eyes_7': (0, 7), 'claudia_eyes_25': (0, 25), 'claudia_eyes_26': (0, 26),
              'surface1000': (0, 1000), 'surface1001': (0, 1001), 'surface1700': (7, 1700), 'surface1701': (7, 1701),
              'surface1900': (9, 1900), 'surface1901': (9, 1901), 'surface1910': (7, 9), 'anthony_eyes11': (10, 11)}
@@ -251,11 +301,26 @@ def main():
         print(name, p.shape[1::-1], int((p[..., 3] > 0).sum()), 'px')
     assert (im[6] == im[1000]).all()
 
-    import tempfile
     posed = (0, 2, 4, 5, 8, 27, 10)
     with tempfile.TemporaryDirectory() as tmp:
         pics = dyed_pictures(posed, tmp)
-    hits = {n: collisions(pics[n], n) for n in posed}
+    hits = {k: collisions(p, k[1]) for k, p in pics.items()}
+
+    def dress(n):
+        """姿 n の着せ替え。衣装で形の変わる当たり判定は、衣装の側に書く。"""
+        out = []
+        for name, (i, k) in OUTFITS.items():
+            mine = [h for h in hits.get((name, n), []) if h not in shared(n)]
+            out.append([f'animation{i}.interval,bind', f'animation{i}.pattern0,add,{k + n},0,0,0', f'animation{i}.pattern1,add,{k + FRONT + n},0,0,0'] + [f'animation{i}.collisionex{j},{h}' for j, h in enumerate(mine)])
+        out.append([f'animation{TIARA[0]}.interval,bind', f'animation{TIARA[0]}.pattern0,add,{TIARA[1] + n},0,0,0'])
+        return out
+
+    def shared(n):
+        """どの衣装でも同じ当たり判定。"""
+        if n in s.ANTHONY:
+            return hits.get((None, n), [])
+        a, *rest = [hits.get((name, n), []) for name in OUTFITS]
+        return [h for h in a if all(h in b for b in rest)]
     blocks = []
     for n in (*range(10), 25, 26, 27, 28, 29, 10, 11, 19):
         els, anim, at = [], [], n
@@ -268,9 +333,16 @@ def main():
             els, at = ['surface10', 'anthony_eyes11'], 10
         elif n in (29, 19):
             els = [f'surface{n}']
-        groups = [[f'element{i},{"overlay" if i else "base"},{e}.png,0,0' for i, e in enumerate(els)], hits.get(at, []), anim]
+        groups = [[f'element{i},{"overlay" if i else "base"},{e}.png,0,0' for i, e in enumerate(els)], [f'collisionex{j},{h}' for j, h in enumerate(shared(at))], anim]
+        if n not in s.ANTHONY:
+            groups += dress(at)
         blocks.append(f'surface{n}\n{{\n' + '\n\n'.join('\n'.join(g) for g in groups if g) + '\n}\n')
-        print(n, '当たり判定', len(groups[1]), '頂点', sum(x.count(',') // 2 - 1 for x in groups[1]))
+        print(n, '当たり判定', *[sum('collisionex' in x for x in k) for k in groups])
+    for n in (1010, 1011):  # お辞儀のコマ。コマの側に書いた着せ替えも SSP が重ねる
+        blocks.append(f'surface{n}\n{{\n' + '\n\n'.join('\n'.join(k) for k in [[f'element0,base,surface{n}.png,0,0']] + dress(n)) + '\n}\n')
+    for name, k in (*((o + f, k + x) for o, (_, k) in OUTFITS.items() for f, x in (('', 0), ('_front', FRONT))), ('tiara', TIARA[1])):
+        for n in whole:
+            blocks.append(f'surface{k + n}\n{{\nelement0,base,{name}_{n}.png,0,0\n}}\n')
     head = ('charset,UTF-8\n\n// work/surfaces_svg/build_shell.py が書き出すファイル。手で直さないこと\n'
             '// 当たり判定は、立ち絵の部品の見えている形を多角形にしたもの\n\ndescript\n{\nversion,1\n}\n\n')
     with open(os.path.join(OUT, 'surfaces.txt'), 'w', encoding='utf-8', newline='\n') as fp:
@@ -279,17 +351,20 @@ def main():
     if '--hits' in sys.argv:
         hue = dict(Fan='#1DB954', Rose='#FF7A00', Tray='#1DB954', Face='#FF4FA3', Head='#8A5BFF', Hair='#2F7BFF', Bust='#00C2D1', Foot='#E53935', Body='#7CB342', Skirt='#FFB300')
         from PIL import ImageDraw
-        o = Image.new('RGBA', (W * 2 * len(posed), H * 2), '#dde4ea')
-        for i, n in enumerate(posed):
-            big = Image.fromarray(im[n], 'RGBA').resize((W * 2, H * 2), Image.LANCZOS)
+        o = Image.new('RGBA', (W * 2 * len(hits), H * 2), '#dde4ea')
+        for i, (name, n) in enumerate(hits):
+            big = Image.new('RGBA', (W, H)) if name else Image.fromarray(im[n], 'RGBA')
+            for part_ in (f'surface{n}', f'{name}_{n}', f'{name}_front_{n}', f'tiara_{n}') if name else ():
+                big.alpha_composite(Image.open(os.path.join(OUT, part_ + '.png')).convert('RGBA'))
+            big = big.resize((W * 2, H * 2), Image.LANCZOS)
             o.alpha_composite(big, (i * W * 2, 0))
             lay = Image.new('RGBA', big.size)
             d = ImageDraw.Draw(lay)
-            for line in hits[n][::-1]:
-                _, name, _, *v = line.split(',')
+            for line in hits[name, n][::-1]:
+                part_, _, *v = line.split(',')
                 pts = [(2 * int(x), 2 * int(y)) for x, y in zip(v[::2], v[1::2])]
-                d.polygon(pts, fill=hue[name] + '80')
-                d.line(pts + pts[:1], fill=hue[name], width=1)
+                d.polygon(pts, fill=hue[part_] + '80')
+                d.line(pts + pts[:1], fill=hue[part_], width=1)
             o.alpha_composite(lay, (i * W * 2, 0))
         o.convert('RGB').save(os.path.join(SRC, 'hits.png'))
 

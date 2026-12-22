@@ -42,4 +42,49 @@ group,__disabled
 	1900,__parts
 	1901,__parts
 	1910,__parts
+	10000,__parts
+	10002,__parts
+	10004,__parts
+	10005,__parts
+	10008,__parts
+	10027,__parts
+	10029,__parts
+	11010,__parts
+	11011,__parts
+	20000,__parts
+	20002,__parts
+	20004,__parts
+	20005,__parts
+	20008,__parts
+	20027,__parts
+	20029,__parts
+	21010,__parts
+	21011,__parts
+	30000,__parts
+	30002,__parts
+	30004,__parts
+	30005,__parts
+	30008,__parts
+	30027,__parts
+	30029,__parts
+	31010,__parts
+	31011,__parts
+	15000,__parts
+	15002,__parts
+	15004,__parts
+	15005,__parts
+	15008,__parts
+	15027,__parts
+	15029,__parts
+	16010,__parts
+	16011,__parts
+	25000,__parts
+	25002,__parts
+	25004,__parts
+	25005,__parts
+	25008,__parts
+	25027,__parts
+	25029,__parts
+	26010,__parts
+	26011,__parts
 }

@@ -330,23 +330,24 @@ def drawers():
 
 
 def chemise():
-    """袖なしのシュミーズ。胴は体の幅にゆとりを足した線で落とす。"""
-    ease = [(640, 5), (690, 7), (735, 10), (775, 12), (820, 15), (866, 22)]
+    """肩紐の無いシュミーズ。胸元の開いた服からも覗かないよう、ドレスの襟ぐりに沿わせ、胴も服の中に収める。"""
+    ease = [(640, -4), (690, -4), (735, -3), (775, 0), (820, 8), (866, 16)]
     L, R = [(CX - half(y) - e, y) for y, e in ease], [(CX + half(y) + e, y) for y, e in ease]
     ruffle([L[-1], (450, 872), (CX, 876), (546, 872), R[-1]], [(L[-1][0] - 3, 884), (450, 892), (CX, 896), (546, 892), (R[-1][0] + 3, 884)], 17, 6, WH, WHS, WHL, 2.2)
-    top = [(411, 536, 'c'), (437, 523, 'c'), (443, 568), (468, 592), (CX + 1, 598), (532, 592), (555, 568), (561, 523, 'c'), (587, 536, 'c'), (585, 600)]
-    with shape(top + R[:-1] + [R[-1] + ('c',), (546, 874), (CX, 878), (450, 874), L[-1] + ('c',)] + L[-2::-1] + [(411, 600)], WH, WHL, 2.6):
+    neck = [(414, 622), (446, 634), (474, 648), (CX, 662), (522, 648), (550, 634), (582, 622)]
+    top = [neck[0] + ('c',)] + neck[1:-1] + [neck[-1] + ('c',)]
+    with shape(top + R[1:-1] + [R[-1] + ('c',), (546, 874), (CX, 878), (450, 874), L[-1] + ('c',)] + L[-2:0:-1], WH, WHL, 2.6):
         for m in (0, 1):
             q = (lambda p: p) if not m else (lambda p: mir(p, CX))
             fill(sp(q([(380, 620), (408, 680), (418, 735), (401, 800), (380, 880), (330, 880)])), WHS)
-            for z in ([(408, 873), (418, 820), (430, 776)], [(450, 876), (455, 830), (459, 792)], [(415, 742), (434, 750), (453, 748)], [(476, 612), (474, 640), (478, 664)]):
+            for z in ([(408, 873), (418, 820), (430, 776)], [(450, 876), (455, 830), (459, 792)], [(415, 742), (434, 750), (453, 748)]):
                 ink(q(z), WHL, 2, .1, .7)
-        ink([(CX, 606), (CX, 730), (CX, 874)], WHL, 2, .1, .1, .7)
-        for y in (640, 682, 724):
+        ink([(CX, 676), (CX, 760), (CX, 874)], WHL, 2, .1, .1, .7)
+        for y in (706, 742, 778):
             emit(f'<circle cx="{CX + 6}" cy="{y}" r="3.4" fill="{WHS}" stroke="{WHL}" stroke-width="1.4"/>')
-    ruffle([(437, 526), (443, 568), (468, 592), (CX + 1, 598), (532, 592), (555, 568), (561, 526)], [(430, 530), (434, 576), (463, 605), (CX + 1, 612), (536, 605), (564, 576), (568, 530)], 19, 4, WH, WHS, WHL, 1.8)
+    ruffle(neck, [(x, y + 13) for x, y in neck], 15, 4, WH, WHS, WHL, 1.8)
     for a in (-155, -25, 62, 118):
-        leaf(CX + 1, 611, a, 17, 10, BR, BRL, 1.8)
+        leaf(CX + 1, 676, a, 17, 10, BR, BRL, 1.8)
 
 
 # ---------------------------------------------------------------- 足とスカート
@@ -915,12 +916,13 @@ def tiara():
 
 
 def hair_ornaments():
-    # 髪の幅に合わせてわずかに縮め、低くした髪の上へ下ろす
-    emit(f'<g transform="translate(0 36) translate(500 160) scale(.92) translate(-500 -160)">')
-    warp[0] = seat
-    tiara()
-    warp[0] = None
-    emit('</g>')
+    if now['look']['tiara']:
+        # 髪の幅に合わせてわずかに縮め、低くした髪の上へ下ろす
+        emit(f'<g transform="translate(0 36) translate(500 160) scale(.92) translate(-500 -160)">')
+        warp[0] = seat
+        tiara()
+        warp[0] = None
+        emit('</g>')
     emit('<g transform="translate(-37 13)"><g transform="translate(676 292) scale(1.08) translate(-676 -292)">')
     rose(676, 292)
     emit('</g>')
@@ -997,11 +999,14 @@ LOOK = dict(
     stage='',  # 絵の全体に掛ける transform
     body=None,  # 体と服の点を動かす関数。posture のあとに掛ける
     hair=None,  # 後ろ髪と太い縦ロールの点を動かす関数
+    foot=None,  # 素足の点を動かす関数。靴の位置に合わせる
     swing=(0, 0),  # 腕を開いて、袖を外へ振る角度（画面左、画面右）
     arms=None,  # 腕の差し替え。素肌の腕と手袋の代わりに、手の色（wearing('hand')）で描く
     swap={},  # 衣装の部品の差し替え。衣装に無い部品の分は使われない
     front=(),  # 頭より手前に描くもの。腕、扇、手をここで描くときは held を False にする
     held=True,  # 素の姿の扇と、それを握る手を描くか
+    tiara=True,  # ティアラを着けるか
+    layer=None,  # 着せ替えのパーツだけを描く。cloth（服と腕）、front（服より手前の髪の先、扇、手）、tiara。None は全部
 )
 
 
@@ -1067,9 +1072,13 @@ def gloves():
 
 
 # 着る物を層ごとに並べる。素体はいつも全身を描き、その上に重ねる。新しい衣装はここに足す
-#   feet: 足の上、body: 胴と脚の上（腕の下）、gloves: 素の姿の腕に重ねる手袋、arms: 腕の上、item: 持ち物
+#   feet: 足の上、body: 胴と脚の上（腕の下）、gloves: 素の姿の腕に重ねる手袋、arms: 腕の上、item: 持ち物、wrist: 持ち物を握った手の上（袖口）
 #   hand: 手と前腕の色。素手なら Skin、長手袋なら Glove
 #   skirt: 裾の長いスカートか。お辞儀でつまむ、浮いて広がる、といった形の変化はスカートにだけ掛け、隠れる脚は省く
+#   roles: 靴やスカートに当たる部品。{ドレスの部品: この衣装の部品}。姿勢の差分は、ドレスの部品の名前で差し替えを指定する
+#   sleeve: 長袖の描き方（down、up、upper、elbow、limb）。腕を曲げた姿で、腕に続けて描く
+#   cloth: お辞儀でつまむ布の影、線、裏地の色。書いた衣装は、つまんだひだ（LOOK の folds）を自分で布の中に描く
+#   dangling: 宙に浮いた足
 # 表情と姿勢の差分（surfaces.py）は、ここの値だけを見て、どの衣装でも同じように描く
 OUTFITS = {
     'base': dict(body=[drawers, chemise], hand=Skin, skirt=False, ornaments=False),
@@ -1085,14 +1094,20 @@ def wearing(key):
     return now['outfit'].get(key)
 
 
+def original(role):
+    """いまの衣装で、ドレスの部品 role に当たる部品。"""
+    return now['outfit'].get('roles', {}).get(role, role)
+
+
 def draw(outfit, look=None):
     o = OUTFITS[outfit]
     k = dict(LOOK, **(look or {}))
     now.update(outfit=o, look=k)
+    role = {part: r for r, part in o.get('roles', {}).items()}
 
     def wear(layer):
         for part in o.get(layer, ()):
-            k['swap'].get(part, part)()
+            k['swap'].get(role.get(part, part), part)()
 
     def group(transform, *parts):
         if transform:
@@ -1102,17 +1117,17 @@ def draw(outfit, look=None):
         if transform:
             emit('</g>')
 
-    def figure():
-        pose[0] = k['hair']
+    def behind():
         back_hair()
         big_curls()
-        body = k['body']
-        pose[0] = (lambda x, y: body(*posture(x, y))) if body else posture
+
+    def body():
         if not (o['skirt'] and k['body']):  # 動かしたスカートの下の脚は、靴の差し替えが受け持つ
+            warp[0] = k['foot']
             legs()
-        wear('feet')
-        trunk()
-        wear('body')
+            warp[0] = None
+
+    def cloth():
         if k['arms']:
             k['arms']()
         else:
@@ -1120,14 +1135,37 @@ def draw(outfit, look=None):
             arm_up(Skin, bare=True)
             wear('gloves')
         wear('arms')
-        pose[0] = None
+
+    def front():
         group(k['head'], curl_rolls)
         if k['held']:
             wear('item')
             fist(o['hand'])
+            wear('wrist')
         group(k['head'], lambda: head(o.get('ornaments', True), k))
         for part in k['front']:
             part()
+
+    def figure():
+        if layer == 'tiara':
+            return group(k['head'], lambda: group(f'rotate({-TILT} 502 500)', hair_ornaments))
+        pose[0] = k['hair']
+        if not layer:
+            behind()
+        b = k['body']
+        pose[0] = now['worn'] = (lambda x, y: b(*posture(x, y))) if b else posture
+        if layer != 'front':
+            if not layer:
+                body()
+            wear('feet')
+            if not layer:
+                trunk()
+            wear('body')
+            cloth()
+        pose[0] = None
+        if layer != 'cloth':
+            front()
+    layer = k['layer']
     group(k['stage'], figure)
 
 
