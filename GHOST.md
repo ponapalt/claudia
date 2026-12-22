@@ -102,7 +102,8 @@
   - ブラウザの描画は、同じ SVG でも実行のたびに値が数段揺れることがある。表情のパーツは顔の外の揺らぎを捨て、値で 10 を超える差があれば止まる。
   - `descript.txt` と `surfacetable.txt` は手で書く。
   - `delete.txt` に載っている名前（`shell\master\surface1.png`、`6`、`7`、`11`、`25`、`26`）の画像は、更新のときに消されるので作らない。
-- 立ち絵を直したら、それを使う素材も作り直す: `work/surfaces_svg/icon.py`（アイコンとメニューの元の絵）のあとに `work/icon/make-icon.ps1` と `work/menu/make-menu.ps1`、ほかに `work/thumbnail/make-thumbnail.ps1`、`work/ogp/make-ogp.ps1`、`work/aigraph/make-aigraph.ps1`、`work/site/make-portraits.py`。`site/img/thumbnail.png` と `site/img/ogp.png` は、ルートの `thumbnail.png` と `work/ogp/social-preview.png` の複製。
+- 各シェルの `thumbnail.png`（SSP のシェルのメニューで、カーソルを重ねると出る）は、`work/thumbnail/make-shell-thumbnails.ps1` がシェルのフォルダの `surface0.png` と `surface10.png` から作る。名前は `descript.txt`、添え書きは `work/thumbnail/shell-text.txt` から取る。シェルを足したら、添え書きの行とスクリプトの `-Shell` の既定値にも足す。
+- 立ち絵を直したら、それを使う素材も作り直す: `work/surfaces_svg/icon.py`（アイコンとメニューの元の絵）のあとに `work/icon/make-icon.ps1` と `work/menu/make-menu.ps1`、ほかに `work/thumbnail/make-thumbnail.ps1`、`work/thumbnail/make-shell-thumbnails.ps1`、`work/ogp/make-ogp.ps1`、`work/aigraph/make-aigraph.ps1`、`work/site/make-portraits.py`。`site/img/thumbnail.png` と `site/img/ogp.png` は、ルートの `thumbnail.png` と `work/ogp/social-preview.png` の複製。
 - `Classic` の画像は体の内側のアルファが 252〜253 で生成される。元素材（`work/surfaces/`）や画像を直したら、`powershell -NoProfile -ExecutionPolicy Bypass -File work/surfaces/fix-alpha.ps1` で、アルファ 240〜254 を 255 にそろえる（既定で `work/surfaces/` と `shell/master_old/` の全部。`-DryRun` で数えるだけ、`-Path` で対象を絞る）。`surfaces.txt` は手で書いた矩形などの当たり判定で、9 番の頬紅（1910）は `animation9999` で重ね、1900・1901 は無い。
 
 ## ちびシェル（`shell/small/`）

@@ -1,0 +1,3 @@
+master=いまの肖像
+master_old=以前の肖像画
+small=ちびの姿

@@ -273,6 +273,7 @@
 - 右下に小さな封蝋を一つ置く（崩す一か所）。
 - 表情は高笑い（5）にする。サムネイルは一枚で名乗る肖像なので、いちばんの象徴を出す（「高笑いは見事に片付いたときだけ」はトークの決まりで、肖像には当てはめない）。
 - 台詞は、そのとき新しく書くか、辞書にある台詞から選ぶ。
+- シェルのサムネイルは 432×243。描くのは `work/thumbnail/make-shell-thumbnails.ps1`、添え書きは `shell-text.txt`。三つのシェルを見比べるためのものなので、配置をそろえ、表情は素（0 と 10）にする。文字はシェルの名前（Palatino Linotype Italic、月明かり）、区切りの菱、添え書き（薄月）だけ。枠は外周から 6px と 9px の所。`Small` の絵は縮小せず等倍で置く。
 
 ### HTML のページ、Artifact
 
@@ -382,6 +383,6 @@ function Get-PaletteColor([string]$Name, [int]$Alpha = 255) {
 
 - キャラクターとサーフェス、トークの書き方: `GHOST.md`
 - バルーンの画像を作るスクリプト: `work/balloon/make-balloon.ps1`（プレビューは `work/balloon/preview.ps1`）
-- メニューの画像: `work/menu/make-menu.ps1`、アイコン: `work/icon/make-icon.ps1`（両方のアイコン）、サムネイル: `work/thumbnail/make-thumbnail.ps1`、AI グラフの背景: `work/aigraph/make-aigraph.ps1`、OGP: `work/ogp/make-ogp.ps1`、紹介ページの立ち絵と顔: `work/site/make-portraits.py`
+- メニューの画像: `work/menu/make-menu.ps1`、アイコン: `work/icon/make-icon.ps1`（両方のアイコン）、サムネイル: `work/thumbnail/make-thumbnail.ps1`、シェルのサムネイル: `work/thumbnail/make-shell-thumbnails.ps1`、AI グラフの背景: `work/aigraph/make-aigraph.ps1`、OGP: `work/ogp/make-ogp.ps1`、紹介ページの立ち絵と顔: `work/site/make-portraits.py`
 - シェルの画像を直す手順: `docs/agents/workflows/edit-shell-image.md`
 - バルーンで確かめる: `docs/agents/workflows/try-in-ssp.md`
