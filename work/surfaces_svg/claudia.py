@@ -3,6 +3,9 @@
 素体（体、手、顔、髪）を先に描き、その上に服を層で重ねる。服は型紙の形で書いてあり、
 体の幅（FIGURE）に合わせて仕立て直される。衣装の組み合わせは OUTFITS にある。
 
+デザインの方針: 視線を顔と扇に集める。そのため、頭まわりの飾りは意図して簡素にしてある
+（ティアラの細工は控えめ、編み込みは無し）。原画に合わせて飾りを増やさないこと。
+
 python claudia.py          全部の衣装を描く（dress は claudia.svg / claudia.png、ほかは claudia_<名前>.*）
 python claudia.py base     指定した衣装だけを描く
 """
@@ -15,6 +18,9 @@ SK, SKL = '#FFF1E8', '#96523F'
 DR, DRS, DRD, DRH = '#DB7B45', '#B9592F', '#9E4826', '#E8935C'
 BR, BRS, BRH, BRL = '#6A4337', '#4B2B24', '#86594A', '#4A2A22'
 WH, WHS, WHD, WHL = '#FFF9F0', '#EBDED2', '#D6C4B5', '#A08876'
+# 暖色ばかりで枯葉に見えないよう、顔のまわりにだけ冷たい色を置く。葉は暗い緑、リボンは瞳に合わせた暗い紫
+GR, GRS, GRH, GRL = '#2F5240', '#1F3A2D', '#4F7A61', '#1B3026'
+PU, PUS, PUH, PUL = '#4B3768', '#34244B', '#70589A', '#281B3B'
 GO, GOL, GOH = '#EDBE66', '#80501F', '#FFEFB8'
 H = HAIR
 HL = H['line']
@@ -517,18 +523,18 @@ def bow():
         fill(sp([(p[0] + 5, p[1] + 8) + tuple(p[2:]) for p in q]), '#C4604A')
     emit('</g>')
     ruffle([(469, 520), (502, 531), (537, 519)], [(467, 511), (502, 520), (539, 510)], 10, 5, WH, WHS, WHL, 1.8)
-    with shape(BOW_BAND, BR, BRL, 2.6):
-        fill(sp([(470, 530), (504, 540), (540, 528), (540, 550), (470, 550)]), BRS)
+    with shape(BOW_BAND, PU, PUL, 2.6):
+        fill(sp([(470, 530), (504, 540), (540, 528), (540, 550), (470, 550)]), PUS)
     for s, q in enumerate(BOW_TAILS):
-        with shape(q, BR, BRL, 2.6):
-            ink([(503, 536), (493 if not s else 513, 568), (481 if not s else 522, 610)], BRH, 5, .3, .6)
+        with shape(q, PU, PUL, 2.6):
+            ink([(503, 536), (493 if not s else 513, 568), (481 if not s else 522, 610)], PUH, 5, .3, .6)
             # 結び目の影
-            fill(sp([(480, 530), (488, 556), (505, 562), (522, 556), (530, 530)]), BRS, .7)
+            fill(sp([(480, 530), (488, 556), (505, 562), (522, 556), (530, 530)]), PUS, .7)
     for m in (0, 1):
         q = (lambda p: p) if not m else (lambda p: mir(p, 504.5))
-        with shape(q(BOW_LOOP), BR, BRL, 2.6):
-            fill(sp(q([(505, 532), (486, 544), (474, 566), (500, 556)])), BRS)
-            ink(q([(498, 534), (482, 540), (470, 550)]), BRH, 4, .3, .6)
+        with shape(q(BOW_LOOP), PU, PUL, 2.6):
+            fill(sp(q([(505, 532), (486, 544), (474, 566), (500, 556)])), PUS)
+            ink(q([(498, 534), (482, 540), (470, 550)]), PUH, 4, .3, .6)
     gem(504.5, 533 - NECK_UP, 7.5, 9.5)
 
 
@@ -771,12 +777,13 @@ def strays():
 
 def rose(cx, cy):
     c, s, l = '#FFF3EA', '#F0D5C8', '#B08070'
-    leafs = (((14, -28), -58, 54, 34), ((12, 16), 30, 70, 36), ((4, 14), 68, 106, 36))
+    # 葉は花の外側へハの字に開く 2 枚だけ。花より目立たせない
+    leafs = (((16, -22), -54, 62, 35), ((18, 16), 34, 62, 35))
     for (x, y), a, L, w in leafs:
-        leaf(cx + x, cy + y, a, L, w, BR, BRL, 2.4)
+        leaf(cx + x, cy + y, a, L, w, GR, GRL, 2.4)
         r = math.radians(a)
-        ink([(cx + x, cy + y), (cx + x + L * .8 * math.cos(r), cy + y + L * .8 * math.sin(r))], BRS, 2.6, .1, .7)
-        ink([(cx + x + 6 * math.sin(r), cy + y - 6 * math.cos(r)), (cx + x + L * .7 * math.cos(r) + 5 * math.sin(r), cy + y + L * .7 * math.sin(r) - 5 * math.cos(r))], BRH, 3, .3, .6)
+        ink([(cx + x, cy + y), (cx + x + L * .8 * math.cos(r), cy + y + L * .8 * math.sin(r))], GRS, 2.6, .1, .7)
+        ink([(cx + x + 6 * math.sin(r), cy + y - 6 * math.cos(r)), (cx + x + L * .7 * math.cos(r) + 5 * math.sin(r), cy + y + L * .7 * math.sin(r) - 5 * math.cos(r))], GRH, 3, .3, .6)
     for a, R in ((-100, 23), (-30, 23), (40, 23), (110, 23), (180, 23)):
         x, y = cx + R * math.cos(math.radians(a)), cy + R * math.sin(math.radians(a))
         q = [(x + (24 + 2 * math.sin(3 * t)) * math.cos(t), y + (24 + 2 * math.sin(3 * t)) * math.sin(t)) for t in [i * math.pi / 5 for i in range(10)]]
@@ -820,9 +827,6 @@ def hair_ornaments():
     emit('<g transform="translate(-37 13)"><g transform="translate(676 292) scale(1.08) translate(-676 -292)">')
     rose(676, 292)
     emit('</g>')
-    for x, y, a in ((664, 336, 98), (682, 344, 82)):
-        leaf(x, y, a, 26, 15, GO, GOL, 2)
-        ink([(x, y + 5), (x, y + 18)], GOH, 3, .3, .5)
     emit('</g>')
 
 
