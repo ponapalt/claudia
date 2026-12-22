@@ -1003,10 +1003,13 @@ LOOK = dict(
     swing=(0, 0),  # 腕を開いて、袖を外へ振る角度（画面左、画面右）
     arms=None,  # 腕の差し替え。素肌の腕と手袋の代わりに、手の色（wearing('hand')）で描く
     swap={},  # 衣装の部品の差し替え。衣装に無い部品の分は使われない
-    front=(),  # 頭より手前に描くもの。腕、扇、手をここで描くときは held を False にする
-    held=True,  # 素の姿の扇と、それを握る手を描くか
+    front=(),  # 頭より手前に描くもの。胸や顔の前に出した腕
+    fan=(731, 786, 125, 16, 152),  # 開いた扇の、要の位置、開く向き、大きさ（fan の引数）
+    closed=None,  # 閉じた扇の、握る位置と傾き（fans.py の closed_fan の引数）。None なら開いた扇を描く
+    hand=None,  # 扇を握る手。扇の手前に描く。None は素の姿の、曲げた腕の手
+    item='western',  # 扇の種類（FANS の名前）
     tiara=True,  # ティアラを着けるか
-    layer=None,  # 着せ替えのパーツだけを描く。cloth（服と腕）、front（服より手前の髪の先、扇、手）、tiara。None は全部
+    layer=None,  # 着せ替えのパーツだけを描く。cloth（服と腕）、front（服より手前の髪の先と腕）、tiara、fan（扇）、hand（扇を握る手）。None は全部
 )
 
 
@@ -1072,7 +1075,8 @@ def gloves():
 
 
 # 着る物を層ごとに並べる。素体はいつも全身を描き、その上に重ねる。新しい衣装はここに足す
-#   feet: 足の上、body: 胴と脚の上（腕の下）、gloves: 素の姿の腕に重ねる手袋、arms: 腕の上、item: 持ち物、wrist: 持ち物を握った手の上（袖口）
+#   feet: 足の上、body: 胴と脚の上（腕の下）、gloves: 素の姿の腕に重ねる手袋、arms: 腕の上、wrist: 扇を握った手の上（袖口）
+#   fan: 扇を持つか
 #   hand: 手と前腕の色。素手なら Skin、長手袋なら Glove
 #   skirt: 裾の長いスカートか。お辞儀でつまむ、浮いて広がる、といった形の変化はスカートにだけ掛け、隠れる脚は省く
 #   roles: 靴やスカートに当たる部品。{ドレスの部品: この衣装の部品}。姿勢の差分は、ドレスの部品の名前で差し替えを指定する
@@ -1082,9 +1086,12 @@ def gloves():
 # 表情と姿勢の差分（surfaces.py）は、ここの値だけを見て、どの衣装でも同じように描く
 OUTFITS = {
     'base': dict(body=[drawers, chemise], hand=Skin, skirt=False, ornaments=False),
-    'dress': dict(feet=[shoes], body=[underskirt, overskirt, bodice], gloves=[gloves], arms=[puff_sleeves, bow], item=[fan], hand=Glove, skirt=True),
+    'dress': dict(feet=[shoes], body=[underskirt, overskirt, bodice], gloves=[gloves], arms=[puff_sleeves, bow], fan=True, hand=Glove, skirt=True),
 }
 
+
+# 扇の種類。名前 → (開いた扇, 閉じた扇)。fans.py が足す
+FANS = {}
 
 now = {}  # いま描いている絵の、衣装（outfit）と表情・姿勢（look）
 
@@ -1138,13 +1145,24 @@ def draw(outfit, look=None):
 
     def front():
         group(k['head'], curl_rolls)
-        if k['held']:
-            wear('item')
-            fist(o['hand'])
-            wear('wrist')
         group(k['head'], lambda: head(o.get('ornaments', True), k))
         for part in k['front']:
             part()
+
+    def fan_():
+        whole, shut = FANS[k['item']]
+        if k['closed']:
+            shut(*k['closed'])
+        else:
+            whole(*k['fan'])
+
+    def hand():
+        if k['hand']:
+            for part in k['hand']:
+                part()
+        else:
+            fist(o['hand'])
+            wear('wrist')
 
     def figure():
         if layer == 'tiara':
@@ -1154,7 +1172,7 @@ def draw(outfit, look=None):
             behind()
         b = k['body']
         pose[0] = now['worn'] = (lambda x, y: b(*posture(x, y))) if b else posture
-        if layer != 'front':
+        if layer in (None, 'cloth'):
             if not layer:
                 body()
             wear('feet')
@@ -1163,8 +1181,12 @@ def draw(outfit, look=None):
             wear('body')
             cloth()
         pose[0] = None
-        if layer != 'cloth':
+        if layer in (None, 'front'):
             front()
+        if layer == 'fan' or not layer and o.get('fan'):
+            fan_()
+        if layer in (None, 'hand'):
+            hand()
     layer = k['layer']
     group(k['stage'], figure)
 

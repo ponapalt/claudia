@@ -182,7 +182,7 @@ foreach ($name in $Shell) {
 
     $c = New-Object System.Drawing.Bitmap (Join-Path $dir 'surface0.png')
     # a shell with dress-up parts keeps only the common pixels in surface0; put the default parts on
-    foreach ($part in @('dress_0.png', 'dress_front_0.png', 'tiara_0.png')) {
+    foreach ($part in @('dress_0.png', 'dress_front_0.png', 'tiara_0.png', 'fan_western_0.png', 'dress_hand_0.png')) {
         $file = Join-Path $dir $part
         if (Test-Path -LiteralPath $file) {
             $layer = New-Object System.Drawing.Bitmap $file

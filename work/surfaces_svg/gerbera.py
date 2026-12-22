@@ -438,5 +438,5 @@ def collar():
     bloom(503, 538, 29)
 
 
-c.OUTFITS['gerbera'] = dict(feet=[boots], body=[petticoat, drapes, blouse, chain], gloves=[sleeves], arms=[cape, collar], item=[c.fan], wrist=[cuff_over], hand=Skin, skirt=True,
+c.OUTFITS['gerbera'] = dict(feet=[boots], body=[petticoat, drapes, blouse, chain], gloves=[sleeves], arms=[cape, collar], fan=True, wrist=[cuff_over], hand=Skin, skirt=True,
                             roles={c.shoes: boots, c.underskirt: petticoat, c.overskirt: drapes}, sleeve=Sleeve, cloth=(WS, WL, WD), dangling=dangling_boots)

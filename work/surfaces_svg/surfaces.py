@@ -7,6 +7,8 @@ python surfaces.py --no-tiara [番号...]
                               ティアラを外した姿で描く（surfaces_plain/、surfaces_<衣装>_plain/ に出す）
 python surfaces.py --outfit base [番号...]
                               ほかの衣装で描く（claudia.py の OUTFITS の名前。surfaces_base/ に出す）
+python surfaces.py --fan harisen [番号...]
+                              ほかの扇で描く（fans.py の FANS の名前。surfaces_harisen/ に出す）
 
 表情だけの差分は、素の絵に目、眉、口、頬の指定（claudia.py の LOOK）を渡して描く。
 姿勢の差分は、さらに腕、扇、手、頭の傾き、スカートの形をここで描いて差し替える。
@@ -20,11 +22,12 @@ import sys
 from pen import *
 import claudia as c
 import gerbera  # 衣装を OUTFITS に足す
-from claudia import BR, BRH, BRL, BRS, DRD, DRS, GO, GOH, GOL, Skin, fan, turn, wearing
+import fans  # 扇の種類を FANS に足す
+from claudia import BR, BRH, BRL, BRS, DRD, DRS, GO, GOH, GOL, Skin, turn, wearing
 
 MID = c.CX  # 左右を裏返す軸
-# 着せ替えの土台。素体に、どの衣装でも同じ白薔薇と扇を足したもの。build_shell.py が、この上に衣装を重ねる
-c.OUTFITS['body'] = dict(c.OUTFITS['base'], item=[c.fan], ornaments=True)
+# 着せ替えの土台。素体に、どの衣装でも同じ白薔薇を足したもの。扇は持たない。build_shell.py が、この上に衣装を重ねる
+c.OUTFITS['body'] = dict(c.OUTFITS['base'], ornaments=True)
 
 
 def ease(t):
@@ -137,28 +140,6 @@ def grip(x, y, deg=0, flip=False):
     emit('</g>')
 
 
-@seen
-def closed_fan(x, y, deg, L=142):
-    """閉じた扇。(x, y) は握る所、deg は左への倒れ。先から根元まで、幅のある棒として描く。"""
-    emit(f'<g transform="translate({x} {y}) rotate({-deg})">')
-    body = [(-9.5, 34, 'c'), (-14, 6), (-15.5, -L, 'c'), (13, -L - 3, 'c'), (12, 6), (8, 34, 'c')]
-    with shape(body, BR, BRL, 3):
-        fill(poly([(4, 40), (6, -L - 8), (20, -L - 8), (20, 40)]), BRS)
-        for u in (7.6, 10.2):
-            ink([(u * .7, 34), (u, -L)], BRL, 1.5, .1, .1, .8)
-        ink([(-10.5, 0), (-11.5, -L + 14)], BRH, 3.4, .3, .3, .8)
-        for a, b in ((-L - 8, -L + 8), (-24, -8)):
-            fill(poly([(-22, a), (22, a), (22, b), (-22, b)]), GO)
-            for v in (a, b):
-                ink([(-22, v), (22, v)], GOL, 2.2, 0, 0)
-            ink([(-12, (a + b) / 2 + 1), (2, (a + b) / 2 - 1)], GOH, 3, .3, .5)
-        # 蔓の飾り
-        ink([(-4, -36), (-6.5, -58), (-2.5, -80), (-6, -104), (-4, -120)], GO, 2.4, .3, .3)
-        for v, a in ((-46, -150), (-58, -35), (-72, -145), (-86, -35), (-100, -150), (-112, -40)):
-            leaf(-4.5, v, a, 10, 6, GO)
-    emit('</g>')
-
-
 # ---- 2 驚き: 左手を胸元に当て、扇を肩の高さに上げる
 @seen
 def hand_on_chest():
@@ -233,12 +214,29 @@ def right_up():
 
 
 # ---- 4 落胆: 両腕を下ろし、扇を力なく下げる
+def hang_left(x, y):
+    return turn(-11.5, 384, 590)(x, y)
+
+
+def hang_right(x, y):
+    u, v = hang_left(x, y)
+    return 2 * MID - u, v
+
+
 def arms_hanging():
-    w = turn(-11.5, 384, 590)
-    m = lambda x, y: (2 * MID - w(x, y)[0], w(x, y)[1])
-    moved(w, left_down)()
-    seen(fan)(655, 958, -33, -122, 128)
-    moved(m, left_down)()
+    moved(hang_left, left_down)()
+    moved(hang_right, left_down)()
+
+
+def hanging_hand():
+    """下ろした右手。扇の手前に、手首から先だけを同じ形で描き直す。"""
+    keep, pose[0] = pose[0], c.now['worn']
+    i = nid('c')
+    defs.append(f'<clipPath id="{i}"><path d="M560 900H760V1040H560Z"/></clipPath>')
+    emit(f'<g clip-path="url(#{i})">')
+    moved(hang_right, left_down)()
+    emit('</g>')
+    pose[0] = keep
 
 
 # ---- 29 ドラッグ中: 左手を握って上げ、足が宙に浮く
@@ -428,20 +426,20 @@ FACES = {
 }
 
 POSES = {
-    2: dict(lid='wide', brow='raised', mouth='open', blush=1.3, dip=-2, head='translate(0 -5)', held=False,
-            arms=arms(elbow(2 * MID - 356, 746, 1), elbow(614, 764)), front=(hand_on_chest, raised_arm, lambda: fan(704, 613), lambda: grip(694, 598, 12))),
-    4: dict(lid='sad', brow='sad', mouth='frown', gloom=.62, dip=8, head='translate(0 15)', held=False,
+    2: dict(lid='wide', brow='raised', mouth='open', blush=1.3, dip=-2, head='translate(0 -5)', fan=(704, 613, 125, 16, 152), hand=(lambda: grip(694, 598, 12),),
+            arms=arms(elbow(2 * MID - 356, 746, 1), elbow(614, 764)), front=(hand_on_chest, raised_arm)),
+    4: dict(lid='sad', brow='sad', mouth='frown', gloom=.62, dip=8, head='translate(0 15)', fan=(655, 958, -33, -122, 128), hand=(hanging_hand,),
             arms=arms(arms_hanging, none)),
-    5: dict(lid='smile', brow='calm', mouth='laugh', blush=1.4, dip=-6, head='translate(0 -4) rotate(-5 500 490)', swing=(24, 0), held=False,
-            arms=arms(hand_on_hip, elbow(646, 748), 24), front=(arm_aloft, lambda: fan(646, 562, 124, 15, 146), lambda: grip(637, 546, 1))),
-    8: dict(lid='drowsy', brow='flat', held=False,
-            arms=arms(None, elbow(620, 766)), front=(arm_across, lambda: fan(541, 588, 151, 29, 132), lambda: grip(543, 567, -3))),
-    27: dict(lid='musing', gaze=(8, -8), brow=('calm', 'arched'), mouth='tiny', held=False,
-             arms=arms(None, elbow(644, 774)), front=(arm_to_chin, lambda: closed_fan(584, 592, 32), lambda: grip(585, 574, -4))),
-    29: dict(lid='wide', brow='worried', mouth='o', blush=1.3, stage='translate(0 -74)', body=float_body, foot=pointed_foot, hair=flare, held=False,
+    5: dict(lid='smile', brow='calm', mouth='laugh', blush=1.4, dip=-6, head='translate(0 -4) rotate(-5 500 490)', swing=(24, 0), fan=(646, 562, 124, 15, 146), hand=(lambda: grip(637, 546, 1),),
+            arms=arms(hand_on_hip, elbow(646, 748), 24), front=(arm_aloft,)),
+    8: dict(lid='drowsy', brow='flat', fan=(541, 588, 151, 29, 132), hand=(lambda: grip(543, 567, -3),),
+            arms=arms(None, elbow(620, 766)), front=(arm_across,)),
+    27: dict(lid='musing', gaze=(8, -8), brow=('calm', 'arched'), mouth='tiny', closed=(584, 592, 32), hand=(lambda: grip(585, 574, -4),),
+             arms=arms(None, elbow(644, 774)), front=(arm_to_chin,)),
+    29: dict(lid='wide', brow='worried', mouth='o', blush=1.3, stage='translate(0 -74)', body=float_body, foot=pointed_foot, hair=flare, fan=(731, 786, 112, 3, 152),
              arms=arms(elbow(2 * MID - 362, 750, 1), None),
              swap={c.shoes: dangling_shoes},
-             front=(startled_arm, lambda: grip(396, 572, 4, True), lambda: fan(731, 786, 112, 3), lambda: c.fist(wearing('hand')), lambda: [f() for f in wearing('wrist') or ()])),
+             front=(startled_arm, lambda: grip(396, 572, 4, True))),
     1010: dict(curtsy(6, (-14, -44), 26, ((462, 1511, 1, 0), (538, 1511, 1, 0))), dip=2, head='translate(0 3)'),
     1011: dict(curtsy(20, (-62, -56), 84, ((447, 1492, .88, 9), (500, 1511, 1.04, 0))), dip=5, head='translate(0 9)', foot=stepped_foot),
 }
@@ -488,16 +486,21 @@ if __name__ == '__main__':
         i = args.index('--outfit')
         outfit = args[i + 1]
         del args[i:i + 2]
+    item = 'western'
+    if '--fan' in args:
+        i = args.index('--fan')
+        item = args[i + 1]
+        del args[i:i + 2]
     plain = '--no-tiara' in args
     if plain:
         args.remove('--no-tiara')
-    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces' + (f'_{outfit}' if outfit != 'dress' else '') + ('_plain' if plain else ''))
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces' + (f'_{outfit}' if outfit != 'dress' else '') + (f'_{item}' if item != 'western' else '') + ('_plain' if plain else ''))
     os.makedirs(here, exist_ok=True)
     done = []
     for n in [] if args == ['--sheet'] else map(int, args or SURFACES):
         c.start()
         UNDER.get(n, none)()
-        c.draw(outfit, dict(SURFACES[n], tiara=not plain))
+        c.draw(outfit, dict(SURFACES[n], tiara=not plain, item=item))
         s = os.path.join(here, f'surface{n:02}.svg')
         with open(s, 'w', encoding='utf-8', newline='\n') as fp:
             fp.write(svg())
