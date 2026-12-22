@@ -60,7 +60,7 @@ CCS.Init
 		'ccsnew', 'ccslate', 'ccsbreak', 'ccsday', /
 		'ccsd_answer', 'ccsd_done', 'ccsd_busy', 'ccsd_work', 'ccsd_new', /
 		'ccsmile', 'ccsanniv', 'ccshsn', /
-		'ccsnade', 'ccsrude', 'ccscookie', 'ccshide', 'ccsrecord', /
+		'ccsnade', 'ccsrude', 'ccscookie', 'ccshide', 'ccsrecord', 'ccsfan', /
 		'ccsbpos', 'ccsbprev', /
 		'ccshwkend', 'ccshxmas', 'ccshnewyear', 'ccshfri13', 'ccshrapid', 'ccshreturn' /
 	)
@@ -271,9 +271,25 @@ CCS.Count
 		when 'hide' {
 			ccshide += _n
 		}
+		when 'fan' {
+			ccsfan += _n
+		}
 		when 'record' {
 			ccsrecord += _n
 		}
+	}
+}
+
+//------------------------------------------------------------------------------
+//持たせたことのある扇（_argv[0]）を、重ねずに ccsfanset に覚える。値は返さない
+//------------------------------------------------------------------------------
+CCS.HoldFan
+{
+	if !ISVAR('ccsfanset') {
+		ccsfanset = IARRAY
+	}
+	if ASEARCH(_argv[0], ccsfanset) < 0 {
+		ccsfanset ,= _argv[0]
 	}
 }
 
@@ -1119,6 +1135,12 @@ CCS.OddTitles
 	}
 	if ccshide >= 30 {
 		_list ,= CCS.Title('o.hide', '令嬢を仕舞い込む者', 'お嬢様、窮屈だと\w9\nお嘆きでございました。')
+	}
+	if ccsfan >= 20 {
+		_list ,= CCS.Title('o.fan', '自らシバかれに来る者', '扇をどつかれること、\w9\n二十回でございます。')
+	}
+	if ARRAYSIZE(ccsfanset) >= 6 {
+		_list ,= CCS.Title('o.fanset', '扇道楽の仕掛け人', '六種すべてを、\w9\nお嬢様に持たせてくださいました。')
 	}
 	if ccsrecord >= 20 {
 		_list ,= CCS.Title('o.record', '称号を気にしすぎる者', '功績録をお開きになるのは、\w9\nこれで二十回目でございます。')
