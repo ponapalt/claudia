@@ -43,7 +43,7 @@ $characters = @(
         Icon = 'icon_c.png'
         Full = 'icon_c_full.png'
         # opaque bounds of the full-body image (x, y, w, h)
-        FullRect = @(124, 56, 777, 1425)
+        FullRect = @(122, 112, 760, 1401)
         Ground = (RGB 250 245 234)
         Select = (RGB 231 211 168)
         Mark = (RGB 180 83 47)
@@ -57,7 +57,7 @@ $characters = @(
         Name = 'Anthony'
         Icon = 'icon_a.png'
         Full = 'icon_a_full.png'
-        FullRect = @(76, 120, 873, 1317)
+        FullRect = @(41, 171, 877, 1215)
         Ground = (RGB 238 242 250)
         Select = (RGB 214 223 243)
         Mark = (RGB 52 86 168)

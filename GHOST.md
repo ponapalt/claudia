@@ -17,7 +17,7 @@
   - metainfo（[metainfo-standard](https://github.com/ukatech/metainfo-standard)。ゴーストキャプターさくらなど Web アプリ向けのゴースト情報）はリポジトリのルートの `.ukagaka/`（`descript.txt`、`icon.png`、`preview/sakura.png` と `kero.png`。画像はシェルの立ち絵とアイコンの複製）。metainfo-standard の推奨に従い、nar と更新ファイルにも入れる（`.narignore` で除外しない。手元で動くアプリがオフラインで読める）。Pages の `https://ponadocs.shillest.net/claudia/.ukagaka/` へは、更新ファイルの一部としてのほか、`build-site.ps1` が追跡されたファイルを同じ場所に出す。`descript.txt` の `languages` は英語の言語名（`Japanese`）で書く。ゴーストの `descript.txt` の `metainfo` がこの URL を指し、`githubrepo` も書いてある。
     - UUID（`tROxKgTVD9nx/bbZidTz2Q==`）は metainfo の URL の文字列から決まる。**URL を 1 文字でも変えると UUID が変わる**ので、独自ドメインやパスを変えるときは、UUID を計算し直して `.ukagaka/descript.txt` に書く。
     - `.ukagaka/` は先頭が `.` のフォルダなので、`auto_deploy.yml` の `actions/upload-pages-artifact` は v3 のままにする（v4 は隠しファイルを含めない）。
-    - シェルの立ち絵や `icon.ico` を作り直したら、`.ukagaka/preview/` と `.ukagaka/icon.png` も入れ替える（`icon.png` は `icon.ico` の 256px の PNG をそのまま取り出したもの）。
+    - `Premiere` の立ち絵や `icon.ico` を作り直したら、`.ukagaka/preview/` と `.ukagaka/icon.png` も入れ替える（`icon.png` は `icon.ico` の 256px の PNG をそのまま取り出したもの）。
   - 旧 URL（`https://raw.githubusercontent.com/ponapalt/claudia/main/`）から更新する利用者を新しい URL へ移すため、ルート、`claudia/`、`claudia_vertical/` に固定の `updates2.dau` と `updates.txt` をコミットしてある（`.gitignore` の対象なので `git add -f` で追加した）。
     - 載せているのは、新しい homeurl を運ぶファイル（ルートは `yaya_homeurl.dic` 2 つ、バルーンは `descript.txt`）と `delete.txt` だけ。
     - 凍結したファイルで、消さず、作り直さない。載せたファイルを変えると MD5 が合わなくなるので、`delete.txt` と、`yaya_homeurl.dic`、バルーンの `descript.txt` は、旧 URL の利用者が移り終えるまで触らない。
@@ -102,6 +102,7 @@
   - ブラウザの描画は、同じ SVG でも実行のたびに値が数段揺れることがある。表情のパーツは顔の外の揺らぎを捨て、値で 10 を超える差があれば止まる。
   - `descript.txt` と `surfacetable.txt` は手で書く。
   - `delete.txt` に載っている名前（`shell\master\surface1.png`、`6`、`7`、`11`、`25`、`26`）の画像は、更新のときに消されるので作らない。
+- 立ち絵を直したら、それを使う素材も作り直す: `work/surfaces_svg/icon.py`（アイコンとメニューの元の絵）のあとに `work/icon/make-icon.ps1` と `work/menu/make-menu.ps1`、ほかに `work/thumbnail/make-thumbnail.ps1`、`work/ogp/make-ogp.ps1`、`work/aigraph/make-aigraph.ps1`、`work/site/make-portraits.py`。`site/img/thumbnail.png` と `site/img/ogp.png` は、ルートの `thumbnail.png` と `work/ogp/social-preview.png` の複製。
 - `Classic` の画像は体の内側のアルファが 252〜253 で生成される。元素材（`work/surfaces/`）や画像を直したら、`powershell -NoProfile -ExecutionPolicy Bypass -File work/surfaces/fix-alpha.ps1` で、アルファ 240〜254 を 255 にそろえる（既定で `work/surfaces/` と `shell/master_old/` の全部。`-DryRun` で数えるだけ、`-Path` で対象を絞る）。`surfaces.txt` は手で書いた矩形などの当たり判定で、9 番の頬紅（1910）は `animation9999` で重ね、1900・1901 は無い。
 
 ## ちびシェル（`shell/small/`）

@@ -177,8 +177,8 @@ $g.DrawRectangle($pen, 42, 42, ($W - 84), ($H - 84))
 $pen.Dispose()
 
 # --- characters -----------------------------------------------------------
-$c = Open-Image (Join-Path $root "work\surfaces\$Claudia")
-$a = Open-Image (Join-Path $root "work\surfaces\$Anthony")
+$c = Open-Image (Join-Path $root "work\surfaces_svg\surfaces\$Claudia")
+$a = Open-Image (Join-Path $root "work\surfaces_svg\surfaces\$Anthony")
 $ground = 588
 $ch = 500
 Draw-Figure $a[0] $a[1] 540 $ground ($ch * 0.6)

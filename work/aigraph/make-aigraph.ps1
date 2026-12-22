@@ -29,7 +29,7 @@ Add-Type -AssemblyName System.Drawing
 function C($r, $g, $b, $a = 255) { [System.Drawing.Color]::FromArgb($a, $r, $g, $b) }
 
 $Size = 288
-$src = [System.Drawing.Image]::FromFile((Join-Path $root "work\surfaces\$Portrait"))
+$src = [System.Drawing.Image]::FromFile((Join-Path $root "work\surfaces_svg\surfaces\$Portrait"))
 
 function Draw-Sheet([string]$Path, [bool]$Dark) {
     if ($Dark) {

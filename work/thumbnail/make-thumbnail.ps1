@@ -6,7 +6,7 @@
     Night ground with a faint clay glow behind the two characters, a double gold
     hairline frame, the title column on the right with a lozenge divider, and a
     small wax seal in the bottom right corner.
-    The characters come from work/surfaces/ (1024 x 1536). Claudia stands 350px
+    The characters come from work/surfaces_svg/surfaces/ (1024 x 1536). Claudia stands 350px
     tall and Anthony at 0.6 of her height, as in the shell.
     The Japanese text is kept in text.txt (UTF-8) so that this script stays ASCII.
     The layout is written in a 720 x 405 design space and scaled to -Width. It is
@@ -162,8 +162,8 @@ $g.DrawRectangle($pen, (Px 12), (Px 12), ((Px ($OW - 13)) - (Px 12)), ((Px ($OH 
 $pen.Dispose()
 
 # --- characters -----------------------------------------------------------
-$c = Open-Image (Join-Path $root "work\surfaces\$Claudia")
-$a = Open-Image (Join-Path $root "work\surfaces\$Anthony")
+$c = Open-Image (Join-Path $root "work\surfaces_svg\surfaces\$Claudia")
+$a = Open-Image (Join-Path $root "work\surfaces_svg\surfaces\$Anthony")
 $ground = 380
 $ch = 350
 Draw-Figure $a[0] $a[1] 330 $ground ($ch * 0.6)

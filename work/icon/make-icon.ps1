@@ -1,6 +1,6 @@
 # Builds the Windows .ico files of the ghost:
-#   ghost/master/icon.ico          (Claudia, from work/icon_c_full.png)
-#   ghost/master/icon_anthony.ico  (Anthony, from work/icon_a_full.png)
+#   ghost/master/icon.ico          (Claudia, from work/icon_c_full.png, drawn by work/surfaces_svg/icon.py)
+#   ghost/master/icon_anthony.ico  (Anthony, from work/icon_a_bust.png, drawn by the same)
 # 16, 24, 32 and 48 px are 32-bit BMP entries, 256 px is a PNG entry.
 # The ghost switches the tray icon to Anthony's with \![set,tasktrayicon] while a Claude
 # Code session is waiting for an answer (yaya_claudecode.dic).
@@ -31,12 +31,12 @@ $characters = @{
     claudia = @{
         Full = 'icon_c_full.png'; Out = 'icon.ico'
         # square cut out of the full-body image for the medallion: center x, center y, side
-        Crop = @(510, 390, 690)
+        Crop = @(508, 356, 530)
         Ground = (RGB 250 245 234); Ring = (RGB 185 141 74); Edge = (RGB 140 59 31)
     }
     anthony = @{
-        Full = 'icon_a_full.png'; Out = 'icon_anthony.ico'
-        Crop = @(510, 485, 790)
+        Full = 'icon_a_bust.png'; Out = 'icon_anthony.ico'
+        Crop = @(490, 482, 730)
         Ground = (RGB 238 242 250); Ring = (RGB 169 177 196); Edge = (RGB 38 42 59)
     }
 }
