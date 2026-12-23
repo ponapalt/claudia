@@ -32,6 +32,7 @@ import claudia as c
 import surfaces as s
 import anthony as a
 import butler  # noqa: F401  anthony の OUTFITS に服を足す
+import motion  # お盆の上の物の、動くコマ
 import trays  # noqa: F401  anthony の TRAYS に、お盆の上の物を足す
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -61,11 +62,10 @@ BUTLER = {'tailcoat': (10, 60000), 'white': (11, 60100), 'lab': (12, 60200), 'ha
 MONOCLE = (20, 63000)  # 片眼鏡。執事服の手前、お盆の奥
 TRAYS = {'tea': (30, 61000), 'cake': (31, 61100), 'lunch': (32, 61200), 'takoyaki': (33, 61300), 'object_x': (34, 61400), 'bonsai': (35, 61500), 'bomb': (36, 61600), 'server': (37, 61700), 'kagamimochi': (38, 61800), 'pumpkin': (39, 61900), 'kadomatsu': (40, 62000), 'rocket': (41, 62100), 'spamon': (42, 62200), 'runway': (43, 62300), 'carrier': (44, 62400), 'old_carrier': (45, 62500), 'tubes': (46, 62600), 'yakiimo': (47, 62700), 'bonfire': (48, 62800),
          'pins': (49, 62900), 'gold': (50, 63200), 'snowman': (51, 63300), 'nest': (52, 63400), 'fuji': (53, 63500), 'pyramid': (54, 63600), 'wheel': (55, 63700), 'electric_fan': (56, 63800), 'pirate': (57, 63900), 'crab': (58, 64000)}
-# お盆の上の物の、動くコマ: 名前（servings.py の FRAMES）→ サーフェス番号
-FRAMES = {'crab_wink_l': 64100, 'crab_wink': 64200, 'crab_wink_r': 64300, 'crab_snip_l': 64400, 'crab_snip_r': 64500}
-# その動き: アニメーション ID → (いつ, コマと、その前の待ち時間)。本体は静止した着せ替えのまま、動く所だけを上に重ねる。descript.txt の addid で、本体と一緒に出す
-MOVES = {59: ('random,5', (('crab_wink_l', 0), ('crab_wink', 60), ('crab_wink_r', 120), (None, 70))),
-         60: ('random,9', (('crab_snip_r', 0), (None, 130), ('crab_snip_r', 110), (None, 130), ('crab_snip_l', 260), (None, 150)))}
+# お盆の上の物の動き（motion.py）。アニメーション ID は、お盆の ID に 100（二つ目の動きは 200）を足したもの。コマのサーフェス番号は、お盆ごとに 50 個ずつ取る。
+# descript.txt の addid（お盆の ID,足した ID）で、本体と一緒に出す
+MOVE = lambda item, j: TRAYS[item][0] + 100 * (j + 1)
+FRAME = lambda item, k: 64100 + 50 * (TRAYS[item][0] - 30) + k
 HAND = (80, 8000)  # 扇を握る手。衣装のアニメーション ID とパーツの番号に足す。扇より手前で、お辞儀の 100 より小さい ID にする
 
 
@@ -184,11 +184,25 @@ def butler_pictures(ns, tmp):
     """アンソニーの着せ替えの絵を描いて、(名前, 番号) → 配列にする。"""
     files = {}
     for n in ns:
-        for name, look in [('surface', dict(layer='body'))] + [(f'butler_{o}_', dict(outfit=o, layer='wear')) for o in BUTLER] + [(f'tray_{t}_', dict(item=t, layer='tray')) for t in (*TRAYS, *FRAMES)] + [('monocle_', dict(layer='glass'))]:
+        for name, look in [('surface', dict(layer='body'))] + [(f'butler_{o}_', dict(outfit=o, layer='wear')) for o in BUTLER] + [(f'tray_{t}_', dict(item=t, layer='tray')) for t in TRAYS] + [('monocle_', dict(layer='glass'))]:
             c.start()
             a.draw(n, **look)
             files[name, n] = os.path.join(tmp, f'{name}{n}.svg')
             with open(files[name, n], 'w', encoding='utf-8') as fp:
+                fp.write(pen.svg())
+    c.render(files.values())
+    return {k: tidy(place(Image.open(f[:-3] + 'png').convert('RGBA'), ANTHONY)) for k, f in files.items()}
+
+
+def motion_pictures(tmp):
+    """お盆の上の物の動くコマを描いて、(お盆, コマ) → 配列にする。コマの None は、動く所を抜いた本体。"""
+    files = {}
+    for item, m in motion.MOTIONS.items():
+        for k in (*([None] if 'base' in m else []), *range(len(m['frames']))):
+            c.start()
+            motion.draw(item, k)
+            files[item, k] = os.path.join(tmp, f'move_{item}_{k}.svg')
+            with open(files[item, k], 'w', encoding='utf-8') as fp:
                 fp.write(pen.svg())
     c.render(files.values())
     return {k: tidy(place(Image.open(f[:-3] + 'png').convert('RGBA'), ANTHONY)) for k, f in files.items()}
@@ -389,7 +403,17 @@ def main():
         im |= face_pictures(s.FACES, tmp)
         for (name, n), p in costume_pictures(whole, tmp).items():
             save(p if name == 'surface' else crop(p), f'{name}{n}')
-        for (name, n), p in butler_pictures(s.ANTHONY[::2], tmp).items():
+        served = butler_pictures(s.ANTHONY[::2], tmp)
+        moves = motion_pictures(tmp)
+        for item, m in motion.MOTIONS.items():
+            if 'base' in m:
+                served[f'tray_{item}_', 10] = moves[item, None]
+            for k in range(len(m['frames'])):
+                p = moves[item, k]
+                if m.get('how') == 'whole':
+                    p = tidy(motion.changed(p, served[f'tray_{item}_', 10]))
+                save(crop(p), f'tray_{item}_move{k}')
+        for (name, n), p in served.items():
             save(p if name == 'surface' else crop(p), f'{name}{n}')
     parts = {'claudia_eyes_1': (0, 1), 'claudia_eyes_3': (0, 3), 'claudia_eyes_7': (0, 7), 'claudia_eyes_25': (0, 25), 'claudia_eyes_26': (0, 26),
              'surface1000': (0, 1000), 'surface1001': (0, 1001), 'surface1700': (7, 1700), 'surface1701': (7, 1701),
@@ -413,8 +437,10 @@ def main():
                 mine = [h for h in hits.get((name, n), []) if h not in shared(n)]
                 out.append([f'animation{i}.interval,bind', f'animation{i}.pattern0,add,{k + n},0,0,0'] + [f'animation{i}.collisionex{j},{h}' for j, h in enumerate(mine)])
             out.append([f'animation{MONOCLE[0]}.interval,bind', f'animation{MONOCLE[0]}.pattern0,add,{MONOCLE[1] + n},0,0,0'])
-            for i, (when, frames) in MOVES.items():
-                out.append([f'animation{i}.interval,bind+{when}'] + [f'animation{i}.pattern{j},overlay,{FRAMES[f] + n if f else -1},{t},0,0' for j, (f, t) in enumerate(frames)])
+            for item, m in motion.MOTIONS.items() if n != 19 else ():
+                for j, (when, play) in enumerate(m['play']):
+                    i = MOVE(item, j)
+                    out.append([f'animation{i}.interval,bind+{when}'] + [f'animation{i}.pattern{q},overlay,{-1 if k is None else FRAME(item, k)},{t},0,0' for q, (k, t) in enumerate(play)])
             return out
         for name, (i, k) in OUTFITS.items():
             mine = [h for h in hits.get((name, n), []) if h not in shared(n)]
@@ -454,9 +480,12 @@ def main():
     for name, k in (*((o + f, k + x) for o, (_, k) in OUTFITS.items() for f, x in (('', 0), ('_front', FRONT), ('_hand', HAND[1]))), ('tiara', TIARA[1]), ('rose', ROSE[1]), *((HAT_FILE[h], k) for h, (_, k) in HATS.items()), *((f, k) for _, k, f in BACKS.values()), ('glasses', GLASSES[1]), *((f'fan_{o}', k) for o, (_, k) in FANS.items())):
         for n in whole:
             blocks.append(f'surface{k + n}\n{{\nelement0,base,{name}_{n}.png,0,0\n}}\n')
-    for name, k in (*((f'butler_{o}', k) for o, (_, k) in BUTLER.items()), *((f'tray_{o}', k) for o, (_, k) in TRAYS.items()), *((f'tray_{o}', k) for o, k in FRAMES.items()), ('monocle', MONOCLE[1])):
+    for name, k in (*((f'butler_{o}', k) for o, (_, k) in BUTLER.items()), *((f'tray_{o}', k) for o, (_, k) in TRAYS.items()), ('monocle', MONOCLE[1])):
         for n in s.ANTHONY[::2]:
             blocks.append(f'surface{k + n}\n{{\nelement0,base,{name}_{n}.png,0,0\n}}\n')
+    for item, m in motion.MOTIONS.items():
+        for k in range(len(m['frames'])):
+            blocks.append(f'surface{FRAME(item, k)}\n{{\nelement0,base,tray_{item}_move{k}.png,0,0\n}}\n')
     head = ('charset,UTF-8\n\n// work/surfaces_svg/build_shell.py が書き出すファイル。手で直さないこと\n'
             '// 当たり判定は、立ち絵の部品の見えている形を多角形にしたもの\n\ndescript\n{\nversion,1\n}\n\n')
     with open(os.path.join(OUT, 'surfaces.txt'), 'w', encoding='utf-8', newline='\n') as fp:

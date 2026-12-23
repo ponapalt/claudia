@@ -372,31 +372,4 @@ def crab():
     dots([(x, y, ch) for y, row in enumerate(CRAB) for x, ch in enumerate(row) if ch != '.'])
 
 
-# 動くコマ。本体の上に重ねるので、描き足すだけで済む動きにする（まばたきは目を胴の色で塗り、ハサミは切れ込みを埋める）
-def patch(x0, y0, x1, y1, col):
-    """ドット単位の四角。"""
-    emit(f'<rect x="{DOT * (16 / 3 + x0):.2f}" y="{DOT * (125 / 3 + y0):.2f}" width="{DOT * (x1 - x0):.2f}" height="{DOT * (y1 - y0):.2f}" fill="{col}" shape-rendering="crispEdges"/>')
-
-
-def wink(*xs):
-    """目を閉じる。xs は閉じる目の列。閉じた目は、下の段だけの線にする。"""
-    def f():
-        for x in xs:
-            y = next(y for y, row in enumerate(CRAB) if row[x] == 'E')
-            patch(x - 1 / 3, y - 1 / 3, x + 4 / 3, y + 1, CRAB_COLORS['B'])  # 縮小の滲みが残らないように、まわり 1px も塗る
-    return f
-
-
-def snip(*xs):
-    """ハサミを閉じる。xs は切れ込みの列。"""
-    def f():
-        for x in xs:
-            patch(x - 1 / 3, -1 / 3, x + 4 / 3, 0, '#4A1B1C')
-            patch(x - 2 / 3, 0, x + 5 / 3, 4 / 3, CRAB_COLORS['B'])
-    return f
-
-
-FRAMES = dict(crab_wink_l=wink(6), crab_wink=wink(6, 12), crab_wink_r=wink(12), crab_snip_l=snip(1), crab_snip_r=snip(17))
-a.PLATELESS |= {*FRAMES}
 a.TRAYS.update(pins=[pins], gold=[gold], snowman=[snowman], nest=[nest], fuji=[fuji], pyramid=[pyramid], wheel=[wheel], electric_fan=[electric_fan], pirate=[pirate], crab=[crab])
-a.TRAYS.update({k: [f] for k, f in FRAMES.items()})
