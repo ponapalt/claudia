@@ -388,6 +388,72 @@ def stick(L, tail):
     twinkle(47, y - 34, 11, '#FFF6C8', '#D99A1E')
 
 
+# ---------------------------------------------------------------- 工具と台所道具。扇形ですらない
+SL, SLS, SLH, SLL = '#B9C2D0', '#7F8A9E', '#F4F8FF', '#3C4354'  # 鋼
+
+
+def crowbar(L, tail):
+    """バールのようなもの。赤く塗った鋼の棒。先は鉤に曲がって釘抜きになり、下の端は平たい。"""
+    R, RS, RH, RL = '#C22A35', '#841A28', '#EE7A74', '#3E0A14'
+    y = 34 - L
+    bar = [(0, tail - 8), (0, y + 62), (1, y + 26), (12, y + 4), (34, y - 4), (54, y + 8)]
+    claw = [(26, y - 22, 'c'), (46, y - 20), (66, y - 2), (77, y + 28, 'c'), (66, y + 30, 'c'), (62, y + 20), (56, y + 31, 'c'), (45, y + 30, 'c'), (44, y + 18), (28, y + 10, 'c')]
+    with shape([(-9, tail - 18, 'c'), (9, tail - 18, 'c'), (13, tail + 12, 'c'), (-7, tail + 16, 'c')], SL, SLL, 3):
+        fill(poly([(2, tail - 20), (16, tail - 20), (18, tail + 20), (4, tail + 20)]), SLS)
+    for p, w, col in ((bar[:-1], 25, RL), (bar[:-1], 18.5, R)):
+        ink(p, col, w, 0, 0)
+    with shape(claw, SL, SLL, 3):
+        fill(sp([(24, y + 12), (44, y + 4), (60, y + 14), (74, y + 34), (40, y + 36), (24, y + 16)]), SLS)
+        ink([(34, y - 15), (52, y - 7), (64, y + 10)], SLH, 5, .3, .4)
+    # 塗りの切れ目と、棒の角の照り
+    ink([(24, y - 20), (27, y + 10)], RL, 4, 0, 0)
+    ink([(4.6, tail - 20), (4.6, y + 60), (6, y + 28), (15, y + 9)], RS, 7, .05, .1)
+    ink([(-4.6, tail - 24), (-4.6, y + 60), (-3, y + 24), (8, y + 1), (22, y - 8)], RH, 4, .1, .2)
+
+
+def spanner(L, tail):
+    """スパナ。上は開いた口、下は輪。柄の溝に、公爵家の紫を差してある。"""
+    y = 36 - L
+    with shape([(-11, y + 30, 'c'), (11, y + 30, 'c'), (10, tail - 12, 'c'), (-10, tail - 12, 'c')], SL, SLL, 3):
+        fill(poly([(4, y), (14, y), (14, tail), (4, tail)]), SLS)
+        ink([(-7, y + 36), (-7, tail - 16)], SLH, 3.4, .1, .1)
+    with shape([(-4.5, y + 58), (0, y + 54), (4.5, y + 58), (4.5, -26), (0, -22), (-4.5, -26)], '#5B4691', '#281B3B', 1.8):
+        pass
+    # 下の輪
+    emit(f'<circle cx="0" cy="{f(tail)}" r="15.5" fill="none" stroke="{SLL}" stroke-width="16"/><circle cx="0" cy="{f(tail)}" r="15.5" fill="none" stroke="{SL}" stroke-width="11"/>')
+    ink([(-15, tail - 5), (-9, tail - 14), (2, tail - 17)], SLH, 4, .3, .4)
+    # 口。少し傾けて開く
+    emit(f'<g transform="translate(0 {f(y)}) rotate(15)">')
+    head = [(-10, 36, 'c'), (-32, 22), (-41, -4), (-36, -30), (-20, -44, 'c'), (-15.5, -34, 'c'), (-15.5, -5, 'c'), (0, 6), (15.5, -5, 'c'), (15.5, -34, 'c'), (20, -44, 'c'), (36, -30), (41, -4), (32, 22), (10, 36, 'c')]
+    with shape(head, SL, SLL, 3.2):
+        fill(sp([(16, -50), (28, -16), (18, 14), (-10, 26), (-10, 50), (60, 50), (60, -50)]), SLS)
+        ink([(-28, -30), (-34, -6), (-26, 16)], SLH, 6, .3, .4)
+    emit('</g>')
+
+
+def tongs(L, tail, spread):
+    """トング。握りの下の端（ばね）でつながった 2 本の腕を、途中で握る。握ると、先が閉じる。spread は先の開き。"""
+    y, n = 16 - L, tail + 2  # 先の高さ、ばねの高さ
+    x = lambda v: 2 + (spread - 2) * (n - v) / (n - y)  # 高さ v での、中心から腕までの距離。ばねから先まで、まっすぐ開く
+    ink([(-3, n - 10), (-6, n + 3), (0, n + 10), (6, n + 3), (3, n - 10)], SLL, 13, 0, 0)
+    ink([(-3, n - 10), (-6, n + 3), (0, n + 10), (6, n + 3), (3, n - 10)], SL, 7.5, 0, 0)
+    for m in (1, -1):
+        at = lambda u, v: (m * (x(v) + u), v)
+        with shape(None, SL if m < 0 else '#A5AFC0', SLL, 2.8, d=poly([at(5.5, n), at(5.5, y + 40), at(-5.5, y + 40), at(-3.5, n)])):
+            ink([at(1.5, n - 6), at(1.5, y + 44)], SLH, 3, .1, .1)
+        # 握る所の、紫の樹脂
+        with shape(None, '#5B4691', '#281B3B', 2.6, d=poly([at(8, tail - 12), at(8, -40), at(-5, -40), at(-3, tail - 12)])):
+            ink([at(4.5, tail - 18), at(4.5, -34)], '#8D78C4', 3, .1, .1)
+            ink([at(-9, -33), at(12, -33)], GO, 3.6, 0, 0)
+        # 波形の先。内側へ噛み合う
+        tip = [at(-5.5, y + 44) + ('c',), at(-10, y + 32), at(-5, y + 25), at(-10, y + 16), at(-5, y + 8), at(-8, y - 3), at(2, y - 13), at(12, y - 3), at(14, y + 18), at(6, y + 46) + ('c',)]
+        with shape(tip, SL, SLL, 2.8):
+            fill(sp([at(4, y - 20), at(6, y + 20), at(2, y + 50), at(30, y + 50), at(30, y - 20)]), SLS, .9 if m > 0 else .55)
+            ink([at(-1, y), at(0, y + 18), at(-2, y + 34)], SLH, 3.6, .3, .4)
+
+
 # 名前 → (開いた形, 閉じた形)
 c.FANS.update(western=(c.fan, closed_fan), sensu=(sensu, sensu_closed), harisen=(harisen, harisen_closed),
-              hotate=(hotate, hotate_closed), icho=(icho, icho_closed), pizza=(pizza, pizza_closed), staff=wand(staff), stick=wand(stick))
+              hotate=(hotate, hotate_closed), icho=(icho, icho_closed), pizza=(pizza, pizza_closed), staff=wand(staff), stick=wand(stick),
+              crowbar=wand(lambda L, tail: crowbar(L * 1.28 if L > 155 else L, tail * 1.4)),  # 顔に掛からない姿では長く持つ
+              spanner=wand(spanner), tongs=(wand(lambda L, tail: tongs(L, tail, 38))[0], wand(lambda L, tail: tongs(L, tail, 12))[1]))

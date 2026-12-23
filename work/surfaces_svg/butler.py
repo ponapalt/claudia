@@ -492,14 +492,163 @@ def gown_tiara():
     c.gem(AX, 284, 15, 20)
 
 
+# ---------------------------------------------------------------- お内裏様: 雛人形の男雛。黒い袍に、金の飾り太刀と平緒。冠は、つのをよけて載せる
+HO, HOS, HOH = '#2F2B42', '#1C1929', '#57507A'
+AKA, AKAS = '#D23B32', '#982431'
+
+
+def hina_robe():
+    """裾まで広がる袍と、その下から覗く赤い下襲、白い袴。"""
+    side = [(262, 598), (232, 690), (196, 800), (170, 930), (146, 1060), (120, 1190), (104, 1286)]
+    # 白い袴の裾
+    with shape([(250, 1240, 'c'), (222, 1330), (230, 1362), (330, 1376), (430, 1374), (AX, 1356, 'c'), (593, 1374), (693, 1376), (793, 1362), (801, 1330), (773, 1240, 'c')], '#FBF6EE', LN, W):
+        for x in (300, 372, 440, 583, 651, 723):
+            ink([(x, 1250), (x + (x - AX) * .06, 1372)], '#CFC4C4', 8, .1, 0)
+        fill(sp([(AX - 12, 1240), (AX + 12, 1240), (AX + 18, 1380), (AX - 18, 1380)]), '#CFC4C4')
+    hem = [(104, 1286), (220, 1318), (360, 1332), (AX, 1336)]
+    for d, col in ((22, AKA), (0, None)):
+        h = [(x, y + d) for x, y in hem]
+        sd = side[:-1] + [h[0]]
+        with shape(corner(sd) + h[1:] + m(h)[-2:0:-1] + corner(m(sd))[::-1] + [(660, 664), (AX, 690), (364, 664)], col or grad([(0, HO), (.7, HO), (1, HOS)]), LN, W):
+            if d:
+                continue
+            for q in both:
+                fill(sp(q([(150, 900), (232, 800), (222, 1000), (196, 1180), (190, 1340), (80, 1340)])), HOS, .8)
+                ink(q([(300, 1010), (268, 1150), (254, 1300)]), HOS, 16, .5, .1)
+                ink(q([(226, 860), (200, 1000), (172, 1150)]), HOH, 9, .5, .5, .7)
+            # 薔薇の丸紋を、地紋のように並べる
+            for x, y in ((250, 1090), (344, 1180), (210, 1230), (424, 1090), (420, 1262), (310, 1270)):
+                for q in both:
+                    u, v = q([(x, y)])[0]
+                    for i in range(5):
+                        t = math.radians(72 * i - 90)
+                        ell(f'{u + 14 * math.cos(t):.1f}', f'{v + 14 * math.sin(t):.1f}', 10.5, 10.5, HOH)
+                    ell(u, v, 7, 7, HO)
+
+
+def hina_front():
+    """丸い襟と、石の帯、前へ垂らした平緒、腰の太刀。"""
+    # 太刀。画面右の腰から、裾の外へ伸びる
+    with shape([(640, 966, 'c'), (900, 1078), (940, 1112), (918, 1124), (880, 1106), (628, 996, 'c')], '#6E1F2C', LN, W):
+        ink([(660, 984), (900, 1092)], '#C2505A', 6, .2, .2)
+    for x, y in ((704, 1004), (800, 1048), (922, 1112)):
+        ell(x, y, 17, 17, LN)
+        ell(x, y, 12.5, 12.5, c.GO)
+    with shape([(596, 924, 'c'), (650, 952), (642, 990), (582, 960, 'c')], '#F6EFE2', LN, W):
+        for x in (604, 620, 636):
+            ink([(x + 6, 930), (x - 8, 984)], '#B9A58C', 4, 0, 0)
+    # 石の帯
+    with shape([(186, 924, 'c'), (340, 962), (AX, 974), (683, 962), (838, 924, 'c'), (842, 972, 'c'), (683, 1010), (AX, 1022), (340, 1010), (182, 972, 'c')], '#17141F', LN, W):
+        pass
+    for x, y in ((262, 966), (352, 985), (671, 985), (761, 966)):
+        fill(poly([(x - 17, y - 14), (x + 17, y - 11), (x + 17, y + 15), (x - 17, y + 12)]), c.GO, 1, f'stroke="{LN}" stroke-width="3.6"')
+    # 平緒
+    with shape([(446, 968, 'c'), (577, 968, 'c'), (590, 1236, 'c'), (433, 1236, 'c')], '#5B4691', LN, W):
+        for y, k in ((1022, 1), (1096, 1), (1170, 1)):
+            fill(poly([(420, y), (600, y), (600, y + 9), (420, y + 9)]), c.GO)
+        for y, col in ((1064, '#F3D9E2'), (1138, '#F3D9E2')):
+            for i in range(5):
+                t = math.radians(72 * i - 90)
+                ell(f'{AX + 14 * math.cos(t):.1f}', f'{y + 14 * math.sin(t):.1f}', 10.5, 10.5, col)
+            ell(AX, y, 6.5, 6.5, c.GO)
+        fill(poly([(420, 1206), (600, 1206), (600, 1240), (420, 1240)]), AKA)
+    for i in range(9):
+        x = 440 + i * 18
+        line([(x, 1236), (x - 1, 1268)], 13, LN)
+        line([(x, 1234), (x - 1, 1264)], 7.5, '#F2D48A')
+    # 丸い襟と、肩の留め紐
+    neck = [(272, 612), (330, 664), (420, 694), (AX, 702), (604, 694), (694, 664), (752, 612)]
+    line(neck, 44, LN)
+    line(neck, 35, HO)
+    line([(x, y - 17) for x, y in neck], 13, LN)
+    line([(x, y - 17) for x, y in neck], 7, '#FFFAF0')
+    line([(x, y - 27) for x, y in neck[1:-1]], 10, AKA)
+    ell(672, 690, 17, 17, LN)
+    ell(672, 690, 12.5, 12.5, c.GO)
+    # 懐に差した笏。両手がお盆でふさがっているので
+    with shape([(556, 742, 'c'), (572, 728), (598, 732), (610, 750, 'c'), (590, 926, 'c'), (552, 920, 'c')], '#EBCB93', LN, W):
+        ink([(594, 746), (580, 916)], '#C79A5B', 8, .1, .1)
+        ink([(570, 748), (562, 900)], '#FBE9C2', 5, .2, .2)
+
+
+def hina_sleeves():
+    """広い袖。口に赤と白の重ねを見せる。"""
+    out_ = [(776, 634), (830, 700), (884, 800), (926, 910), (950, 1020), (950, 1106)]
+    inn = [(806, 826), (820, 940), (826, 1112)]
+    with shape(corner(out_) + corner(inn)[::-1] + [(790, 720)], grad([(0, HO), (1, HOS)])):
+        ink([(846, 780), (884, 910), (892, 1060)], HOS, 18, .5, .1)
+        ink([(868, 800), (908, 910), (926, 1010)], HOH, 9, .5, .5, .7)
+        for y, col in ((1092, LN), (1096, '#FFFAF0'), (1106, LN), (1110, AKA)):
+            line([(800, y + 4), (960, y - 2)], 14, col)
+    for e in (out_, inn, [(950, 1106), (890, 1118), (826, 1112)]):
+        line(e)
+    out_ = [(250, 634), (204, 676), (152, 740), (104, 820), (66, 920), (50, 1030), (56, 1080)]
+    body = corner(out_) + [(140, 1098), (238, 1076, 'c'), (268, 950), (292, 830, 'c'), (290, 740)]
+    with shape(body, grad([(0, HO), (1, HOS)])):
+        ink([(136, 960), (126, 1020), (130, 1090)], HOS, 16, .5, .1)
+        ink([(150, 770), (108, 850), (84, 940)], HOH, 9, .5, .5, .7)
+        for d, col in ((22, LN), (18, '#FFFAF0'), (8, LN), (4, AKA)):
+            line([(50, 1078 - d), (140, 1096 - d), (244, 1074 - d)], 14, col)
+    line(out_ + [(140, 1098), (238, 1076), (258, 970), (272, 890)])
+    # 袖口と手
+    with shape([(142, 826, 'c'), (134, 880), (158, 934), (204, 952), (254, 930), (290, 868), (298, 826, 'c')], '#FFFAF0', LN, W * .8):
+        fill(sp([(148, 820), (292, 820), (282, 872), (248, 918), (206, 936), (166, 922), (148, 880)]), AKAS)
+    with shape([(168, 826, 'c'), (166, 858), (178, 884), (200, 898), (226, 896), (252, 876), (270, 826, 'c')], '#7D96D8', LN, W * .8):
+        fill(sp([(160, 826), (284, 826), (276, 846), (220, 842), (176, 850)]), '#647DBE', .55)
+
+
+def kanmuri():
+    """冠。額に載せる黒い台と、後ろに高く立つ纓（えい）。つのは台の上から出たままにする。"""
+    K_, KH = '#24202E', '#5B5470'
+    # 纓。つのの横に、まっすぐ立つ
+    with shape([(566, 306, 'c'), (560, 210), (566, 118), (590, 82), (622, 90), (632, 132), (626, 216), (612, 312, 'c')], K_, LN, W):
+        for x in (580, 596, 612):
+            ink([(x - 6, 300), (x - 6, 200), (x, 108)], KH, 3.6, .1, .2, .8)
+    base = [(378, 330, 'c'), (380, 284), (404, 248), (452, 238), (478, 262, 'c'), (AX, 270), (545, 262, 'c'), (571, 238), (619, 248), (643, 284), (645, 330, 'c'), (582, 310), (AX, 304), (441, 310)]
+    with shape(base, K_, LN, W):
+        ink([(398, 288), (420, 262), (450, 254)], KH, 9, .4, .5)
+        ink([(390, 316), (446, 300), (AX, 294), (577, 300), (633, 316)], KH, 5, .1, .1)
+    # かんざしと、頬へ下ろした白い紐
+    line([(368, 302), (655, 302)], 14, LN)
+    line([(371, 302), (652, 302)], 7.5, c.GO)
+    for q in both:
+        for w, col in ((12, LN), (6, '#FFFAF0')):
+            line(q([(376, 306), (338, 362), (306, 430), (289, 510), (284, 606)]), w, col)
+
+
+# ---------------------------------------------------------------- 片眼鏡。服とは別に着け外しする
+def monocle(n):
+    """画面右の目に掛ける。鎖は服の胸へ落ちる。n はサーフェス番号（19 は顔が持ち上がり、目が丸い）。"""
+    x, y, r = (613, 407, 46) if n == 19 else (603.5, 488, 42)
+    up = y - 488
+    chain = [(x + 31, y + 31), (686, 590 + up), (712, 670 + up), (690, 760 + up), (640, 806 + up)]
+    line(chain, 8, LN)
+    q = resample(sample(chain), 30)
+    for i, p in enumerate(q):
+        ell(f'{p[0]:.1f}', f'{p[1]:.1f}', 4.4, 4.4, '#F2CB73' if i % 2 else '#B9822F')
+    ell(640, 806 + up, 10, 10, c.GO, f'stroke="{LN}" stroke-width="3.6"')
+    # レンズの照り。瞳は隠さない
+    i = nid('c')
+    defs.append(f'<clipPath id="{i}"><circle cx="{x}" cy="{y}" r="{r}"/></clipPath>')
+    emit(f'<g clip-path="url(#{i})">')
+    for u, w in ((-34, 13), (-14, 6)):
+        fill(poly([(x + u - 22, y + 60), (x + u - 22 + w, y + 60), (x + u + 30 + w, y - 60), (x + u + 30, y - 60)]), '#FFFFFF', .42)
+    emit('</g>')
+    for k, col in ((13, LN), (7.5, c.GO), (2, c.GOH)):
+        emit(f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{col}" stroke-width="{k}"/>')
+    ell(x + 31, y + 31, 8, 8, c.GO, f'stroke="{LN}" stroke-width="3.6"')
+
+
+a.MONOCLE[0] = monocle
 a.OUTFITS['white'] = ([recolor(a.tails, WHITE), a.feet, a.belly], [recolor(f_, WHITE) for f_ in (a.coat, a.shirt, a.arm_right, a.arm_left, a.lapels, a.flap)] + [recolor(a.bow_tie, LILAC), a.brooch])
 a.OUTFITS['lab'] = ([a.feet, a.belly], [lab_coat, recolor(a.shirt, LAB), necktie, recolor(a.arm_right, LAB), recolor(a.arm_left, LAB), recolor(a.lapels, LAB), lab_pocket])
 a.OUTFITS['haori'] = ([a.feet, hakama], [kimono, haori, haori_cord, sleeves])
 a.OUTFITS['swan'] = (a.BODY, [toe_shoes, leotard, swan, tutu, plume])
 a.OUTFITS['reindeer'] = ([suit, hooves], [suit_arms, antlers, hood, red_nose, harness])
 a.OUTFITS['gown'] = (a.BODY, [gown_skirt, gown_bodice, gown_sleeves, recolor(a.bow_tie, VIOLET), lambda: c.gem(AX, 693, 13, 16), gown_tiara])
+a.OUTFITS['hina'] = ([a.feet], [hina_robe, hina_sleeves, hina_front, kanmuri])
 a.OUTFITS['ghost'] = ([], [sheet, sheet_hand, sheet_head, sheet_tie])
 # 当たり判定の塗り分けで、胴（Body）にしないもの。None はどこにもしない（下の部品を隠すだけ）
-a.KINDS = {a.feet: 'foot', toe_shoes: 'foot', plume: 'horn', hooves: 'foot', antlers: 'horn', hood: 'head', red_nose: 'head', suit_arms: None, sheet_hand: None, sheet_head: 'head', a.tails: None, a.arm_right: None, a.arm_left: None, a.bare_arms: None, sleeves: None, tutu: None, gown_sleeves: None, gown_tiara: 'horn'}
+a.KINDS = {a.feet: 'foot', toe_shoes: 'foot', plume: 'horn', hooves: 'foot', antlers: 'horn', hood: 'head', red_nose: 'head', suit_arms: None, sheet_hand: None, sheet_head: 'head', a.tails: None, a.arm_right: None, a.arm_left: None, a.bare_arms: None, sleeves: None, tutu: None, gown_sleeves: None, gown_tiara: 'horn', hina_sleeves: None, kanmuri: 'horn'}
 for f_, g_ in ((a.OUTFITS['white'][0][0], None), (a.OUTFITS['white'][1][2], None), (a.OUTFITS['white'][1][3], None), (a.OUTFITS['lab'][1][3], None), (a.OUTFITS['lab'][1][4], None)):
     a.KINDS[f_] = g_

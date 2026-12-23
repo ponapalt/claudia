@@ -8,6 +8,7 @@ python surfaces.py --no-tiara [番号...]
 python surfaces.py --no-rose [番号...]
                               髪の白薔薇を外した姿で描く（surfaces_norose/ などに出す）
 python surfaces.py --hat witch  ティアラの代わりに帽子をかぶせる（claudia.py の HATS の名前。surfaces_hat_witch/ などに出す）
+python surfaces.py --glasses    眼鏡を掛けさせる（surfaces_glasses/ などに出す）
 python surfaces.py --outfit base [番号...]
                               ほかの衣装で描く（claudia.py の OUTFITS の名前。surfaces_base/ に出す）
 python surfaces.py --fan harisen [番号...]
@@ -29,6 +30,10 @@ import furisode  # 同じく、振袖
 import santa  # 同じく、サンタと、サンタ帽
 import witch  # 同じく、魔女と、魔女帽
 import maid  # 同じく、メイド服と、ホワイトブリム、メイドキャップ
+import juni  # 同じく、十二単
+import saint  # 同じく、聖女と、ウィンプル
+import military  # 同じく、軍服と、軍帽
+import headwear  # 猫耳、犬耳、麦わら帽子を HATS に、眼鏡を GLASSES に足す
 import fans  # 扇の種類を FANS に足す
 from claudia import BR, BRH, BRL, BRS, DRD, DRS, GO, GOH, GOL, Skin, turn, wearing
 
@@ -385,7 +390,7 @@ def curtsy(sink, grab, hem, feet):
 def arms(left=None, right=None, swing=0):
     """腕の差し替え。None の側は素の姿の腕。swing は、画面左の腕を外へ開く角度。"""
     def g():
-        if wearing('hand') is Skin:
+        if wearing('hand') is Skin or wearing('sleeve'):
             # 長袖と素肌の腕。肩から手首まで描く腕には、二の腕を別に描かない
             upper = wearing('sleeve').upper if wearing('sleeve') else upper_arm
             if left not in (None, arms_hanging):
@@ -508,16 +513,19 @@ if __name__ == '__main__':
     plain = '--no-tiara' in args
     if plain:
         args.remove('--no-tiara')
+    glasses = '--glasses' in args
+    if glasses:
+        args.remove('--glasses')
     bare = '--no-rose' in args
     if bare:
         args.remove('--no-rose')
-    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces' + (f'_{outfit}' if outfit != 'dress' else '') + (f'_{item}' if item != 'western' else '') + ('_plain' if plain else '') + ('_norose' if bare else '') + (f'_hat_{hat}' if hat else ''))
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces' + (f'_{outfit}' if outfit != 'dress' else '') + (f'_{item}' if item != 'western' else '') + ('_plain' if plain else '') + ('_norose' if bare else '') + ('_glasses' if glasses else '') + (f'_hat_{hat}' if hat else ''))
     os.makedirs(here, exist_ok=True)
     done = []
     for n in [] if args == ['--sheet'] else map(int, args or SURFACES):
         c.start()
         UNDER.get(n, none)()
-        c.draw(outfit, dict(SURFACES[n], tiara=not plain, rose=not bare, hat=hat, item=item))
+        c.draw(outfit, dict(SURFACES[n], tiara=not plain, rose=not bare, hat=hat, glasses=glasses, item=item))
         s = os.path.join(here, f'surface{n:02}.svg')
         with open(s, 'w', encoding='utf-8', newline='\n') as fp:
             fp.write(svg())

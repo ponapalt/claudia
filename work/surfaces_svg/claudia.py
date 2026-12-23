@@ -962,6 +962,10 @@ def tiara():
 
 # 帽子の種類。名前 → 描き方。衣装のファイルが足す
 HATS = {}
+# 帽子のうち、髪も体も含めた全部の後ろへ回る部分（ベール）。名前 → 描き方。シェルでは interpolate で重ねる
+HAT_BACKS = {}
+# 眼鏡の描き方。glasses.py が入れる。引数は、目鼻が顔の中で動いた量（LOOK の dip）
+GLASSES = [None]
 
 
 def hair_ornaments():
@@ -1061,6 +1065,7 @@ LOOK = dict(
     tiara=True,  # ティアラを着けるか
     hat=None,  # ティアラの代わりにかぶる帽子（HATS の名前）
     rose=True,  # 髪の白薔薇を着けるか
+    glasses=False,  # 眼鏡を掛けるか
     layer=None,  # 着せ替えのパーツだけを描く。cloth（服と腕）、front（服より手前の髪と腕。顔は描かない）、face（顔の肌の形）、outline（顔の輪郭線）、ornament（ティアラ、帽子、白薔薇のうち、着けるもの）、fan（扇）、hand（扇を握る手）。None は全部
 )
 
@@ -1140,6 +1145,8 @@ def head(ornaments=True, look=LOOK):
     warp[0] = None
     upper_lash(FACE_CX - EYE_GAP, EYE_Y + dip, 1, lid)
     upper_lash(FACE_CX + EYE_GAP, EYE_Y + dip, 0, lid)
+    if look['glasses']:
+        GLASSES[0](dip)
     if ornaments:
         hair_ornaments()
     emit('</g>')
@@ -1161,6 +1168,8 @@ def gloves():
 #   sleeve: 長袖の描き方（down、up、upper、elbow、limb）。腕を曲げた姿で、腕に続けて描く
 #   cloth: お辞儀でつまむ布の影、線、裏地の色。書いた衣装は、つまんだひだ（LOOK の folds）を自分で布の中に描く
 #   dangling: 宙に浮いた足
+#   long: 袖が長く、手の甲までかぶさるか（十二単）
+#   back: 髪も体も含めた全部の後ろに描くもの（羽織った外套）
 # 表情と姿勢の差分（surfaces.py）は、ここの値だけを見て、どの衣装でも同じように描く
 OUTFITS = {
     'base': dict(body=[drawers, chemise], hand=Skin, skirt=False, ornaments=False),
@@ -1187,7 +1196,7 @@ def original(role):
 def draw(outfit, look=None):
     o = OUTFITS[outfit]
     k = dict(LOOK, **(look or {}))
-    now.update(outfit=o, look=k)
+    now.update(outfit=o, look=k, cuffs=[])
     role = {part: r for r, part in o.get('roles', {}).items()}
 
     def wear(layer):
@@ -1202,6 +1211,14 @@ def draw(outfit, look=None):
         if transform:
             emit('</g>')
 
+    def cuffs():
+        """手の甲までかぶさる長い袖の先。袖（sleeve.limb）が now['cuffs'] に描き方を入れ、手のあとに描く。"""
+        keep, pose[0] = pose[0], None
+        for f_ in now['cuffs']:
+            f_()
+        now['cuffs'] = []
+        pose[0] = keep
+
     def behind():
         back_hair()
         big_curls()
@@ -1215,6 +1232,7 @@ def draw(outfit, look=None):
     def cloth():
         if k['arms']:
             k['arms']()
+            cuffs()
         else:
             arm_down(Skin, bare=True)
             arm_up(Skin, bare=True)
@@ -1226,6 +1244,7 @@ def draw(outfit, look=None):
         group(k['head'], side_hair if layer else lambda: head(o.get('ornaments', True), k))
         for part in k['front']:
             part()
+        cuffs()
 
     def fan_():
         whole, shut = FANS[k['item']]
@@ -1238,6 +1257,14 @@ def draw(outfit, look=None):
         if k['hand']:
             for part in k['hand']:
                 part()
+            if k['front'] and o.get('long'):
+                # 扇を握る手にかぶさる袖の先。腕をもう一度なぞって、描き方だけを受け取る
+                n = len(out)
+                for part in k['front']:
+                    part()
+                del out[n:]
+                now['cuffs'] = now['cuffs'][-1:]
+                cuffs()
         else:
             fist(o['hand'])
             wear('wrist')
@@ -1245,13 +1272,23 @@ def draw(outfit, look=None):
     def figure():
         if layer == 'ornament':
             return group(k['head'], lambda: group(f'rotate({-TILT} 502 500)', hair_ornaments))
+        if layer == 'glasses':
+            return group(k['head'], lambda: group(f'rotate({-TILT} 502 500)', lambda: GLASSES[0](k['dip'])))
+        if layer in (None, 'behind') and k['hat'] in HAT_BACKS:
+            group(k['head'], lambda: group(f'rotate({-TILT} 502 500)', HAT_BACKS[k['hat']]))
+        if layer == 'behind':
+            return
         if layer in ('face', 'outline'):
             return group(k['head'], face_shape if layer == 'face' else face_outline)
+        b = k['body']
+        now['worn'] = (lambda x, y: b(*posture(x, y))) if b else posture
+        if layer in (None, 'back'):
+            pose[0] = now['worn']
+            wear('back')
         pose[0] = k['hair']
         if not layer:
             behind()
-        b = k['body']
-        pose[0] = now['worn'] = (lambda x, y: b(*posture(x, y))) if b else posture
+        pose[0] = now['worn']
         if layer in (None, 'cloth'):
             if not layer:
                 body()
@@ -1279,7 +1316,17 @@ def start():
 
 
 def render(sources, scale=1):
-    """SVG を、同じ名前の PNG にする。"""
+    """SVG を、同じ名前の PNG にする。枚数が多いときは、Chrome を 4 つに分けて並行に描く（1 枚ずつの結果は変わらない）。"""
+    sources = list(sources)
+    if len(sources) > 16:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(4) as pool:
+            list(pool.map(lambda i: render_part(sources[i::4], scale), range(4)))
+    else:
+        render_part(sources, scale)
+
+
+def render_part(sources, scale):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         # GPU で描くと、同じ SVG でも Chrome を起動するたびに画素が変わることがある

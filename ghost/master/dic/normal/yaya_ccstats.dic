@@ -1163,14 +1163,14 @@ CCS.OddTitles
 	if ccsfan >= 20 {
 		_list ,= CCS.Title('o.fan', '自らシバかれに来る者', '扇をどつかれること、\w9\n二十回でございます。')
 	}
-	if ARRAYSIZE(ccsfanset) >= 8 {
-		_list ,= CCS.Title('o.fanset', '扇道楽の仕掛け人', '八種すべてを、\w9\nお嬢様に持たせてくださいました。')
+	if ARRAYSIZE(ccsfanset) >= 11 {
+		_list ,= CCS.Title('o.fanset', '扇道楽の仕掛け人', '十一種すべてを、\w9\nお嬢様に持たせてくださいました。')
 	}
-	if ARRAYSIZE(ccstrayset) >= 16 {
-		_list ,= CCS.Title('o.trayset', 'お盆に何でも載せる者', '十六種すべて、\w9\n水平にお運びいたしました。')
+	if ARRAYSIZE(ccstrayset) >= 19 {
+		_list ,= CCS.Title('o.trayset', 'お盆に何でも載せる者', '十九種すべて、\w9\n水平にお運びいたしました。')
 	}
-	if ARRAYSIZE(ccsbutlerset) >= 8 {
-		_list ,= CCS.Title('o.butlerset', '執事の衣装係', '八着すべて、袖を通しました。\w9\n二着には、袖がございませんが。')
+	if ARRAYSIZE(ccsbutlerset) >= 9 {
+		_list ,= CCS.Title('o.butlerset', '執事の衣装係', '九着すべて、袖を通しました。\w9\n二着には、袖がございませんが。')
 	}
 	if ccsrecord >= 20 {
 		_list ,= CCS.Title('o.record', '称号を気にしすぎる者', '功績録をお開きになるのは、\w9\nこれで二十回目でございます。')

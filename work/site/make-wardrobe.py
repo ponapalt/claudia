@@ -29,16 +29,19 @@ def stack(names):
     return im
 
 
-def claudia(n, outfit='dress', hat='tiara', fan='western', rose=True):
+BACKS = {'hat_wimple': 'hat_wimple_back', 'military': 'military_back'}  # 髪と体の後ろへ回る部分
+
+
+def claudia(n, outfit='dress', hat='tiara', fan='western', rose=True, glasses=False):
     """n はサーフェス番号。表情だけの番号は、0 番に表情のパーツを重ねる。"""
     k = 0 if n in EYES else n
-    names = [f'surface{k}'] + ([EYES[n]] if n in EYES else []) + [f'{outfit}_{k}', f'{outfit}_front_{k}']
-    names += ([f'{hat}_{k}'] if hat else []) + ([f'rose_{k}'] if rose else [])
+    names = [f'{BACKS[p]}_{k}' for p in (outfit, hat) if p in BACKS] + [f'surface{k}'] + ([EYES[n]] if n in EYES else []) + [f'{outfit}_{k}', f'{outfit}_front_{k}']
+    names += ([f'{hat}_{k}'] if hat else []) + ([f'rose_{k}'] if rose else []) + ([f'glasses_{k}'] if glasses else [])
     return stack(names + [f'fan_{fan}_{k}', f'{outfit}_hand_{k}'])
 
 
-def anthony(n=10, suit='tailcoat', tray='tea'):
-    return stack(['surface10'] + (['anthony_eyes11'] if n == 11 else []) + [f'butler_{suit}_10', f'tray_{tray}_10'])
+def anthony(n=10, suit='tailcoat', tray='tea', monocle=False):
+    return stack(['surface10'] + (['anthony_eyes11'] if n == 11 else []) + [f'butler_{suit}_10'] + (['monocle_10'] if monocle else []) + [f'tray_{tray}_10'])
 
 
 def save(im, name):
@@ -77,6 +80,9 @@ pair('furisode', claudia(1, 'furisode', None, 'sensu'), anthony(suit='haori', tr
 pair('maid', claudia(26, 'maid', 'hat_brim'), anthony())
 pair('witch', claudia(26, 'witch', 'hat_witch'), anthony(suit='ghost', tray='pumpkin'))
 pair('santa', claudia(5, 'santa', 'hat'), anthony(suit='reindeer', tray='cake'))
+pair('juni', claudia(0, 'juni', fan='sensu'), anthony(suit='hina'))
+pair('saint', claudia(6, 'saint', 'hat_wimple'), anthony(tray='cake'))
+pair('military', claudia(26, 'military', 'hat_peaked'), anthony(monocle=True))
 
 # ちびシェル。高笑い、にっこり、アンソニー。足元（クローディアは y=204、アンソニーは y=124）をそろえる
 small = Image.new('RGBA', (496, 208))

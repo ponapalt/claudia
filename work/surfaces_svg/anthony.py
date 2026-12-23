@@ -430,12 +430,16 @@ BODY = [feet, bare, bare_arms]
 OUTFITS = {'tailcoat': ([tails, feet, belly], [coat, shirt, arm_right, arm_left, lapels, flap, bow_tie, brooch])}
 # 着せ替え「お盆」。名前: トレイの上に描くもの
 TRAYS = {'tea': [saucer, cup, cookie]}
+# 片眼鏡の描き方。butler.py が入れる。引数はサーフェス番号
+MONOCLE = [None]
 PLATELESS = set()  # 銀のトレイを描かず、それ自体をトレイの代わりに持つ物
 
 
-def draw(n, outfit='tailcoat', item='tea', layer=None):
-    """layer は着せ替えのパーツの別。body は素体、wear は服だけ、tray はトレイと上の物だけ（PLATELESS ならその物だけ）。None なら全部を描く。"""
+def draw(n, outfit='tailcoat', item='tea', layer=None, glass=False):
+    """layer は着せ替えのパーツの別。body は素体、wear は服だけ、tray はトレイと上の物だけ（PLATELESS ならその物だけ）、glass は片眼鏡だけ。None なら全部を描く（片眼鏡は glass=True のとき）。"""
     face, lift, under = SURFACES[n]
+    if layer == 'glass':
+        return MONOCLE[0](n)
     behind, front = OUTFITS[outfit]
     if layer is None and outfit != 'tailcoat':
         # シェルでの重なり方と同じに、素体の上へ服を着せる
@@ -454,13 +458,19 @@ def draw(n, outfit='tailcoat', item='tea', layer=None):
         horn()
     for f_ in front if layer != 'tray' else ():
         f_()
+    if glass:
+        # 服の手前、お盆の奥。顔は絵の座標で描くので、片眼鏡もそれに合わせる
+        emit('</g>')
+        face()
+        MONOCLE[0](n)
+        emit(f'<g transform="{lift}">' if lift else '<g>')
     if layer in (None, 'tray') and item:
         if item not in PLATELESS:
             tray()
         for f_ in TRAYS[item]:
             f_()
     emit('</g>')
-    if layer in (None, 'body'):
+    if layer in (None, 'body') and not glass:
         face()
 
 
@@ -470,14 +480,15 @@ def main():
     p.add_argument('n', nargs='*', type=int)
     p.add_argument('--outfit', default='tailcoat', choices=OUTFITS)
     p.add_argument('--tray', default='tea', choices=TRAYS)
+    p.add_argument('--glass', action='store_true')
     o = p.parse_args()
-    plain = (o.outfit, o.tray) == ('tailcoat', 'tea')
-    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces' if plain else f'surfaces_{o.outfit}_{o.tray}')
+    plain = (o.outfit, o.tray, o.glass) == ('tailcoat', 'tea', False)
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces' if plain else f'surfaces_{o.outfit}_{o.tray}' + ('_glass' if o.glass else ''))
     os.makedirs(here, exist_ok=True)
     done = []
     for n in o.n or SURFACES:
         c.start()
-        draw(n, o.outfit, o.tray)
+        draw(n, o.outfit, o.tray, glass=o.glass)
         s = os.path.join(here, f'surface{n}.svg')
         with open(s, 'w', encoding='utf-8', newline='\n') as fp:
             fp.write(svg())

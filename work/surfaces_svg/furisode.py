@@ -21,6 +21,8 @@ OB, OBS, OBH = '#EBC26A', '#C2913C', '#FBE6A8'
 VI, VIS, VIH = '#5B4691', '#3B2C68', '#8D78C4'
 PINK, WHITE = '#F7B9BE', '#FFF6EC'
 D = 325  # 袂の長さ
+WIDE = 0  # 腕を曲げた姿で、袂を外へ広げる量。ここから下の二つは、広い袖の衣装（juni.py）が差し替える
+LONG = None  # 手の甲までかぶさる袖の先。腕の両縁 P, Q（肘から手首へ）を受け取る
 
 
 def ume(x, y, r, col=WHITE, core=GO, turn=0):
@@ -272,7 +274,9 @@ class Sleeve:
         # 手首の側。前腕がほぼ真上を向くときは、体の外側へ下げる
         s = math.copysign(1, wx - ex) if abs(wx - ex) > 34 else math.copysign(1, ex - CX)
         rim = max(P[-1], Q[-1], key=lambda p: p[0] * s)
-        far = ex + s * max(abs(wx - ex) + 18, 84)
+        if LONG:
+            rim = tuple(r + (w - e) * .32 for r, w, e in zip(rim, (wx, wy), ((P[-9][0] + Q[-9][0]) / 2, (P[-9][1] + Q[-9][1]) / 2)))
+        far = ex + s * (max(abs(wx - ex) + 18, 84) + WIDE)
         near = ex - s * (14 if bent else 32)
         yb = max(ey, wy) + (D if end else D - 20)
         mx, my = (P[0][0] + Q[0][0]) / 2, (P[0][1] + Q[0][1]) / 2
@@ -295,7 +299,10 @@ class Sleeve:
             (x0, y0), (x1, y1) = P[0], Q[0]
             k = 4 / math.hypot(x1 - x0, y1 - y0)
             fill(poly([(x0 + (x1 - x0) * k, y0 - 5), (x1 - (x1 - x0) * k, y1 - 5), (x1 - (x1 - x0) * k, y1 + 5), (x0 + (x1 - x0) * k, y0 + 5)]), R)
-        opening([min(P[-1], Q[-1], key=lambda p: p[0] * s), rim, ((rim[0] + far) / 2 + s * 8, (rim[1] + ym) / 2)])
+        if LONG:
+            LONG(P, Q)
+        else:
+            opening([min(P[-1], Q[-1], key=lambda p: p[0] * s), rim, ((rim[0] + far) / 2 + s * 8, (rim[1] + ym) / 2)])
 
 
 c.OUTFITS['furisode'] = dict(feet=[zori], body=[skirt, bodice, eri, obi], gloves=[lambda: (sleeve_down(), sleeve_up())], arms=[], fan=True, wrist=[cuff_over], hand=Skin, skirt=True, slim=True,
