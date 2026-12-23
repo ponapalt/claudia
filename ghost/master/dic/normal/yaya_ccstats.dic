@@ -1163,11 +1163,11 @@ CCS.OddTitles
 	if ccsfan >= 20 {
 		_list ,= CCS.Title('o.fan', '自らシバかれに来る者', '扇をどつかれること、\w9\n二十回でございます。')
 	}
-	if ARRAYSIZE(ccsfanset) >= 6 {
-		_list ,= CCS.Title('o.fanset', '扇道楽の仕掛け人', '六種すべてを、\w9\nお嬢様に持たせてくださいました。')
+	if ARRAYSIZE(ccsfanset) >= 8 {
+		_list ,= CCS.Title('o.fanset', '扇道楽の仕掛け人', '八種すべてを、\w9\nお嬢様に持たせてくださいました。')
 	}
-	if ARRAYSIZE(ccstrayset) >= 10 {
-		_list ,= CCS.Title('o.trayset', 'お盆に何でも載せる者', '十種すべて、\w9\n水平にお運びいたしました。')
+	if ARRAYSIZE(ccstrayset) >= 13 {
+		_list ,= CCS.Title('o.trayset', 'お盆に何でも載せる者', '十三種すべて、\w9\n水平にお運びいたしました。')
 	}
 	if ARRAYSIZE(ccsbutlerset) >= 8 {
 		_list ,= CCS.Title('o.butlerset', '執事の衣装係', '八着すべて、袖を通しました。\w9\n二着には、袖がございませんが。')

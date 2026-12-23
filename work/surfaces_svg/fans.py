@@ -1,4 +1,4 @@
-"""クローディアの扇の種類。着せ替え「扇」で持ち替えるもの。
+"""クローディアの扇の種類。着せ替え「扇」で持ち替えるもの。杖も、扇の一種として持つ。
 
 種類ごとに、開いた形と閉じた形（27 番。先を口元に当てる）を描く。引数はどの種類も同じ。
   開いた形: (cx, cy) は要（手で握る所）、a0 から a1 は開く向き（度。右が 0、上が 90）、R は大きさ
@@ -302,6 +302,92 @@ def pizza_closed(L):
     slice_(polar(0, -L, -90), 21, L + 22)
 
 
+# ---------------------------------------------------------------- 杖。開いた形でも閉じた形でも、同じ物を向きを変えて持つ
+def wand(draw):
+    """先を真上へ向けて描いた絵から、(開いた形, 閉じた形) を作る。draw の引数は、握る所から先までと、握る所から下の端までの長さ。"""
+    def whole(cx, cy, a0, a1, R):
+        emit(f'<g transform="translate({cx} {cy}) rotate({f(90 - (a0 + a1) / 2)})">')
+        draw(R * 1.12, 66 if R > 140 else 50 if R > 130 else 30)
+        emit('</g>')
+    return whole, upright(lambda L: draw(L, 52))
+
+
+def twinkle(x, y, r, col='#FFF6C8', line=None):
+    """四方へ伸びる光。"""
+    d = 'M' + 'L'.join(f'{f(x + (r if i % 2 == 0 else r * .3) * math.cos(math.pi * i / 4))} {f(y + (r if i % 2 == 0 else r * .3) * math.sin(math.pi * i / 4))}' for i in range(8)) + 'Z'
+    fill(d, col, 1, f'stroke="{line}" stroke-width="1.8" stroke-linejoin="round"' if line else '')
+
+
+WO, WOS, WOH, WOL = '#7D5134', '#54331F', '#B98355', '#2E1A10'
+
+
+def staff(L, tail):
+    """魔法の杖。節くれだった古木の先が巻いて、紫の宝珠を抱く。"""
+    y = 40 - L  # 宝珠の中心
+    shaft = [(3, tail), (-3, tail * .4), (3, -L * .16), (-4, -L * .36), (2, y + 40)]
+    crook = [(2, y + 48), (-20, y + 30), (-33, y + 4), (-24, y - 27), (4, y - 38), (30, y - 24), (35, y + 2), (24, y + 17)]
+    for p, w, a, b in ((shaft, 15, .02, 0), (crook, 17, 0, .55)):
+        ink(p, WOL, w + 7, a, b)
+    for p, w, a, b in ((shaft, 15, .02, 0), (crook, 17, 0, .55)):
+        ink(p, WO, w, a, b)
+    ink([(x + 3.5, v) for x, v in shaft], WOS, 4.5, .1, .1)
+    ink([(x - 3.5, v) for x, v in shaft], WOH, 3, .2, .2)
+    ink([(-29, y + 6), (-21, y - 24), (3, y - 34), (22, y - 25)], WOH, 3.4, .3, .5)
+    # 節と、宝珠へ伸びる小枝
+    for v, m in ((-L * .3, 1), (-L * .5, -1)):
+        ink([(m * 2, v + 6), (m * 13, v - 7)], WOL, 13, 0, .2)
+        ink([(m * 2, v + 5), (m * 11, v - 5)], WO, 7, 0, .2)
+    emit(f'<circle cx="0" cy="{f(y - 2)}" r="30" fill="{rgrad([(0, "#C9A2FF", .9), (.6, "#B58CF5", .45), (1, "#B58CF5", 0)])}"/>')
+    spot((0, y - 2), 18.5, '#7B45C9', '#2F1660', 2.8)
+    fill(sp([(-15, y + 4), (0, y + 9), (15, y + 2), (10, y + 14), (-9, y + 14)]), '#B98BFF', .9)
+    spot((-6, y - 9), 5, '#F3E8FF')
+    # 金の留め輪
+    for v in (y + 50, y + 57):
+        ink([(-10, v), (11, v)], GOL, 7, 0, 0)
+        ink([(-9, v), (10, v)], GO, 4, 0, 0)
+    twinkle(40, y - 30, 12, '#E9D8FF', '#7B45C9')
+
+
+PI, PIS, PIH, PIL = '#F58DB5', '#D65C90', '#FFD3E4', '#8E2F5C'
+
+
+def heart(x, y, r, col, line, w=2.4):
+    p = [(x, y - r * .45, 'c'), (x + r * .5, y - r * .95), (x + r, y - r * .4), (x + r * .62, y + r * .35), (x, y + r, 'c'), (x - r * .62, y + r * .35), (x - r, y - r * .4), (x - r * .5, y - r * .95)]
+    fill(sp(p), col, 1, f'stroke="{line}" stroke-width="{w}" stroke-linejoin="round"')
+
+
+def stick(L, tail):
+    """魔女っ子ステッキ。大きな星に、小さな羽とリボン。"""
+    y = 42 - L  # 星の中心
+    with shape([(-6.5, y + 30, 'c'), (6.5, y + 30, 'c'), (6.5, tail - 6, 'c'), (-6.5, tail - 6, 'c')], '#FFFBFD', PIL, 3):
+        for v in range(int(y) + 40, tail + 14, 22):
+            fill(poly([(-10, v), (10, v - 10), (10, v), (-10, v + 10)]), PI)
+        fill(poly([(3, y), (10, y), (10, tail), (3, tail)]), PIS, .35)
+    heart(0, tail, 10, PI, PIL)
+    # 羽
+    for m in (-1, 1):
+        with shape([(m * 8, y + 36, 'c'), (m * 26, y + 12), (m * 54, y + 4, 'c'), (m * 51, y + 18), (m * 45, y + 24, 'c'), (m * 42, y + 34), (m * 34, y + 37, 'c'), (m * 28, y + 46), (m * 8, y + 46, 'c')], '#FFFFFF', '#8A7FA8', 2.6):
+            ink([(m * 14, y + 40), (m * 28, y + 26), (m * 45, y + 23)], '#CFC8E2', 3, .1, .3)
+    star = []
+    for i in range(10):
+        t = math.radians(-90 + 36 * i)
+        r = 42 if i % 2 == 0 else 22
+        star.append((r * math.cos(t), y + r * math.sin(t)))
+    emit(f'<path d="{poly(star)}" fill="{GOL}" stroke="{GOL}" stroke-width="13" stroke-linejoin="round"/>')
+    emit(f'<path d="{poly(star)}" fill="#FFD34F" stroke="#FFD34F" stroke-width="7" stroke-linejoin="round"/>')
+    for i in range(0, 10, 2):
+        fill(poly([star[i], star[(i + 1) % 10], (0, y)]), '#F2AE2E', .75)
+    ink([(-3, y - 38), (-13, y - 17), (-34, y - 12)], '#FFF4C0', 5, .3, .4)
+    heart(0, y + 1, 15, '#F0508F', PIL)
+    spot((-5, y - 5), 3.4, '#FFE3EE')
+    # リボン
+    for m in (-1, 1):
+        with shape([(0, y + 47, 'c'), (m * 14, y + 36), (m * 30, y + 37, 'c'), (m * 27, y + 49), (m * 31, y + 62, 'c'), (m * 14, y + 60), (0, y + 53, 'c')], PI, PIL, 2.6):
+            fill(sp([(0, y + 46), (m * 12, y + 49), (m * 24, y + 64), (0, y + 64)]), PIS)
+    spot((0, y + 50), 6.5, PIH, PIL, 2.4)
+    twinkle(47, y - 34, 11, '#FFF6C8', '#D99A1E')
+
+
 # 名前 → (開いた形, 閉じた形)
 c.FANS.update(western=(c.fan, closed_fan), sensu=(sensu, sensu_closed), harisen=(harisen, harisen_closed),
-              hotate=(hotate, hotate_closed), icho=(icho, icho_closed), pizza=(pizza, pizza_closed))
+              hotate=(hotate, hotate_closed), icho=(icho, icho_closed), pizza=(pizza, pizza_closed), staff=wand(staff), stick=wand(stick))

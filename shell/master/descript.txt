@@ -48,6 +48,8 @@ sakura.bindgroup32.name,扇,ハリセン
 sakura.bindgroup33.name,扇,ホタテ貝
 sakura.bindgroup34.name,扇,イチョウ
 sakura.bindgroup35.name,扇,ピザ
+sakura.bindgroup36.name,扇,魔法の杖
+sakura.bindgroup37.name,扇,魔女っ子ステッキ
 // 扇を握る手。衣装と一緒に出し、扇の手前に重ねる（メニューには出さない）
 sakura.bindgroup10.addid,40
 sakura.bindgroup11.addid,41
@@ -78,6 +80,8 @@ sakura.menuitem17,32
 sakura.menuitem18,33
 sakura.menuitem19,34
 sakura.menuitem20,35
+sakura.menuitem21,36
+sakura.menuitem22,37
 
 // アンソニーの着せ替え。執事服と、お盆（トレイごと）
 kero.bindgroup10.name,執事服,燕尾服
@@ -100,6 +104,9 @@ kero.bindgroup36.name,お盆,爆弾
 kero.bindgroup37.name,お盆,サーバー
 kero.bindgroup38.name,お盆,鏡餅
 kero.bindgroup39.name,お盆,かぼちゃ
+kero.bindgroup40.name,お盆,門松
+kero.bindgroup41.name,お盆,ロケット
+kero.bindgroup42.name,お盆,スパモン
 kero.bindoption0.group,執事服,mustselect
 kero.bindoption1.group,お盆,mustselect
 kero.menuitem0,10
@@ -121,3 +128,6 @@ kero.menuitem15,36
 kero.menuitem16,37
 kero.menuitem17,38
 kero.menuitem18,39
+kero.menuitem19,40
+kero.menuitem20,41
+kero.menuitem21,42

@@ -348,4 +348,28 @@ group,__disabled
 	53011,__parts
 	60710,__parts
 	60719,__parts
+	54000,__parts
+	54002,__parts
+	54004,__parts
+	54005,__parts
+	54008,__parts
+	54027,__parts
+	54029,__parts
+	55010,__parts
+	55011,__parts
+	56000,__parts
+	56002,__parts
+	56004,__parts
+	56005,__parts
+	56008,__parts
+	56027,__parts
+	56029,__parts
+	57010,__parts
+	57011,__parts
+	62010,__parts
+	62019,__parts
+	62110,__parts
+	62119,__parts
+	62210,__parts
+	62219,__parts
 }
