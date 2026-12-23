@@ -39,14 +39,14 @@ def claudia():
 
 def anthony(tray=True):
     if not tray:
-        a.arm_left = a.tray = a.saucer = a.cup = a.cookie = lambda: None
+        a.OUTFITS['tailcoat'][1].remove(a.arm_left)
     def face():
         for m in (-1, 1):
             dot(a_eye[0] + m * a_eye[2], a_eye[1], 33, 84)
             cheek(a_eye[0] + m * (a_eye[2] + 44), a_eye[1] + 48, 24, 11, '#C9B8F0')
     a_eye = (513, 486, 92)
     a.SURFACES['icon'] = (face, '', None)
-    a.draw('icon')
+    a.draw('icon', item='tea' if tray else None)
 
 
 if __name__ == '__main__':

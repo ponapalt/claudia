@@ -110,6 +110,7 @@
 - `Premiere` の作り方（Python に numpy、opencv-python、Pillow、playwright と、Chrome が要る）:
   1. `work/surfaces_svg/` の `claudia.py`（素の絵、衣装）、`surfaces.py`（クローディアの表情と姿勢）、`anthony.py` で絵を直し、`python surfaces.py [番号...]` と `python anthony.py [番号...]` で `surfaces/` の SVG と PNG（1024x1536）を描く。
      - 着せ替えの絵（素体、服、手前のパーツ、ティアラ）は、次の `build_shell.py` が直接描く。`surfaces/` に描くのは、表情のパーツと素材に使うドレス姿だけ。ほかの衣装の姿を見たいときは `python surfaces.py --outfit gerbera`（`--no-tiara` でティアラなし。出力はコミットしない）。
+     - 前髪（`BANGS`）と、顎の横で内へ巻いて毛先が二つに割れる横髪（`SWEEPS`）は、ちびシェルの髪型を写したもの。耳は横髪にほぼ隠れる。
      - 「ガーベラ」は `gerbera.py`。白いケープ付きのブラウスと、黒に近い紫のコルセット、白と橙の垂れ布の服で、裾の外形はドレスと同じ。「振袖」は `furisode.py`（裾が細い筒形なので、`OUTFITS` の `slim` で裾をつまむ変形を止め、お辞儀では袂をつまむ。袂は腕の形から位置を決めて、真下へ下げる）。「サンタ」と「サンタ帽」は `santa.py`（帽子は `claudia.py` の `HATS`。見るのは `--hat santa`。足すときは `build_shell.py` の `HATS` と `HAT_FILE` にも足す）。「魔女」と「魔女帽」は `witch.py`。衣装を足すときは、このファイルを手本に `claudia.py` の `OUTFITS` へ足し、`build_shell.py` の `OUTFITS`、`descript.txt`、`surfacetable.txt` にも足す（扇を握る手の番号と `addid` も）。
      - 扇の種類は `fans.py`。要の位置、向き、大きさを受け取って、開いた形と閉じた形（27 番で口元に当てる）を描く。姿勢ごとの位置は `surfaces.py` の `fan` と `closed`。足すときは、`fans.py` の `FANS`、`build_shell.py` の `FANS`、`descript.txt`、`surfacetable.txt` に足す。姿を見るのは `python surfaces.py --fan harisen`（出力はコミットしない）。
      - アンソニーの執事服は `butler.py`、お盆の上の物は `trays.py`。足すときは、`anthony.py` の `OUTFITS` か `TRAYS` に加え（執事服は、当たり判定の対応 `KINDS` も）、`build_shell.py` の `BUTLER` か `TRAYS`、`descript.txt`、`surfacetable.txt`、辞書（`yaya_etc.dic`、`yaya_aitalk.dic`、`yaya_mouse.dic`、`yaya_ccstats.dic` の称号の数）にも足す。素体が服からはみ出さないことを確かめる。姿を見るのは `python anthony.py --outfit haori --tray bonsai 10`（出力はコミットしない）。シェルでは 5 分の 1 に縮むので、細かい模様より大きな形と色で見分けさせる。
@@ -129,8 +130,9 @@
 - 作り方（Python に numpy、opencv-python、Pillow、playwright と、Chrome が要る）:
   - `python work/surfaces_small_svg/build.py` が、座標から描いた SVG と大きい PNG（`surfaces/`）、シェルと同じ画像（`preview/`）、見本（`review.png`、`review_dark.png`）、当たり判定の塗り分け図（`hits.png`）を作る。`--install` を付けると、`shell/small/` の画像と `surfaces.txt` も書く。どちらも手で直さない（`descript.txt` と `surfacetable.txt` は手で書く）。
   - `chibi.py` がクローディア、`chibi_anthony.py` がアンソニー。体、髪、服、姿勢は、画像生成だった以前のちびの原画（`work/surfaces_small/src/`）を測って座標に起こし、なるべく似せてある。着せ替えは無い。
+  - 頭頂は `Premiere` と同じく、分け目の両脇が盛り上がり、横髪の付け根の線が分け目へ細く消える（`cap`、`ROOTS`）。うつむく 4 番とお辞儀では、ティアラの上に見える。
   - 髪飾りとリボンは `Premiere` に合わせてある（編み込みと耳飾りは無し、白薔薇の葉は深緑の 2 枚、リボンは暗い紫）。
-  - 目、眉、口、頬は `work/surfaces_svg/` の表情の指定（`surfaces.py` の `FACES` と `POSES`）をそのまま使う。**`Premiere` の表情を変えると、ちびも作り直したときに変わる。** 形はちび用に直してある。目は丸く縦に高くし（`c.LASH_TOP`、`WHITE`、`IRIS`）、目尻を少し上げ（`SLANT`。細めた目は `SLANT_NARROW`）、眉の動きは縮めても読めるように強め（`BROW_GAIN`、`STRAIGHT`）、閉じた口は弧を深くした（`LIPS`）。
+  - 目、眉、口、頬は `work/surfaces_svg/` の表情の指定（`surfaces.py` の `FACES` と `POSES`）をそのまま使う。**`Premiere` の表情を変えると、ちびも作り直したときに変わる。** 形はちび用に直してある。目は縦に高くし（`EYE`、`ARC`、`EYE_ARC`、`IRIS`）、上まぶたの弧を少し平らに下ろし（`HOOD`。開いた目だけに効く）、瞳の底は `Premiere` と同じく平らに切って細い線で締め（`FLOOR`。線は目尻の側へ、縮めて半ドットほどはみ出させる。`FLOOR_END`）、目尻を少し上げ（`SLANT`。細めた目は `SLANT_NARROW`）、眉の動きは縮めても読めるように強め（`BROW_GAIN`、`STRAIGHT`）、閉じた口は弧を深くした（`LIPS`）。
   - 縮めると潰れる細い線（下まつげ、毛の流れ、扇の金模様など）は描かない。
   - アンソニーの 11 番の見開いた目は、19 番と同じ大きさ（`stare`）。
   - 表情のパーツは、どれも同じ矩形で切り出し、同じ位置に重ねる。
