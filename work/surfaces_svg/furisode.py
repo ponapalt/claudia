@@ -21,8 +21,9 @@ OB, OBS, OBH = '#EBC26A', '#C2913C', '#FBE6A8'
 VI, VIS, VIH = '#5B4691', '#3B2C68', '#8D78C4'
 PINK, WHITE = '#F7B9BE', '#FFF6EC'
 D = 325  # 袂の長さ
-WIDE = 0  # 腕を曲げた姿で、袂を外へ広げる量。ここから下の二つは、広い袖の衣装（juni.py）が差し替える
+WIDE = 0  # 腕を曲げた姿で、袂を外へ広げる量。ここから下の三つは、広い袖の衣装（juni.py）が差し替える
 LONG = None  # 手の甲までかぶさる袖の先。腕の両縁 P, Q（肘から手首へ）を受け取る
+MOUTH = None  # 下まで開いた袖口（広袖）。袂の外側の縁を、手首から底の角へ並べた点と、外へ向かう向き s、腕の両縁 P, Q を受け取る。無ければ、袂の下は縫い閉じてある（振袖）
 
 
 def ume(x, y, r, col=WHITE, core=GO, turn=0):
@@ -292,6 +293,8 @@ class Sleeve:
             low = Q if sum(p[1] for p in Q) > sum(p[1] for p in P) else P
             c.tone(P, Q, *((.76, 1.05) if low is Q else (-.05, .24)), RS, .7)
             blossoms((far + near) / 2, yb - 4, s)
+            if MOUTH:
+                MOUTH([rim, ((rim[0] + far) / 2 + s * 8, (rim[1] + ym) / 2), (far + s * 6, ym), (far + s * 10, yb - 60), (far - s * 8, yb - 4)], s, P, Q)
         g = grad([(0, R), (.45, R), (1, DEEP)], 0, y0 + 60, 0, yb, user=True)
         merged([bag, tube], g, inside)
         if not end:
