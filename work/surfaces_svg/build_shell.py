@@ -238,7 +238,7 @@ def dye():
              md.boots: 'foot', md.petticoat: 'skirt', md.skirt: 'skirt', md.bodice: 'torso', md.collar: 'torso',
              jn.train: 'skirt', jn.hakama: 'skirt', jn.robes: 'skirt', jn.karaginu: 'torso', jn.eri: 'torso', jn.cord: 'torso',
              sn.boots: 'foot', sn.petticoat: 'skirt', sn.skirt: 'skirt', sn.bodice: 'torso', sn.cincture: 'torso', sn.collar: 'torso',
-             ml.boots: 'foot', ml.skirt: 'skirt', ml.bodice: 'torso', ml.chain: 'torso', ml.collar: 'torso'}
+             ml.boots: 'foot', ml.petticoat: 'skirt', ml.skirt: 'skirt', ml.bodice: 'torso', ml.chain: 'torso', ml.collar: 'torso'}
     dyed = {f: tag(kind, f) for f, kind in kinds.items()}
     c.trunk = tag('torso', c.trunk)
     for name in OUTFITS:
