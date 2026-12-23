@@ -1,6 +1,6 @@
 """お盆の上の物の続き（trays.py の TRAYS に足す。trays.py が最後に読み込む）。
 
-ボウリングのピン、金の延べ棒、雪だるま、鳥の巣、富士山、ピラミッド、観覧車、扇風機、樽の海賊。
+ボウリングのピン、金の延べ棒、雪だるま、鳥の巣、富士山、ピラミッド、観覧車、扇風機、樽の海賊、見覚えのあるカニ。
 トレイの面の位置と、描いてよい範囲（x が 270 より右で y が 600 より上は顔に掛かる）は trays.py と同じ。
 """
 import os
@@ -334,4 +334,69 @@ def pirate():
     sword(216, 758, 62, '#FFC93A')
 
 
-a.TRAYS.update(pins=[pins], gold=[gold], snowman=[snowman], nest=[nest], fuji=[fuji], pyramid=[pyramid], wheel=[wheel], electric_fan=[electric_fan], pirate=[pirate])
+# ---------------------------------------------------------------- 見覚えのあるカニ。どこかのドット絵に似ているが、別人
+# 本物に寄せすぎない。ハサミが立派で、足が 6 本あり、目の高さが一段ずれていて、口がある
+CRAB = (
+    'B.B.............B.B',
+    'BBB.............BBB',
+    'BBB.HHHHHHHHHHH.BBB',
+    '.B..BBBBBBBBBBB..B.',
+    '.B..BBEBBBBBBBB..B.',
+    '.BBBBBEBBBBBEBBBBB.',
+    '....BBBBBBBBEBB....',
+    '....BBBBMMMBBBB....',
+    '....BBBBBBBBBBB....',
+    '....S.S.S.S.S.S....',
+    '....S.S.S.S.S.S....',
+)
+DOT = 1536 / 300 * 3  # シェルでちょうど 3px
+
+
+CRAB_COLORS = dict(B='#DF7059', H='#EE9179', S='#BC5243', E='#1E1215', M='#7A2A2E')
+
+
+def dots(cells):
+    """(列, 行, 色) のドットを、外側に縁を付けて描く。"""
+    x0, y0 = DOT * 16 / 3, DOT * 125 / 3  # シェルの画素の境目に合わせる
+    box = lambda x, y, g=0: f'M{x0 + x * DOT - g:.2f} {y0 + y * DOT - g:.2f}h{DOT + 2 * g:.2f}v{DOT + 2 * g:.2f}h{-DOT - 2 * g:.2f}Z'
+    emit('<g shape-rendering="crispEdges">')
+    emit(f'<path d="{"".join(box(x, y, 5) for x, y, _ in cells)}" fill="#4A1B1C"/>')
+    for ch, col in CRAB_COLORS.items():
+        if d := "".join(box(x, y) for x, y, c_ in cells if c_ == ch):
+            emit(f'<path d="{d}" fill="{col}"/>')
+    emit('</g>')
+
+
+def crab():
+    shade(118, 808, 13)
+    dots([(x, y, ch) for y, row in enumerate(CRAB) for x, ch in enumerate(row) if ch != '.'])
+
+
+# 動くコマ。本体の上に重ねるので、描き足すだけで済む動きにする（まばたきは目を胴の色で塗り、ハサミは切れ込みを埋める）
+def patch(x0, y0, x1, y1, col):
+    """ドット単位の四角。"""
+    emit(f'<rect x="{DOT * (16 / 3 + x0):.2f}" y="{DOT * (125 / 3 + y0):.2f}" width="{DOT * (x1 - x0):.2f}" height="{DOT * (y1 - y0):.2f}" fill="{col}" shape-rendering="crispEdges"/>')
+
+
+def wink(*xs):
+    """目を閉じる。xs は閉じる目の列。閉じた目は、下の段だけの線にする。"""
+    def f():
+        for x in xs:
+            y = next(y for y, row in enumerate(CRAB) if row[x] == 'E')
+            patch(x - 1 / 3, y - 1 / 3, x + 4 / 3, y + 1, CRAB_COLORS['B'])  # 縮小の滲みが残らないように、まわり 1px も塗る
+    return f
+
+
+def snip(*xs):
+    """ハサミを閉じる。xs は切れ込みの列。"""
+    def f():
+        for x in xs:
+            patch(x - 1 / 3, -1 / 3, x + 4 / 3, 0, '#4A1B1C')
+            patch(x - 2 / 3, 0, x + 5 / 3, 4 / 3, CRAB_COLORS['B'])
+    return f
+
+
+FRAMES = dict(crab_wink_l=wink(6), crab_wink=wink(6, 12), crab_wink_r=wink(12), crab_snip_l=snip(1), crab_snip_r=snip(17))
+a.PLATELESS |= {*FRAMES}
+a.TRAYS.update(pins=[pins], gold=[gold], snowman=[snowman], nest=[nest], fuji=[fuji], pyramid=[pyramid], wheel=[wheel], electric_fan=[electric_fan], pirate=[pirate], crab=[crab])
+a.TRAYS.update({k: [f] for k, f in FRAMES.items()})

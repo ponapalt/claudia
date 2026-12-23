@@ -180,6 +180,8 @@ kero.bindgroup54.name,お盆,ピラミッド
 kero.bindgroup55.name,お盆,観覧車
 kero.bindgroup56.name,お盆,扇風機
 kero.bindgroup57.name,お盆,樽の海賊
+kero.bindgroup58.name,お盆,見覚えのあるカニ
+kero.bindgroup58.addid,59,60
 kero.bindoption0.group,執事服,mustselect
 kero.bindoption1.group,お盆,mustselect
 kero.menuitem0,10
@@ -224,3 +226,4 @@ kero.menuitem38,54
 kero.menuitem39,55
 kero.menuitem40,56
 kero.menuitem41,57
+kero.menuitem42,58
