@@ -5,7 +5,7 @@
 
 import すると claudia.py の OUTFITS に santa が加わる。
 
-python surfaces.py --outfit santa [--hat] [番号...]
+python surfaces.py --outfit santa [--hat santa] [番号...]
 """
 import math
 from contextlib import contextmanager

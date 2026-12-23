@@ -252,4 +252,44 @@ group,__disabled
 	89011,__parts
 	60510,__parts
 	60519,__parts
+	34000,__parts
+	34002,__parts
+	34004,__parts
+	34005,__parts
+	34008,__parts
+	34027,__parts
+	34029,__parts
+	35010,__parts
+	35011,__parts
+	90000,__parts
+	90002,__parts
+	90004,__parts
+	90005,__parts
+	90008,__parts
+	90027,__parts
+	90029,__parts
+	91010,__parts
+	91011,__parts
+	95000,__parts
+	95002,__parts
+	95004,__parts
+	95005,__parts
+	95008,__parts
+	95027,__parts
+	95029,__parts
+	96010,__parts
+	96011,__parts
+	98000,__parts
+	98002,__parts
+	98004,__parts
+	98005,__parts
+	98008,__parts
+	98027,__parts
+	98029,__parts
+	99010,__parts
+	99011,__parts
+	60610,__parts
+	60619,__parts
+	61910,__parts
+	61919,__parts
 }

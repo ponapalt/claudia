@@ -1,6 +1,6 @@
 """アンソニーの着せ替え「執事服」。燕尾服（anthony.py）のほかの服。
 
-白燕尾、白衣、羽織袴、クリスマスの「トナカイ」と、なぜか混ざっている「白鳥」。どれを着ても、顔は 1 画素も変えない。
+白燕尾、白衣、羽織袴、クリスマスの「トナカイ」、ハロウィンの「おばけ」と、なぜか混ざっている「白鳥」。どれを着ても、顔は 1 画素も変えない。
 シェルでは幅 200px ほどに縮むので、5 より細い模様は描かない。
 
 import すると anthony.py の OUTFITS に加わる。足すときは、build_shell.py の BUTLER、シェルの descript.txt と surfacetable.txt にも足す。
@@ -9,7 +9,7 @@ python anthony.py --outfit haori [番号...]
 """
 from pen import *
 import anthony as a
-from anthony import AX, LN, W, corner, ell, line, m
+from anthony import AX, LN, SK, SKH, W, corner, ell, line, m
 
 
 both = (lambda p: p, m)  # 左右対称のものを、画面の左、右の順に描くため
@@ -353,12 +353,78 @@ def harness():
         ink([(x, y + r * .3), (x, y + r)], '#6B4312', 5.5, 0, .2)
 
 
+# ---------------------------------------------------------------- おばけ: シーツをかぶっただけ。顔の所だけ、はさみで切り抜いてある
+ST, STS, STH, STL = '#F7F5FB', '#CFC9DF', '#FFFFFF', '#A79FC0'
+HEM_Y = 1296
+
+
+def sheet():
+    """頭から足首までのシーツ。腕の上から垂れて、裾が波打つ。"""
+    left = [(262, 596), (214, 660), (160, 736), (118, 812), (100, 872), (112, 930), (146, 966), (160, 1030), (154, 1140), (146, 1220), (134, HEM_Y)]
+    right = [(761, 596), (808, 656), (856, 730), (892, 808), (912, 880), (908, 960), (888, 1040), (884, 1140), (888, 1220), (896, HEM_Y - 4)]
+    hem = [(178, 1322), (226, 1290), (286, 1326), (350, 1294), (424, 1330), (498, 1296), (576, 1332), (648, 1296), (718, 1326), (784, 1292), (846, 1322)]
+    with shape(corner(left) + hem + corner(right)[::-1] + [(660, 660), (AX, 690), (364, 660)], grad([(0, ST), (.7, ST), (1, '#E6E1F0')])):
+        # 布のひだ。裾の山から上へ抜く
+        for p in ([(226, 1300), (212, 1140), (232, 980)], [(350, 1304), (330, 1130), (348, 940)], [(498, 1306), (504, 1160), (492, 1010)], [(648, 1306), (672, 1130), (656, 930)], [(784, 1302), (806, 1130), (790, 960)]):
+            x = p[0][0]
+            fill(sp([(x - 26, 1340, 'c'), (p[1][0] - 9, p[1][1]), (p[2][0], p[2][1], 'c'), (p[1][0] + 13, p[1][1]), (x + 24, 1340, 'c')]), STS, .75)
+            ink(p, STL, 6, 0, .7)
+        fill(sp([(896, 780), (850, 860), (846, 1000), (862, 1340), (940, 1340), (940, 780)]), STS, .8)
+        ink([(822, 742), (850, 830), (846, 930)], STL, 6, .3, .6)
+        # トレイの落ち影
+        fill(sp([(90, 806, 'c'), (400, 806, 'c'), (366, 896), (270, 960), (170, 960), (90, 910)]), STS, .8)
+        # 繕った跡
+        with shape([(612, 1040, 'c'), (706, 1028, 'c'), (716, 1118, 'c'), (620, 1130, 'c')], '#F08A2C', LN, 4):
+            for x in (640, 672):
+                line([(x, 1020), (x + 10, 1140)], 6, '#C4601A')
+        for p in ([(604, 1062), (626, 1060)], [(608, 1100), (630, 1098)], [(698, 1052), (720, 1049)], [(702, 1090), (724, 1087)], [(646, 1026), (648, 1048)], [(676, 1022), (678, 1044)], [(652, 1116), (654, 1138)], [(684, 1112), (686, 1134)]):
+            line(p, 6)
+    line(left)
+    line(right)
+    line([left[-1]] + hem + [right[-1]])
+
+
+def sheet_hand():
+    """シーツの下から出して、トレイを支える手。"""
+    with shape([(158, 820, 'c'), (155, 856), (166, 886), (188, 906), (212, 910), (238, 900), (262, 874), (278, 850), (288, 820, 'c')], SK, LN, W * .9):
+        fill(sp([(150, 820), (290, 820), (278, 850), (220, 846), (170, 852)]), '#647DBE', .55)
+        ink([(164, 864), (176, 886), (196, 900), (214, 903)], SKH, 6, .4, .4, .8)
+
+
+def sheet_head():
+    """頭の部分。ひれに持ち上げられて、てっぺんが尖る。顔は穴から出す。"""
+    head = [(262, 604), (263, 566), (266, 508), (278, 445), (304, 381), (344, 328), (396, 292), (440, 262), (466, 214), (486, 172), (AX, 154)]
+    outer = sp(corner(head)[:-1] + [head[-1]] + corner(m(head))[-2::-1] + [(660, 672), (AX, 700), (364, 672)])
+    # はさみで切ったので、縁はがたがた
+    n = 22
+    hole = poly([(AX + (190 + 7 * math.sin(i * 2.3)) * math.cos(math.tau * i / n), 482 + (148 + 7 * math.cos(i * 1.7)) * math.sin(math.tau * i / n)) for i in range(n)])
+    i = nid('c')
+    defs.append(f'<clipPath id="{i}"><path clip-rule="evenodd" d="{outer}{hole}"/></clipPath>')
+    emit(f'<path fill-rule="evenodd" d="{outer}{hole}" fill="{ST}"/><g clip-path="url(#{i})">')
+    fill(poly([(250, 140), (774, 140), (774, 710), (250, 710)]), a.sides(STS, .9, .12))
+    fill(sp([(516, 150, 'c'), (530, 220), (560, 278), (640, 326, 'c'), (640, 280), (560, 220), (540, 150, 'c')]), STS, .8)
+    ink([(488, 214), (470, 266), (430, 302)], STL, 5, .2, .7)
+    ink([(534, 220), (550, 268), (590, 304)], STL, 5, .2, .7)
+    emit(f'<path d="{hole}" fill="none" stroke="{STS}" stroke-width="22"/>')
+    emit('</g>')
+    line(head)
+    line(m(head))
+    emit(f'<path d="{hole}" fill="none" stroke="{LN}" stroke-width="{W * LINE:.2f}" stroke-linejoin="round"/>')
+
+
+def sheet_tie():
+    """シーツの上からでも、蝶ネクタイは外さない。"""
+    with a.dyed(SHS=STS):
+        a.bow_tie()
+
+
 a.OUTFITS['white'] = ([recolor(a.tails, WHITE), a.feet, a.belly], [recolor(f_, WHITE) for f_ in (a.coat, a.shirt, a.arm_right, a.arm_left, a.lapels, a.flap)] + [recolor(a.bow_tie, LILAC), a.brooch])
 a.OUTFITS['lab'] = ([a.feet, a.belly], [lab_coat, recolor(a.shirt, LAB), necktie, recolor(a.arm_right, LAB), recolor(a.arm_left, LAB), recolor(a.lapels, LAB), lab_pocket])
 a.OUTFITS['haori'] = ([a.feet, hakama], [kimono, haori, haori_cord, sleeves])
 a.OUTFITS['swan'] = (a.BODY, [toe_shoes, leotard, swan, tutu, plume])
 a.OUTFITS['reindeer'] = ([suit, hooves], [suit_arms, antlers, hood, red_nose, harness])
+a.OUTFITS['ghost'] = ([], [sheet, sheet_hand, sheet_head, sheet_tie])
 # 当たり判定の塗り分けで、胴（Body）にしないもの。None はどこにもしない（下の部品を隠すだけ）
-a.KINDS = {a.feet: 'foot', toe_shoes: 'foot', plume: 'horn', hooves: 'foot', antlers: 'horn', hood: 'head', red_nose: 'head', suit_arms: None, a.tails: None, a.arm_right: None, a.arm_left: None, a.bare_arms: None, sleeves: None, tutu: None}
+a.KINDS = {a.feet: 'foot', toe_shoes: 'foot', plume: 'horn', hooves: 'foot', antlers: 'horn', hood: 'head', red_nose: 'head', suit_arms: None, sheet_hand: None, sheet_head: 'head', a.tails: None, a.arm_right: None, a.arm_left: None, a.bare_arms: None, sleeves: None, tutu: None}
 for f_, g_ in ((a.OUTFITS['white'][0][0], None), (a.OUTFITS['white'][1][2], None), (a.OUTFITS['white'][1][3], None), (a.OUTFITS['lab'][1][3], None), (a.OUTFITS['lab'][1][4], None)):
     a.KINDS[f_] = g_

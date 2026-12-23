@@ -1,6 +1,6 @@
 """アンソニーの着せ替え「お盆」。紅茶とクッキー（anthony.py）のほかに、トレイへ載せる物。
 
-食べ物（ショートケーキ、お子様ランチ、たこ焼き、正月の鏡餅）、食べ物だったはずの物（物体X）、載せるべきでない物（盆栽、爆弾、サーバー）。
+食べ物（ショートケーキ、お子様ランチ、たこ焼き、正月の鏡餅、ハロウィンのかぼちゃ）、食べ物だったはずの物（物体X）、載せるべきでない物（盆栽、爆弾、サーバー）。
 トレイの面は中心 (228, 790)、横 175、縦 25 の楕円。シェルでは幅 70px ほどに縮むので、大きな形と色で見分けさせる。
 x が 270 より右で y が 600 より上は顔に掛かるので、描かない。
 
@@ -124,6 +124,46 @@ def kagamimochi():
         ell(216, 584, 8, 5.5, '#FFD09A')
 
 
+
+def sweet(x, y, a, col, hi):
+    """包み紙でくるんだ飴。a は傾き。"""
+    emit(f'<g transform="rotate({a} {x} {y})">')
+    for k in (-1, 1):
+        with shape([(x + k * 16, y, 'c'), (x + k * 44, y - 19, 'c'), (x + k * 38, y), (x + k * 44, y + 19, 'c')], hi, LN, L):
+            pass
+    with shape(None, col, LN, L, d=oval(x, y, 24, 20)):
+        ink([(x - 8, y - 24), (x - 2, y), (x - 8, y + 24)], hi, 9, 0, 0)
+        ink([(x + 11, y - 24), (x + 17, y), (x + 11, y + 24)], hi, 7, 0, 0)
+    emit('</g>')
+
+
+def pumpkin():
+    """かぼちゃのお化け。ふたを開けて、お菓子を詰め込んである。"""
+    ell(228, 806, 138, 15, '#4A4D57', 'opacity=".55"')
+    # 渦巻きの棒付き飴と、飴の山
+    ink([(188, 660), (164, 574)], LN, 14, 0, 0)
+    ink([(188, 660), (164, 574)], '#FFFDF6', 6.5, 0, 0)
+    with shape(None, '#FFF3F6', LN, W, d=oval(156, 556, 38, 38)):
+        ink([(156 + (2 + 2.05 * i) * math.cos(i * .62), 556 + (2 + 2.05 * i) * math.sin(i * .62)) for i in range(19)], '#D94A86', 11, .1, 0)
+    for z in ((262, 642, -30, '#8A5BC8', '#D9C4F5'), (300, 660, 24, '#3FA66A', '#C5F0D2'), (150, 654, 20, '#E5343C', '#FFD0CC'), (212, 634, -8, '#F2C230', '#FFF3C0'), (236, 662, 12, '#E0559A', '#FFD3E8')):
+        sweet(*z)
+    # 実。奥の房から重ねる
+    P, PS, PH, PD = '#F08A2C', '#C4601A', '#FFC078', '#5E2A0C'
+    y = 732
+    for x, rx, ry in ((138, 48, 60), (318, 48, 60), (172, 54, 68), (284, 54, 68), (228, 52, 72)):
+        with shape(None, P, LN, W, d=oval(x, y, rx, ry)):
+            fill(oval(x + 8, y + 66, rx * 1.1, 46), PS, .75)
+            ink([(x - rx * .5, y - 26), (x - rx * .62, y), (x - rx * .5, y + 26)], PH, 7, .4, .4, .8)
+    # 顔。くり抜いた奥は、ろうそくの灯り
+    for k in (-1, 1):
+        fill(poly([(228 + k * 78, y - 2), (228 + k * 24, y - 2), (228 + k * 54, y - 40)]), PD)
+        fill(poly([(228 + k * 65, y - 8), (228 + k * 36, y - 8), (228 + k * 53, y - 29)]), '#FFE36A')
+    fill(poly([(228 - 9, y + 11), (228 + 9, y + 11), (228, y - 5)]), PD)
+    mouth = [(136, y + 14), (164, y + 24), (178, y + 18), (192, y + 28), (214, y + 30), (228, y + 22), (242, y + 30), (264, y + 28), (278, y + 18), (292, y + 24), (320, y + 14), (296, y + 44), (262, y + 56), (248, y + 46), (234, y + 58), (214, y + 57), (202, y + 47), (190, y + 55), (160, y + 44)]
+    fill(poly(mouth), PD)
+    fill(poly([(228 + (x - 228) * .84, y + 36 + (v - y - 36) * .5) for x, v in mouth]), '#FFE36A')
+
+
 # ---------------------------------------------------------------- 食べ物だったはずの物
 CELL = 1536 / 300 * 4  # モザイクの 1 マス。シェルに縮めると、ちょうど 4px になる
 MOSAIC = ('#5B2A7A', '#7C3FA0', '#42205C', '#9B5FB8', '#6E8F3A', '#B0508E', '#30173F', '#8A4C6A', '#A9B94E')
@@ -231,4 +271,4 @@ def server():
         ell(340, 716, 7.5, 7.5, '#B0202C')
 
 
-a.TRAYS.update(cake=[cake], lunch=[lunch], takoyaki=[takoyaki], object_x=[object_x], bonsai=[bonsai], bomb=[bomb], server=[server], kagamimochi=[kagamimochi])
+a.TRAYS.update(cake=[cake], lunch=[lunch], takoyaki=[takoyaki], object_x=[object_x], bonsai=[bonsai], bomb=[bomb], server=[server], kagamimochi=[kagamimochi], pumpkin=[pumpkin])

@@ -5,7 +5,7 @@ python surfaces.py 5 1011     指定した番号だけを描く
 python surfaces.py --sheet    描いてある絵を並べた見本 surfaces/sheet.png を作り直す
 python surfaces.py --no-tiara [番号...]
                               ティアラを外した姿で描く（surfaces_plain/、surfaces_<衣装>_plain/ に出す）
-python surfaces.py --hat       ティアラの代わりにサンタ帽をかぶせる（surfaces_hat/ などに出す）
+python surfaces.py --hat witch  ティアラの代わりに帽子をかぶせる（claudia.py の HATS の名前。surfaces_hat_witch/ などに出す）
 python surfaces.py --outfit base [番号...]
                               ほかの衣装で描く（claudia.py の OUTFITS の名前。surfaces_base/ に出す）
 python surfaces.py --fan harisen [番号...]
@@ -25,6 +25,7 @@ import claudia as c
 import gerbera  # 衣装を OUTFITS に足す
 import furisode  # 同じく、振袖
 import santa  # 同じく、サンタと、サンタ帽
+import witch  # 同じく、魔女と、魔女帽
 import fans  # 扇の種類を FANS に足す
 from claudia import BR, BRH, BRL, BRS, DRD, DRS, GO, GOH, GOL, Skin, turn, wearing
 
@@ -496,13 +497,15 @@ if __name__ == '__main__':
         i = args.index('--fan')
         item = args[i + 1]
         del args[i:i + 2]
-    hat = 'santa' if '--hat' in args else None
-    if hat:
-        args.remove('--hat')
+    hat = None
+    if '--hat' in args:
+        i = args.index('--hat')
+        hat = args[i + 1]
+        del args[i:i + 2]
     plain = '--no-tiara' in args
     if plain:
         args.remove('--no-tiara')
-    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces' + (f'_{outfit}' if outfit != 'dress' else '') + (f'_{item}' if item != 'western' else '') + ('_plain' if plain else '') + ('_hat' if hat else ''))
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces' + (f'_{outfit}' if outfit != 'dress' else '') + (f'_{item}' if item != 'western' else '') + ('_plain' if plain else '') + (f'_hat_{hat}' if hat else ''))
     os.makedirs(here, exist_ok=True)
     done = []
     for n in [] if args == ['--sheet'] else map(int, args or SURFACES):
