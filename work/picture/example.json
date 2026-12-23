@@ -1,0 +1,9 @@
+{
+  "layers": [
+    {"scene": "stars"},
+    {"figure": "claudia", "face": 5, "outfit": "military", "height": 330, "x": 70, "y": 190, "repeat": {"count": 10, "dx": 118, "hue": 36}},
+    {"figure": "anthony", "face": 11, "tray": "takoyaki", "x": 600, "y": 430, "flop": true, "sticker": 8},
+    {"prop": "takoyaki", "scatter": {"count": 25, "seed": 3, "rotate": 180, "scale": [0.3, 0.8]}},
+    {"bubble": "たこ焼きが\n降ってまいりました", "x": 950, "y": 480, "to": [690, 560], "shape": "shout"}
+  ]
+}
