@@ -57,7 +57,8 @@ FRONT = 5000  # 衣装のパーツの番号に足すと、服より手前のパ�
 CHIN_LINE = {'dress': (4,), 'gerbera': (4, 1010, 1011), 'furisode': (4, 1010, 1011), 'santa': (4, 1010, 1011), 'witch': (4, 1010, 1011), 'maid': (4, 1010, 1011), 'juni': (4, 1010, 1011), 'saint': (4, 1010, 1011), 'military': (4, 1010, 1011)}  # 襟があごに深く重なり、輪郭線が隠れる姿。服のパーツに線を描き足す
 FANS = {'western': (30, 40000), 'sensu': (31, 42000), 'harisen': (32, 44000), 'hotate': (33, 46000), 'icho': (34, 48000), 'pizza': (35, 50000), 'staff': (36, 54000), 'stick': (37, 56000), 'crowbar': (27, 154000), 'spanner': (28, 156000), 'tongs': (29, 158000),
         'cards': (60, 162000), 'shower': (61, 164000), 'peacock': (62, 166000), 'protractor': (63, 168000), 'knife': (64, 170000), 'fountain': (65, 172000), 'plunger': (66, 174000), 'shamoji': (67, 176000), 'roller': (68, 178000), 'paddle': (69, 180000), 'maracas': (70, 182000), 'vane': (71, 184000)}  # 空きは 38、39、72〜89（扇は、眼鏡の 26 より大きく、握る手の 90 より小さい ID にする。40〜48 は、以前の握る手の番号なので使わない）
-# アンソニーの着せ替え。姿は 10 と 19 だけ（11 は 10 の服をそのまま使う）
+# アンソニーの着せ替え。姿は 10 と 19 だけ（11 と 12 は 10 の服をそのまま使う）
+WORN = (10, 19)
 BUTLER = {'tailcoat': (10, 60000), 'white': (11, 60100), 'lab': (12, 60200), 'haori': (13, 60300), 'swan': (14, 60400), 'reindeer': (15, 60500), 'ghost': (16, 60600), 'gown': (17, 60700), 'hina': (18, 60800), 'monk': (19, 60900), 'battle': (9, 63100)}
 MONOCLE = (20, 63000)  # 片眼鏡。執事服の手前、お盆の奥
 TRAYS = {'tea': (30, 61000), 'cake': (31, 61100), 'lunch': (32, 61200), 'takoyaki': (33, 61300), 'object_x': (34, 61400), 'bonsai': (35, 61500), 'bomb': (36, 61600), 'server': (37, 61700), 'kagamimochi': (38, 61800), 'pumpkin': (39, 61900), 'kadomatsu': (40, 62000), 'rocket': (41, 62100), 'spamon': (42, 62200), 'runway': (43, 62300), 'carrier': (44, 62400), 'old_carrier': (45, 62500), 'tubes': (46, 62600), 'yakiimo': (47, 62700), 'bonfire': (48, 62800),
@@ -403,7 +404,7 @@ def main():
         im |= face_pictures(s.FACES, tmp)
         for (name, n), p in costume_pictures(whole, tmp).items():
             save(p if name == 'surface' else crop(p), f'{name}{n}')
-        served = butler_pictures(s.ANTHONY[::2], tmp)
+        served = butler_pictures(WORN, tmp)
         moves = motion_pictures(tmp)
         for item, m in motion.MOTIONS.items():
             if 'base' in m:
@@ -417,7 +418,7 @@ def main():
             save(p if name == 'surface' else crop(p), f'{name}{n}')
     parts = {'claudia_eyes_1': (0, 1), 'claudia_eyes_3': (0, 3), 'claudia_eyes_7': (0, 7), 'claudia_eyes_25': (0, 25), 'claudia_eyes_26': (0, 26),
              'surface1000': (0, 1000), 'surface1001': (0, 1001), 'surface1700': (7, 1700), 'surface1701': (7, 1701),
-             'surface1900': (9, 1900), 'surface1901': (9, 1901), 'surface1910': (7, 9), 'anthony_eyes11': (10, 11)}
+             'surface1900': (9, 1900), 'surface1901': (9, 1901), 'surface1910': (7, 9), 'anthony_eyes11': (10, 11), 'anthony_eyes12': (10, 12)}
     cut = {name: part(im[b], im[n], *[(125, 265, 210, 330)] * (b == 10)) for name, (b, n) in parts.items()}
     for name, p in cut.items():
         save(p, name)
@@ -460,15 +461,15 @@ def main():
         first, *rest = [hits.get((name, n), []) for name in (BUTLER if n in s.ANTHONY else OUTFITS)]
         return [h for h in first if all(h in b for b in rest)]
     blocks = []
-    for n in (*range(10), 25, 26, 27, 28, 29, 10, 11, 19):
+    for n in (*range(10), 25, 26, 27, 28, 29, 10, 11, 12, 19):
         els, anim, at = [], [], n
         if n in LAYERS:
             layers, anim = LAYERS[n]
             els, at = ['surface0'] + layers, 0
         elif n == 0:
             anim = blink(1001, 1000)
-        elif n == 11:
-            els, at = ['surface10', 'anthony_eyes11'], 10
+        elif n in (11, 12):
+            els, at = ['surface10', f'anthony_eyes{n}'], 10
         elif n in (29, 19):
             els = [f'surface{n}']
         groups = [[f'element{i},{"overlay" if i else "base"},{e}.png,0,0' for i, e in enumerate(els)], [f'collisionex{j},{h}' for j, h in enumerate(shared(at))], anim]
@@ -481,7 +482,7 @@ def main():
         for n in whole:
             blocks.append(f'surface{k + n}\n{{\nelement0,base,{name}_{n}.png,0,0\n}}\n')
     for name, k in (*((f'butler_{o}', k) for o, (_, k) in BUTLER.items()), *((f'tray_{o}', k) for o, (_, k) in TRAYS.items()), ('monocle', MONOCLE[1])):
-        for n in s.ANTHONY[::2]:
+        for n in WORN:
             blocks.append(f'surface{k + n}\n{{\nelement0,base,{name}_{n}.png,0,0\n}}\n')
     for item, m in motion.MOTIONS.items():
         for k in range(len(m['frames'])):

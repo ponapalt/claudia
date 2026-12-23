@@ -41,7 +41,7 @@ def claudia(n, outfit='dress', hat='tiara', fan='western', rose=True, glasses=Fa
 
 
 def anthony(n=10, suit='tailcoat', tray='tea', monocle=False):
-    return stack(['surface10'] + (['anthony_eyes11'] if n == 11 else []) + [f'butler_{suit}_10'] + (['monocle_10'] if monocle else []) + [f'tray_{tray}_10'])
+    return stack(['surface10'] + ([f'anthony_eyes{n}'] if n in (11, 12) else []) + [f'butler_{suit}_10'] + (['monocle_10'] if monocle else []) + [f'tray_{tray}_10'])
 
 
 def save(im, name):

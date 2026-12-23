@@ -462,7 +462,7 @@ POSES[1010]['arms'] = arms(pinched_arm(0, 0, 0))
 POSES[1011]['arms'] = arms(pinched_arm(-48, -12, 6))
 
 SURFACES = {**FACES, **POSES}
-ANTHONY = (10, 11, 19)
+ANTHONY = (10, 11, 12, 19)
 UNDER = {29: ground_shadow}  # 絵のいちばん下に、動かさずに描くもの
 
 

@@ -51,7 +51,7 @@ EYES = {'normal': None, 'closed': 'closed', 'drowsy': 'drowsy', 'glare': 'glare'
         'worried': 'worried', 'wide': 'wide', 'sad': 'sad', 'musing': 'musing'}
 BROWS = ['worried', 'anxious', 'cross', 'raised', 'flat', 'arched', 'calm', 'sad']
 MOUTHS = ['shy', 'downturned', 'pout', 'smug', 'open', 'frown', 'laugh', 'tiny', 'o']
-BUTLER_FACES = {10: '素（半目）', 11: '刮目', 19: '宙に浮いて刮目'}
+BUTLER_FACES = {10: '素（半目）', 11: '刮目', 12: '半目（白目が覗く）', 19: '宙に浮いて刮目'}
 BLENDS = ['multiply', 'screen', 'overlay', 'difference', 'exclusion', 'hard-light', 'color-dodge', 'luminosity', 'color']
 FONTS = {'mincho': "'Yu Mincho Demibold','Yu Mincho',serif", 'gothic': "'Noto Sans JP Black','Noto Sans JP',sans-serif", 'kyokasho': "'UD Digi Kyokasho NK',serif",
          'pixel': "'MS Gothic',monospace", 'latin': "'Palatino Linotype',serif", 'script': "'Segoe Script',cursive", 'ink': "'Ink Free',cursive",

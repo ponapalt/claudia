@@ -165,13 +165,24 @@ def face_wide():
     bar((497, 540), (528, 540), 7)
 
 
+def face_half():
+    """半目。瞼を下ろした目に、白目が覗く。眉と口は素のまま。"""
+    bar((395, 446), (438, 433), 7)
+    bar((586, 433), (629, 446), 7)
+    for x, px in ((416, 418), (610, 608)):
+        emit(f'<path d="M{x - 38} 474A38 42 0 0 0 {x + 38} 474Z" fill="#fff" stroke="{LN}" stroke-width="7" stroke-linejoin="round"/>')
+        fill(oval(px, 487, 9, 9.5), LN)
+        bar((x - 39, 474), (x + 39, 474), 9)
+    bar((497, 533), (528, 533), 7)
+
+
 def face_lifted():
     stare(466)
     for rx, ry, y, col in ((16, 18, 528, LN), (11, 13, 528, '#B24A50'), (10, 7, 533, '#F58088')):
         fill(oval(513, y, rx, ry), col)
 
 
-FACES = {10: face_plain, 11: face_wide, 19: face_lifted}
+FACES = {10: face_plain, 11: face_wide, 12: face_half, 19: face_lifted}
 
 
 def draw(n):

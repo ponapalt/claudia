@@ -272,6 +272,19 @@ collisionex4,Foot,ellipse,169,455,197,472
 collisionex5,Body,rect,118,324,246,478
 }
 
+surface12
+{
+element0,base,surface10.png,0,0
+element1,overlay,anthony_eyes12.png,130,270
+
+collisionex0,Tray,rect,70,339,150,371
+collisionex1,Head,rect,145,230,190,269
+collisionex2,Face,rect,118,271,216,322
+collisionex3,Foot,ellipse,134,455,161,472
+collisionex4,Foot,ellipse,169,455,197,472
+collisionex5,Body,rect,118,324,246,478
+}
+
 surface19
 {
 element0,base,surface19.png,0,0

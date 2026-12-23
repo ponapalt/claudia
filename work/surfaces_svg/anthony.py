@@ -1,6 +1,6 @@
 """アンソニーの立ち絵を、座標から描く。画像生成もトレースも使わない。
 
-python anthony.py             10（素）、11（刮目）、19（ドラッグ中）を surfaces/ に描く
+python anthony.py             10（素）、11（刮目）、12（半目）、19（ドラッグ中）を surfaces/ に描く
 python anthony.py 11          指定した番号だけを描く
 python anthony.py --outfit haori --tray bonsai 10    着せ替えた姿を描く（出力はコミットしない）
 
@@ -182,6 +182,23 @@ def face_wide():
     wide_eye(420.2, 481.4, 32.1, 35.7, 421.2, 482.3)
     wide_eye(604.3, 481.4, 32.1, 35.7, 603.7, 482.3)
     bar((498.3, 529.8), (529, 529.8), 5.2, LN)
+
+
+def half_eyes():
+    """瞼を下ろした目の、下半分。白目が見えるので、素（黒い瞳だけ）と違い、相手をじっと見ている目になる。"""
+    for x, px in ((421, 422), (604, 603)):
+        with shape(None, '#FDFDFD', LN, 3.8, d=f'M{x - 30} 474A30 34 0 0 0 {x + 30} 474Z'):
+            emit(f'<path d="M{x - 30} 474H{x + 30}V482H{x - 30}Z" fill="#C9CFE4"/>')  # 瞼の影
+        ell(px, 484, 6.6, 7, LN)
+        bar((x - 31, 474), (x + 31, 474), 7)
+
+
+def face_half():
+    """半目。眉と口は素のまま。"""
+    bar((400, 444.3), (441, 431.7), 5)
+    bar((586, 431.7), (626.5, 444.6), 5)
+    half_eyes()
+    bar((498.3, 530), (529, 530), 5)
 
 
 def face_lifted():
@@ -422,6 +439,7 @@ def ground_shadow():
 SURFACES = {
     10: (face_plain, '', None),
     11: (face_wide, '', None),
+    12: (face_half, '', None),
     19: (face_lifted, 'translate(13.5 -59) scale(.994 .981)', ground_shadow),
 }
 

@@ -30,7 +30,7 @@ def save(im, name):
 for n in (0, 5, 10):
     im = Image.fromarray(b.load(n), 'RGBA')
     save(im.crop(im.getchannel('A').getbbox()), f's{n}')
-for n in (*range(10), 25, 26, 27, 10, 11):
+for n in (*range(10), 25, 26, 27, 10, 11, 12):
     (x, y, w, size), (k, ox, oy) = (BUTLER, b.ANTHONY) if n in b.s.ANTHONY else (FACE, b.CLAUDIA)
     x, y, w = (x - ox) / k, (y - oy) / k, w / k  # もとの絵の座標
     im = Image.open(os.path.join(b.SRC, f'surface{n:02}.png')).convert('RGBA')

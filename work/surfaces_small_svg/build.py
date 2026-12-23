@@ -80,8 +80,9 @@ def make(d):
     r = box([(ims[0], ims[n]) for n in PARTS] + [(ims[7], ims[n]) for n in ON7])
     for n, name in {**PARTS, **ON7}.items():
         cut(ims[7 if n in ON7 else 0], ims[n], r, name, d)
-    q = box([(ims[10], ims[11])])
-    cut(ims[10], ims[11], q, 'anthony_eyes11', d)
+    q = box([(ims[10], ims[n]) for n in (11, 12)])
+    for n in (11, 12):
+        cut(ims[10], ims[n], q, f'anthony_eyes{n}', d)
     print(d, 'parts at', r[:2], q[:2])
     return ims, r[:2], q[:2]
 
@@ -146,12 +147,12 @@ def surfaces_txt(eyes, anthony, hits):
     bow = ['animation100.interval,runonce', 'animation100.option,exclusive'] + [f'animation100.pattern{i},base,{p},{t},0,0' for i, (p, t) in enumerate(((1010, 100), (1011, 150), (1010, 1200), (-1, 150)))]
     anim = {0: [blink(1001, 1000)], 7: [blink(1701, 1700)], 28: [blink(1001, 1000), bow]}
     out = ['charset,UTF-8\n\n// work/surfaces_small_svg/build.py が作る。手で直さないこと\n\ndescript\n{\nversion,1\n}\n']
-    for n in (*range(10), 25, 26, 27, 28, 29, 10, 11, 19):
-        at = 10 if n == 11 else n if n in FULL or n in (10, 19) else 0
+    for n in (*range(10), 25, 26, 27, 28, 29, 10, 11, 12, 19):
+        at = 10 if n in (11, 12) else n if n in FULL or n in (10, 19) else 0
         els = [f'element0,base,surface{at}.png,0,0']
-        name = {**PARTS, 6: 'surface1000', 11: 'anthony_eyes11'}.get(n)
+        name = {**PARTS, 6: 'surface1000', 11: 'anthony_eyes11', 12: 'anthony_eyes12'}.get(n)
         if name:
-            x, y = anthony if n == 11 else eyes
+            x, y = anthony if n in (11, 12) else eyes
             els.append(f'element1,overlay,{name}.png,{x},{y}')
         h = hits.get(0 if at == 7 else at, [])
         groups = [els, [f'collisionex{i},{k},polygon,' + ','.join(f'{x},{y}' for x, y in ring) for i, (k, ring) in enumerate(h)]] + anim.get(n, [])

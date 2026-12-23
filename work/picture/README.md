@@ -37,7 +37,7 @@ Python に numpy、opencv-python、Pillow、fonttools と、Chrome か Edge が�
 - `"figure": "claudia"`: `height`、`face`、`outfit`、`hat`、`fan`、`glasses`、`tiara`、`rose`。
   - 顔は組み替えられる: `eyes`、`brow`（`["cross", "sad"]` で左右別）、`mouth`、`blush`（0〜6）、`gloom`（0〜1、顔の影）、`gaze`（`[横, 縦]`）、`tilt`（首の傾き。360 まで。回しすぎても止めない）。
   - `"simple": true` で、アバターと同じ点の目になる。
-- `"figure": "anthony"`: `height`、`face`（10、11、19）、`outfit`、`tray`（`null` で手ぶら）、`monocle`。
+- `"figure": "anthony"`: `height`、`face`（10、11、12、19）、`outfit`、`tray`（`null` で手ぶら）、`monocle`。
 - `"prop": "bonsai"`: お盆の品か扇だけ。`height`。
 - `"text": "一行\n二行"`: `size`、`color`、`font`、`vertical`（縦書き）、`outline`（縁の色）、`spacing`、`align`。
 - `"wordart": "祝！\n開店"`: ワードアート風の飾り文字。60 字まで。書体の輪郭ごと曲げる。

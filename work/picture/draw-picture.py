@@ -8,7 +8,7 @@ python work/picture/draw-picture.py --name 1223-bonsai --scene study --face 26 -
   --crop     full（全身、既定） / bust（上半身に寄る）
   --face     クローディアの表情の番号（GHOST.md の表。0〜9、25〜27）
   --outfit --hat --fan --glasses --no-tiara --no-rose          クローディアの装い
-  --butler --tray --monocle --butler-face 10/11                アンソニーの装い
+  --butler --tray --monocle --butler-face 10/11/12                アンソニーの装い
   --text     絵の右に入れる言葉（省ける）。/ で改行、3 行まで、1 行は全角 12 字まで
   --list     選べる名前の一覧だけを出す
 
@@ -149,7 +149,7 @@ def main():
     p.add_argument('--butler', choices=BUTLERS, default='tailcoat')
     p.add_argument('--tray', choices=TRAYS, default='tea')
     p.add_argument('--monocle', action='store_true')
-    p.add_argument('--butler-face', type=int, choices=[10, 11], default=10)
+    p.add_argument('--butler-face', type=int, choices=[10, 11, 12], default=10)
     p.add_argument('--text', default='')
     p.add_argument('--list', action='store_true')
     o = p.parse_args()
