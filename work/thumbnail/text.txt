@@ -1,6 +1,7 @@
 kicker=悪役令嬢
 title=クローディア
 latin=Claudia et Anthony
-quote1=あなたの机は、
-quote2=今日からわたくしの領地ですわ。
+act=第二幕『お召し替え』
+quote1=わたくしの新しい装い、
+quote2=とくとご覧なさい。
 footer=伺か ghost  /  SHIORI: YAYA

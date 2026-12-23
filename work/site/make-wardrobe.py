@@ -3,10 +3,15 @@
 python work/site/make-wardrobe.py
 
 - site/img/w-<名前>.png: 二人の組み合わせ。どれも同じ大きさで、足元をそろえてある
+- site/img/t-<名前>.webp: お盆の上の物が動く絵。コマと間は shell/master/surfaces.txt の動きに合わせてある。
+  t-<名前>.png は止まった絵で、動きを減らす設定の人に見せる
+- site/img/classic.png: 以前の肖像（shell/master_old/）。s0.png（make-portraits.py）と並べる
+- site/img/g-<名前>.png: 小物を替えた上半身
+- site/img/d-<名前>.png: 着替えた姿の顔。吹き出しの横に置く
 - site/img/small.png: ちびシェル（shell/small/）の二人。等倍
 - site/img/x<番号>.png: 見てのお楽しみの品。着せ替えたパーツの所に、モザイクをかけてから書き出す
   （CSS で隠すだけだと、もとの画像を開けば見えてしまう。ファイル名にも中身を書かない）
-大きさが変わったら、index.html の width と height も合わせる。
+大きさが変わったら、index.html と wardrobe/index.html の width と height も合わせる。
 """
 import os
 
@@ -90,6 +95,41 @@ for names, at in (((('surface5', (0, 0)),), (0, 0)), ((('surface0', (0, 0)), ('c
     for n, (dx, dy) in names:
         small.alpha_composite(Image.open(os.path.join(ROOT, 'shell', 'small', n + '.png')).convert('RGBA'), (at[0] + dx, at[1] + dy))
 save(small, 'small')
+
+def crop(name, im, x, y, w):
+    save(im.crop((x, y, x + w, y + w)), name)
+
+
+crop('g-glasses', claudia(26, glasses=True), 76, 20, 215)
+crop('g-cat', claudia(7, 'maid', 'hat_cat'), 76, 20, 215)
+crop('g-straw', claudia(25, 'gerbera', 'hat_straw'), 76, 20, 215)
+crop('g-paddle', claudia(0, 'furisode', None, 'paddle'), 76, 20, 215)
+crop('d-saint', claudia(6, 'saint', 'hat_wimple'), 96, 58, 130)
+crop('d-military', claudia(26, 'military', 'hat_peaked'), 96, 52, 130)
+crop('d-monk', anthony(suit='monk'), 104, 222, 126)
+crop('d-battle', anthony(suit='battle'), 104, 222, 126)
+
+# お盆の動き。(コマ, ミリ秒) の列。コマが None なら、重ねない
+TRAYS = {
+    'tea': [(None, 1600)] + [(k, 190) for k in range(7)],
+    'bonfire': [(k, 130) for k in range(4)],
+    'snowman': [(None, 900)] + [(k, 260) for k in range(5)],
+    'wheel': [(k, 200) for k in range(24)],
+}
+for name, play in TRAYS.items():
+    still = anthony(tray=name)
+    box = (62, 192, 272, H)
+    ims = []
+    for k, _ in play:
+        im = still.copy()
+        if k is not None:
+            im.alpha_composite(stack([f'tray_{name}_move{k}']))
+        ims.append(im.crop(box))
+    save(ims[0], 't-' + name)
+    ims[0].save(os.path.join(OUT, f't-{name}.webp'), save_all=True, append_images=ims[1:], duration=[ms for _, ms in play], loop=0, lossless=True, method=6)
+
+old = Image.open(os.path.join(ROOT, 'shell', 'master_old', 'surface0.png')).convert('RGBA')
+save(old.crop(old.getchannel('A').getbbox()), 'classic')
 
 FACE = (110, 270, 230, 310)  # アンソニーの顔。何を着ても変わらないので、隠さない
 BODY = (62, 200, 210)

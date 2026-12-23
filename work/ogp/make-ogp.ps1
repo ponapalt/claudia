@@ -6,9 +6,9 @@
     The same composition as work/thumbnail/make-thumbnail.ps1, laid out again for
     2:1. GitHub recommends keeping the important details 40pt (80px at 1280 x 640)
     inside the edge, so the faces, the text column and the wax seal stay inside
-    the 1120 x 480 safe area. The double frame sits in the margin (34px and 42px
-    from the edge, which survives the 1.91:1 crop of some services) and may be cut.
-    The hairlines are 2px, since the card is usually shown at about half size.
+    the 1120 x 480 safe area. The curtain runs along the margin and may be cut.
+    The stage (curtain and characters) is work/stage/ogp.png, drawn by
+    work/stage/make-stage.py; run it first after changing the characters.
     The Japanese text is kept in text.txt (UTF-8) so that this script stays ASCII.
     It is drawn at twice the output size and scaled down.
     The image is uploaded by hand in the repository settings (Settings > General >
@@ -19,8 +19,6 @@
 [CmdletBinding()]
 param(
     [string]$Out = '',
-    [string]$Claudia = 'surface05.png',
-    [string]$Anthony = 'surface10.png',
     # draw the 80px safe area as a guide
     [switch]$Guide
 )
@@ -31,70 +29,11 @@ $root = (Resolve-Path (Join-Path $here '..\..')).Path
 if (-not $Out) { $Out = Join-Path $here 'social-preview.png' }
 Add-Type -AssemblyName System.Drawing
 
-$cs = @'
-using System;
-using System.Drawing;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
-
-public static class OgpUtil
-{
-    // bounds of the pixels whose alpha is above the threshold
-    public static Rectangle Opaque(Bitmap b, int threshold)
-    {
-        Rectangle r = new Rectangle(0, 0, b.Width, b.Height);
-        BitmapData d = b.LockBits(r, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-        byte[] px = new byte[d.Stride * d.Height];
-        Marshal.Copy(d.Scan0, px, 0, px.Length);
-        b.UnlockBits(d);
-        int x0 = b.Width, y0 = b.Height, x1 = -1, y1 = -1;
-        for (int y = 0; y < b.Height; y++)
-            for (int x = 0; x < b.Width; x++)
-                if (px[y * d.Stride + x * 4 + 3] > threshold)
-                {
-                    if (x < x0) x0 = x; if (x > x1) x1 = x;
-                    if (y < y0) y0 = y; if (y > y1) y1 = y;
-                }
-        return Rectangle.FromLTRB(x0, y0, x1 + 1, y1 + 1);
-    }
-
-    // night ground with an elliptical glow, ordered-dithered so the 8bit steps
-    // of the dark gradient do not show as rings
-    public static Bitmap Glow(int w, int h, Color ground, Color glow, float cx, float cy,
-                              float rx, float ry, float strength)
-    {
-        int[] bayer = { 0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5 };
-        Bitmap b = new Bitmap(w, h, PixelFormat.Format32bppArgb);
-        BitmapData d = b.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
-        byte[] px = new byte[d.Stride * h];
-        for (int y = 0; y < h; y++)
-            for (int x = 0; x < w; x++)
-            {
-                double dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry;
-                double r = Math.Sqrt(dx * dx + dy * dy);
-                double a = r >= 1 ? 0 : strength * Math.Pow(1 - r, 1.4);
-                double t = (bayer[(y & 3) * 4 + (x & 3)] + 0.5) / 16.0;
-                int i = y * d.Stride + x * 4;
-                px[i]     = (byte)Math.Floor(ground.B + (glow.B - ground.B) * a + t);
-                px[i + 1] = (byte)Math.Floor(ground.G + (glow.G - ground.G) * a + t);
-                px[i + 2] = (byte)Math.Floor(ground.R + (glow.R - ground.R) * a + t);
-                px[i + 3] = 255;
-            }
-        Marshal.Copy(px, 0, d.Scan0, px.Length);
-        b.UnlockBits(d);
-        return b;
-    }
-}
-'@
-Add-Type -TypeDefinition $cs -ReferencedAssemblies System.Drawing
-
 # --- palette (docs/design-system.md) --------------------------------------
 function C($r, $g, $b, $a = 255) { [System.Drawing.Color]::FromArgb($a, $r, $g, $b) }
-$Night        = C 31 18 24
 $NightInk     = C 243 230 208
 $NightInkSoft = C 184 164 140
 $NightGold    = C 201 161 94
-$Clay         = C 180 83 47
 $Wine         = C 109 31 44
 $Vellum       = C 250 245 234
 
@@ -118,28 +57,6 @@ $g.CompositingQuality = 'HighQuality'
 $g.TextRenderingHint = 'AntiAlias'
 $g.ScaleTransform($S, $S)
 $g.Clear([System.Drawing.Color]::Transparent)
-
-# the sources keep a glow color under alpha 0; premultiply before scaling
-function Open-Image($path) {
-    $src = [System.Drawing.Bitmap]::FromFile((Resolve-Path $path))
-    $rect = [OgpUtil]::Opaque($src, 12)
-    $pm = New-Object System.Drawing.Bitmap $src.Width, $src.Height, ([System.Drawing.Imaging.PixelFormat]::Format32bppPArgb)
-    $pg = [System.Drawing.Graphics]::FromImage($pm)
-    $pg.DrawImage($src, 0, 0, $src.Width, $src.Height)
-    $pg.Dispose()
-    $src.Dispose()
-    return @($pm, $rect)
-}
-
-function Draw-Figure($img, $rect, [float]$cx, [float]$bottom, [float]$height) {
-    $w = [float]($rect.Width * $height / $rect.Height)
-    $dst = New-Object System.Drawing.RectangleF ($cx - $w / 2), ($bottom - $height), $w, $height
-    $attr = New-Object System.Drawing.Imaging.ImageAttributes
-    $attr.SetWrapMode([System.Drawing.Drawing2D.WrapMode]::TileFlipXY)
-    $g.DrawImage($img, [System.Drawing.Rectangle]::Round($dst), $rect.X, $rect.Y, $rect.Width, $rect.Height, 'Pixel', $attr)
-    $attr.Dispose()
-    Write-Host ("figure: x {0:0}-{1:0}, y {2:0}-{3:0}" -f $dst.Left, $dst.Right, $dst.Top, $dst.Bottom)
-}
 
 # text with tracking, centered on cx; y is the top of the line box
 function Draw-Spaced([string]$s, $font, $color, [float]$cx, [float]$y, [float]$track) {
@@ -169,36 +86,21 @@ function Draw-Lozenge([float]$cx, [float]$cy, [float]$hw, [float]$hh, $color) {
     $b.Dispose()
 }
 
-# --- double frame (in the margin) -----------------------------------------
-$pen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(230, $NightGold)), $Hair
-$g.DrawRectangle($pen, 34, 34, ($W - 68), ($H - 68))
-$pen.Color = [System.Drawing.Color]::FromArgb(150, $NightGold)
-$g.DrawRectangle($pen, 42, 42, ($W - 84), ($H - 84))
-$pen.Dispose()
-
-# --- characters -----------------------------------------------------------
-$c = Open-Image (Join-Path $root "work\surfaces_svg\surfaces\$Claudia")
-$a = Open-Image (Join-Path $root "work\surfaces_svg\surfaces\$Anthony")
-$ground = 588
-$ch = 500
-Draw-Figure $a[0] $a[1] 540 $ground ($ch * 0.6)
-Draw-Figure $c[0] $c[1] 290 ($ground + 3) $ch
-$c[0].Dispose(); $a[0].Dispose()
-
 # --- title column ---------------------------------------------------------
-$tx = 945
+$tx = 955
 $fKicker = New-Object System.Drawing.Font 'Yu Mincho Demibold', 26, ([System.Drawing.GraphicsUnit]::Pixel)
 $fTitle  = New-Object System.Drawing.Font 'Yu Mincho Demibold', 66, ([System.Drawing.GraphicsUnit]::Pixel)
 $fLatin  = New-Object System.Drawing.Font 'Palatino Linotype', 25, ([System.Drawing.FontStyle]::Italic), ([System.Drawing.GraphicsUnit]::Pixel)
-$fQuote  = New-Object System.Drawing.Font 'BIZ UDPMincho Medium', 27, ([System.Drawing.GraphicsUnit]::Pixel)
+$fAct    = New-Object System.Drawing.Font 'Yu Mincho Demibold', 34, ([System.Drawing.GraphicsUnit]::Pixel)
+$fQuote  = New-Object System.Drawing.Font 'BIZ UDPMincho Medium', 25, ([System.Drawing.GraphicsUnit]::Pixel)
 $fFoot   = New-Object System.Drawing.Font 'Palatino Linotype', 21, ([System.Drawing.GraphicsUnit]::Pixel)
 
-Draw-Spaced $text['kicker'] $fKicker $NightGold $tx 128 10
-Draw-Spaced $text['title']  $fTitle  $NightInk  $tx 168 8
-Draw-Spaced $text['latin']  $fLatin  $NightGold $tx 268 2
+Draw-Spaced $text['kicker'] $fKicker $NightGold $tx 112 10
+Draw-Spaced $text['title']  $fTitle  $NightInk  $tx 150 8
+Draw-Spaced $text['latin']  $fLatin  $NightGold $tx 248 2
 
 # divider: a hairline fading out to both ends, with the lozenges in the middle
-$dy = [float]325
+$dy = [float]305
 foreach ($side in @(-1, 1)) {
     $x0 = $tx + $side * 28
     $x1 = $tx + $side * 170
@@ -213,8 +115,9 @@ Draw-Lozenge $tx $dy 10 4.6 $NightGold
 Draw-Lozenge ($tx - 20) $dy 4 2.8 $NightGold
 Draw-Lozenge ($tx + 20) $dy 4 2.8 $NightGold
 
-Draw-Spaced $text['quote1'] $fQuote $NightInkSoft $tx 356 1.5
-Draw-Spaced $text['quote2'] $fQuote $NightInkSoft $tx 402 1.5
+Draw-Spaced $text['act']    $fAct   $NightInk     $tx 330 4
+Draw-Spaced $text['quote1'] $fQuote $NightInkSoft $tx 398 1.5
+Draw-Spaced $text['quote2'] $fQuote $NightInkSoft $tx 438 1.5
 
 Draw-Spaced $text['footer'] $fFoot $NightInkSoft $tx 506 1
 
@@ -245,17 +148,15 @@ if ($Guide) {
     $gp.Dispose()
 }
 
-foreach ($f in @($fKicker, $fTitle, $fLatin, $fQuote, $fFoot, $fSeal)) { $f.Dispose() }
+foreach ($f in @($fKicker, $fTitle, $fLatin, $fAct, $fQuote, $fFoot, $fSeal)) { $f.Dispose() }
 $g.Dispose()
 
-# --- scale down over the ground and save as an opaque 24bit PNG ---------------------------
-# the glow is computed at the output size and dithered there; the drawing is
-# laid over it, so the ground pixels keep their dithered values
+# --- scale down over the stage and save as an opaque 24bit PNG -------------
 $outBmp = New-Object System.Drawing.Bitmap $W, $H, ([System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
 $og = [System.Drawing.Graphics]::FromImage($outBmp)
-$ground = [OgpUtil]::Glow($W, $H, $Night, $Clay, 400, 380, 500, 360, 0.16)
-$og.DrawImageUnscaled($ground, 0, 0)
-$ground.Dispose()
+$stage = [System.Drawing.Bitmap]::FromFile((Join-Path $root 'work\stage\ogp.png'))
+$og.DrawImage($stage, 0, 0, $W, $H)
+$stage.Dispose()
 $og.InterpolationMode = 'HighQualityBicubic'
 $og.PixelOffsetMode = 'HighQuality'
 $og.CompositingQuality = 'HighQuality'

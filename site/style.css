@@ -1,0 +1,286 @@
+/* 紹介ページ（index.html、wardrobe/、claude-code/）の共通のスタイル。決まりは docs/design-system.md */
+:root {
+  --paper: #FAF5EA; --paper-deep: #F0E4CE; --edge: #E3D2B3;
+  --ink: #3A2419; --ink-soft: #6B4E3D; --ink-faint: #8A7560;
+  --accent: #B4532F; --accent-ink: #8C3B1F; --on-accent: #FAF5EA;
+  --rule: #B98D4A; --select: #E7D3A8; --seal: #6D1F2C;
+  --butler-paper: #EEF2FA; --butler-ink: #22263A; --butler-line: #A9B1C4;
+  --butler-accent: #3456A8; --brooch: #1E7479;
+  --font-voice: "BIZ UDPMincho", "BIZ UD明朝 Medium", serif;
+  --font-title: "Shippori Mincho B1", "Yu Mincho", serif;
+  --font-latin: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+  --font-ledger: "BIZ UDPGothic", "BIZ UDPゴシック", sans-serif;
+  --radius-paper: 14px; --radius-card: 10px; --radius-part: 4px;
+  --shadow: 0 1px 2px rgba(58,36,25,.12), 0 8px 24px rgba(58,36,25,.10);
+  --stage: #F0E4CE;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1F1218; --paper-deep: #2E1A22; --edge: #4A2E36;
+    --ink: #F3E6D0; --ink-soft: #B8A48C; --ink-faint: #8C7A6A;
+    --accent: #C9A15E; --accent-ink: #D98A63; --on-accent: #1F1218;
+    --rule: #C9A15E; --select: #4A2E36; --seal: #D98B97;
+    --butler-paper: #262A3B; --butler-ink: #EEF2FA; --butler-line: #A9B1C4;
+    --butler-accent: #A7B9EC; --brooch: #4FB3B8;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    --stage: #2E1A22;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #1F1218; --paper-deep: #2E1A22; --edge: #4A2E36;
+  --ink: #F3E6D0; --ink-soft: #B8A48C; --ink-faint: #8C7A6A;
+  --accent: #C9A15E; --accent-ink: #D98A63; --on-accent: #1F1218;
+  --rule: #C9A15E; --select: #4A2E36; --seal: #D98B97;
+  --butler-paper: #262A3B; --butler-ink: #EEF2FA; --butler-line: #A9B1C4;
+  --butler-accent: #A7B9EC; --brooch: #4FB3B8;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  --stage: #2E1A22;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: linear-gradient(to bottom, var(--paper), var(--paper-deep)) fixed;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-voice);
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: .02em;
+  /* 言葉の途中で折り返さず、文節で折り返す。最後の行に 1、2 文字だけ残るのも避ける（どちらも、対応していないブラウザでは文字ごとの折り返しに戻る） */
+  line-break: strict;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, .lead, figcaption, .caption, footer { text-wrap: balance; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent-ink); }
+a:hover { text-decoration-thickness: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.latin { font-family: var(--font-latin); font-style: italic; font-weight: 500; letter-spacing: .06em; }
+.note { color: var(--ink-soft); font-size: 15px; }
+
+/* ---- paper: the invitation card (double frame + corner diamonds) ---- */
+.paper {
+  position: relative;
+  background: var(--paper);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-paper);
+  box-shadow: var(--shadow);
+}
+.paper::before {
+  content: ""; position: absolute; inset: 6px;
+  border: 1px solid var(--rule); opacity: .8;
+  border-radius: 9px; pointer-events: none;
+}
+.corner { position: absolute; width: 5px; height: 5px; background: var(--rule); transform: rotate(45deg); }
+.corner.tl { top: 4px; left: 4px; } .corner.tr { top: 4px; right: 4px; }
+.corner.bl { bottom: 4px; left: 4px; } .corner.br { bottom: 4px; right: 4px; }
+
+/* ---- divider: gold rule fading at both ends, diamonds in the middle ---- */
+.divider { display: flex; align-items: center; justify-content: center; gap: 11px; margin: 16px auto 24px; max-width: 360px; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; }
+.divider::before { background: linear-gradient(to right, transparent, var(--rule)); }
+.divider::after { background: linear-gradient(to left, transparent, var(--rule)); }
+.divider i { display: block; background: var(--rule); transform: rotate(45deg); }
+.divider i.s { width: 4px; height: 4px; }
+.divider i.l { width: 7px; height: 7px; }
+
+h1, h2, h3 { font-family: var(--font-title); font-weight: 800; line-height: 1.4; letter-spacing: .12em; margin: 0; }
+h2 { font-size: 32px; text-align: center; }
+h2 + .latin { display: block; text-align: center; color: var(--ink-soft); font-size: 18px; margin-top: 4px; }
+h3 { font-size: 24px; font-weight: 600; }
+h3::before { content: "◆"; color: var(--rule); font-size: .6em; vertical-align: .25em; margin-right: .5em; }
+
+section { padding: 64px 0 16px; }
+.lead { max-width: 36em; margin: 0 auto; text-align: center; }
+
+/* ---- hero: the opened stage, always in the soiree colors (images: work/stage/make-stage.py) ---- */
+.hero {
+  --ink: #F3E6D0; --ink-soft: #B8A48C; --accent: #C9A15E; --accent-ink: #D98A63; --on-accent: #1F1218;
+  --rule: #C9A15E; --edge: #4A2E36; --paper-deep: #2E1A22;
+  position: relative; margin-top: 32px; background: #1F1218; color: var(--ink);
+  border-radius: var(--radius-paper); box-shadow: var(--shadow); overflow: hidden;
+}
+.hero picture img { width: 100%; }
+.hero-text { position: absolute; left: 76px; top: 52px; width: 352px; }
+.kicker { font-family: var(--font-title); font-weight: 600; letter-spacing: .4em; color: var(--rule); font-size: 18px; }
+.hero h1 { font-size: 44px; letter-spacing: .12em; margin: 0; }
+.hero .latin { font-size: 20px; line-height: 1.4; color: var(--rule); }
+.hero .divider { margin: 12px 0; max-width: 300px; }
+.hero .act { font-family: var(--font-title); font-weight: 600; font-size: 24px; line-height: 1.4; letter-spacing: .08em; margin: 0 0 8px; }
+.hero blockquote { margin: 0 0 20px; font-size: 16px; color: var(--ink-soft); }
+.hero .btn { padding: 10px 16px; }
+.hero .btn.primary:hover { background: #D98A63; border-color: #D98A63; }
+.hero .meta { margin-top: 12px; }
+
+/* ---- programme: the table of contents under the stage ---- */
+.programme { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin: 24px 0 0; padding: 0; list-style: none; font-size: 15px; }
+.programme a { text-decoration: none; }
+.programme a:hover { text-decoration: underline; }
+
+.programme [aria-current] { color: var(--ink-soft); }
+nav.top { margin-top: 24px; }
+nav.bottom { margin-top: 64px; }
+nav.bottom .divider { margin-bottom: 0; }
+.opening { margin-top: 48px; font-size: 18px; }
+.more { text-align: center; margin: 32px 0 0; }
+.more + .note { margin-top: 16px; }
+.lead.more { margin: 32px auto 0; }
+
+/* ---- detail pages ---- */
+.page-title { padding-top: 48px; text-align: center; }
+.page-title h1 { font-size: 32px; }
+.page-title .latin { color: var(--ink-soft); font-size: 18px; }
+section.first { padding-top: 0; }
+
+/* ---- the points of the Claude Code support on the front page ---- */
+.points { list-style: none; margin: 0; padding: 0; }
+.points li { padding: 12px 0; border-bottom: 1px solid var(--edge); font-size: 15px; color: var(--ink-soft); }
+.points li:last-child { border-bottom: 0; }
+.points b { display: block; font-family: var(--font-title); font-weight: 600; font-size: 18px; letter-spacing: .06em; color: var(--ink); }
+
+/* ---- wardrobe page: portraits, trays, small articles, the calendar ---- */
+.stage.bits { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+.stage.season { grid-template-columns: 1fr 1fr; align-items: end; }
+.season img { margin: 0 auto; }
+.portraits { grid-template-columns: 1fr 1fr; align-items: end; }
+.portraits figure, .trays figure, .bits figure, .cols figure, .solo figure { margin: 0; text-align: center; min-width: 0; }
+.portraits img { margin: 0 auto; }
+.portraits figcaption, .trays figcaption, .bits figcaption, .cols figcaption { margin-top: 8px; font-size: 13px; color: var(--ink-soft); }
+.stage.trays { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 12px; }
+.trays img, .bits img, .cols figure img, .solo img { margin: 0 auto; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-block; padding: 10px 20px; border-radius: var(--radius-part);
+  font-family: var(--font-voice); font-size: 16px; text-decoration: none; letter-spacing: .06em;
+}
+.btn.primary { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
+.btn.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+.btn.sub { border: 1px solid var(--edge); color: var(--ink); }
+.btn.sub:hover { background: var(--paper-deep); }
+.meta { font-family: var(--font-ledger); font-size: 13px; color: var(--ink-soft); letter-spacing: .04em; }
+
+/* ---- characters ---- */
+.chars { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+.card { position: relative; background: var(--paper); border-radius: var(--radius-card); box-shadow: var(--shadow); padding: 28px; }
+.card::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--rule); opacity: .6; border-radius: 6px; pointer-events: none; }
+.card.butler { background: var(--butler-paper); color: var(--butler-ink); }
+.card.butler::before { border-color: var(--butler-line); opacity: 1; }
+.card.butler .brooch { position: absolute; right: 4px; bottom: 4px; width: 5px; height: 5px; background: var(--brooch); transform: rotate(45deg); }
+.card.butler h3::before { color: var(--butler-line); }
+.card.butler .latin, .card.butler .note { color: inherit; opacity: .85; }
+.card .who { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; }
+.card .who img { width: 88px; border-radius: 50%; background: var(--paper-deep); }
+.card.butler .who img { background: var(--butler-paper); border: 1px solid var(--butler-line); }
+.card .who .latin { display: block; font-size: 15px; color: var(--ink-soft); }
+.card p { margin: 0 0 12px; }
+.faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; margin-top: 16px; }
+.faces figure { margin: 0; text-align: center; font-size: 13px; color: var(--ink-soft); }
+.faces img { width: 100%; border-radius: var(--radius-part); background: var(--paper-deep); }
+.card.butler .faces img { background: var(--butler-paper); border: 1px solid var(--butler-line); }
+.card.butler .faces figure { color: inherit; }
+.faces + .note { margin: 12px 0 0; }
+
+/* ---- wardrobe: dressed-up pairs, and the ones kept behind a mosaic ---- */
+.looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 32px 0 24px; }
+.looks figure, .secrets figure { margin: 0; text-align: center; min-width: 0; }
+.looks figure { background: var(--stage); border-radius: var(--radius-card); padding: 16px 16px 12px; }
+.looks img { margin: 0 auto; }
+.looks figcaption { margin-top: 8px; font-size: 15px; color: var(--ink-soft); }
+.stage .small { margin: 0 auto; }
+.feature.chibi { grid-template-columns: 1.2fr 1fr; }
+.stage.secrets { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 12px; }
+.secrets img { width: 100%; background: var(--paper); border-radius: var(--radius-part); }
+.secrets figcaption { margin-top: 4px; font-size: 13px; color: var(--ink-soft); }
+
+/* ---- features: real balloons captured in SSP ---- */
+.feature { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; align-items: center; margin-top: 48px; }
+.feature.flip { grid-template-columns: 1.2fr 1fr; }
+.feature.flip .text { order: 2; }
+.feature .text p { margin: 12px 0 0; }
+.feature .text ul { margin: 12px 0 0; padding-left: 1.2em; }
+.stage {
+  background: var(--stage); border-radius: var(--radius-card); padding: 16px;
+  display: grid; gap: 8px;
+}
+.talk { display: flex; align-items: center; gap: 8px; }
+.talk .b { flex: 1 1 auto; min-width: 0; max-width: 400px; }
+.talk .f { flex: 0 0 72px; width: 72px; border-radius: 50%; background: var(--paper); }
+.talk.anthony .f { background: #EEF2FA; }
+.stage.cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 16px 24px; }
+.stage.cols.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+.feature > *, .stage > *, .chars > * { min-width: 0; }
+.feature.wide { grid-template-columns: 1fr; gap: 20px; }
+.feature.wide .text { max-width: 40em; }
+.caption { font-size: 13px; color: var(--ink-soft); text-align: center; margin-top: 8px; }
+
+.promise { max-width: 720px; margin: 64px auto 0; }
+.promise h3 { font-size: 18px; }
+.promise p, .promise ul { margin: 8px 0 0; font-size: 15px; }
+.promise code { font-family: var(--font-ledger); background: var(--paper-deep); padding: 1px 6px; border-radius: var(--radius-part); font-size: .9em; }
+.promise ul { padding-left: 1.2em; }
+
+/* ---- atelier: figures drawn in ink, so the mount stays light in the soiree colors too ---- */
+.stage.sketch { background: #F0E4CE; gap: 16px 12px; }
+.sketch figure { margin: 0; text-align: center; min-width: 0; }
+.sketch img { margin: 0 auto; }
+.sketch figcaption { margin-top: 8px; font-size: 13px; color: #6B4E3D; }
+.sketch.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sketch.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+/* ---- small list of other things ---- */
+.others { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 32px; }
+.others .card { padding: 20px 24px; }
+.others h4 { font-family: var(--font-title); font-weight: 600; font-size: 18px; letter-spacing: .08em; margin: 0 0 4px; }
+.others p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+
+.note code, .text code { font-family: var(--font-ledger); background: var(--paper-deep); padding: 1px 6px; border-radius: var(--radius-part); font-size: .9em; }
+
+/* ---- afterword, signed with the seal (the one off-balance spot: bottom right) ---- */
+.letter { max-width: 720px; margin: 32px auto 0; padding: 40px 48px 56px; }
+.letter p { margin: 0 0 16px; }
+.sign { text-align: right; font-family: var(--font-latin); font-style: italic; font-size: 22px; color: var(--ink-soft); padding-right: 64px; margin-top: 8px; }
+.seal {
+  position: absolute; right: 32px; bottom: 28px; width: 44px; height: 44px;
+  background: var(--seal); color: var(--paper);
+  border-radius: 48% 52% 50% 47% / 51% 47% 53% 49%;
+  display: grid; place-items: center;
+  font-family: var(--font-latin); font-style: italic; font-size: 24px; line-height: 1;
+  box-shadow: inset 0 0 0 3px rgba(0,0,0,.12);
+}
+.credits { font-size: 15px; margin-top: 24px; }
+.credits.roll { max-width: 36em; margin: 24px auto 0; }
+.credits dt { font-weight: bold; color: var(--ink-soft); }
+.credits dd { margin: 0 0 8px; }
+
+footer { text-align: center; padding: 48px 16px 64px; font-size: 13px; color: var(--ink-soft); font-family: var(--font-ledger); }
+
+/* below the full width the text no longer fits on the stage, so it goes under it */
+@media (max-width: 1071px) {
+  .hero-text { position: static; width: auto; padding: 24px 20px 32px; text-align: center; }
+  .hero .divider { margin: 12px auto; }
+  .hero .buttons { justify-content: center; }
+}
+@media (max-width: 760px) {
+  .paper::before, .card::before { display: none; }
+  .corner { display: none; }
+  .hero h1 { font-size: 32px; }
+  h2, .page-title h1 { font-size: 24px; }
+  .chars { grid-template-columns: 1fr; }
+  .looks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .looks.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .looks figure { padding: 8px; }
+  .looks figcaption { font-size: 13px; }
+  .sketch.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stage.trays, .stage.secrets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature, .feature.flip, .feature.chibi { grid-template-columns: 1fr; gap: 16px; }
+  .feature.flip .text { order: 0; }
+  .stage.cols, .stage.cols.three { grid-template-columns: minmax(0, 1fr); }
+  .talk .f { flex-basis: 52px; width: 52px; }
+  .letter { padding: 28px 20px 72px; }
+}

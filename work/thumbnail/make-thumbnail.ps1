@@ -3,11 +3,11 @@
     Draws the ghost thumbnail (thumbnail.png, 560 x 315 by default) in the "soiree"
     style of docs/design-system.md.
 .DESCRIPTION
-    Night ground with a faint clay glow behind the two characters, a double gold
-    hairline frame, the title column on the right with a lozenge divider, and a
-    small wax seal in the bottom right corner.
-    The characters come from work/surfaces_svg/surfaces/ (1024 x 1536). Claudia stands 350px
-    tall and Anthony at 0.6 of her height, as in the shell.
+    The opened stage of the second act: the curtain, the two characters and the row of
+    costumes behind them come from work/stage/thumbnail.png (drawn by
+    work/stage/make-stage.py; run it first after changing the characters). This script
+    lays the title column on the right with a lozenge divider, and a small wax seal in
+    the bottom right corner. The curtain takes the place of the double gold frame.
     The Japanese text is kept in text.txt (UTF-8) so that this script stays ASCII.
     The layout is written in a 720 x 405 design space and scaled to -Width. It is
     drawn at twice the output size and scaled down, which keeps the edges smooth;
@@ -19,9 +19,7 @@
 param(
     [string]$Out = '',
     # output width; the height follows the 16:9 design space
-    [int]$Width = 560,
-    [string]$Claudia = 'surface05.png',
-    [string]$Anthony = 'surface10.png'
+    [int]$Width = 560
 )
 
 $ErrorActionPreference = 'Stop'
@@ -30,43 +28,12 @@ $root = (Resolve-Path (Join-Path $here '..\..')).Path
 if (-not $Out) { $Out = Join-Path $root 'thumbnail.png' }
 Add-Type -AssemblyName System.Drawing
 
-$cs = @'
-using System;
-using System.Drawing;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
-
-public static class ThumbUtil
-{
-    // bounds of the pixels whose alpha is above the threshold
-    public static Rectangle Opaque(Bitmap b, int threshold)
-    {
-        Rectangle r = new Rectangle(0, 0, b.Width, b.Height);
-        BitmapData d = b.LockBits(r, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-        byte[] px = new byte[d.Stride * d.Height];
-        Marshal.Copy(d.Scan0, px, 0, px.Length);
-        b.UnlockBits(d);
-        int x0 = b.Width, y0 = b.Height, x1 = -1, y1 = -1;
-        for (int y = 0; y < b.Height; y++)
-            for (int x = 0; x < b.Width; x++)
-                if (px[y * d.Stride + x * 4 + 3] > threshold)
-                {
-                    if (x < x0) x0 = x; if (x > x1) x1 = x;
-                    if (y < y0) y0 = y; if (y > y1) y1 = y;
-                }
-        return Rectangle.FromLTRB(x0, y0, x1 + 1, y1 + 1);
-    }
-}
-'@
-Add-Type -TypeDefinition $cs -ReferencedAssemblies System.Drawing
-
 # --- palette (docs/design-system.md) --------------------------------------
 function C($r, $g, $b, $a = 255) { [System.Drawing.Color]::FromArgb($a, $r, $g, $b) }
 $Night        = C 31 18 24
 $NightInk     = C 243 230 208
 $NightInkSoft = C 184 164 140
 $NightGold    = C 201 161 94
-$Clay         = C 180 83 47
 $Wine         = C 109 31 44
 $Vellum       = C 250 245 234
 
@@ -94,27 +61,10 @@ $g.TextRenderingHint = 'AntiAlias'
 $g.ScaleTransform($S, $S)
 $g.Clear($Night)
 
-# the sources keep a glow color under alpha 0; premultiply before scaling
-function Open-Image($path) {
-    $src = [System.Drawing.Bitmap]::FromFile((Resolve-Path $path))
-    $rect = [ThumbUtil]::Opaque($src, 12)
-    $pm = New-Object System.Drawing.Bitmap $src.Width, $src.Height, ([System.Drawing.Imaging.PixelFormat]::Format32bppPArgb)
-    $pg = [System.Drawing.Graphics]::FromImage($pm)
-    $pg.DrawImage($src, 0, 0, $src.Width, $src.Height)
-    $pg.Dispose()
-    $src.Dispose()
-    return @($pm, $rect)
-}
-
-function Draw-Figure($img, $rect, [float]$cx, [float]$bottom, [float]$height) {
-    $w = [float]($rect.Width * $height / $rect.Height)
-    $dst = New-Object System.Drawing.RectangleF ($cx - $w / 2), ($bottom - $height), $w, $height
-    $srcR = New-Object System.Drawing.RectangleF $rect.X, $rect.Y, $rect.Width, $rect.Height
-    $attr = New-Object System.Drawing.Imaging.ImageAttributes
-    $attr.SetWrapMode([System.Drawing.Drawing2D.WrapMode]::TileFlipXY)
-    $g.DrawImage($img, [System.Drawing.Rectangle]::Round($dst), $srcR.X, $srcR.Y, $srcR.Width, $srcR.Height, 'Pixel', $attr)
-    $attr.Dispose()
-}
+# --- stage ----------------------------------------------------------------
+$stage = [System.Drawing.Bitmap]::FromFile((Join-Path $root 'work\stage\thumbnail.png'))
+$g.DrawImage($stage, 0, 0, $W, $H)
+$stage.Dispose()
 
 # text with tracking, centered on cx; y is the top of the line box
 function Draw-Spaced([string]$s, $font, $color, [float]$cx, [float]$y, [float]$track) {
@@ -143,47 +93,21 @@ function Draw-Lozenge([float]$cx, [float]$cy, [float]$hw, [float]$hh, $color) {
     $b.Dispose()
 }
 
-# --- glow behind the characters -------------------------------------------
-$glow = New-Object System.Drawing.Drawing2D.GraphicsPath
-$glow.AddEllipse(-40, 10, 500, 420)
-$pgb = New-Object System.Drawing.Drawing2D.PathGradientBrush $glow
-$pgb.CenterPoint = New-Object System.Drawing.PointF 210, 235
-$pgb.CenterColor = [System.Drawing.Color]::FromArgb(34, $Clay)
-$pgb.SurroundColors = [System.Drawing.Color[]]@([System.Drawing.Color]::FromArgb(0, $Clay))
-$g.FillPath($pgb, $glow)
-$pgb.Dispose(); $glow.Dispose()
-
-# --- double frame ---------------------------------------------------------
-# outer rule 9px and inner rule 12px from the edge of the output
-$pen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(230, $NightGold)), $Hair
-$g.DrawRectangle($pen, (Px 9), (Px 9), ((Px ($OW - 10)) - (Px 9)), ((Px ($OH - 10)) - (Px 9)))
-$pen.Color = [System.Drawing.Color]::FromArgb(150, $NightGold)
-$g.DrawRectangle($pen, (Px 12), (Px 12), ((Px ($OW - 13)) - (Px 12)), ((Px ($OH - 13)) - (Px 12)))
-$pen.Dispose()
-
-# --- characters -----------------------------------------------------------
-$c = Open-Image (Join-Path $root "work\surfaces_svg\surfaces\$Claudia")
-$a = Open-Image (Join-Path $root "work\surfaces_svg\surfaces\$Anthony")
-$ground = 380
-$ch = 350
-Draw-Figure $a[0] $a[1] 330 $ground ($ch * 0.6)
-Draw-Figure $c[0] $c[1] 158 ($ground + 2) $ch
-$c[0].Dispose(); $a[0].Dispose()
-
 # --- title column ---------------------------------------------------------
-$tx = 566
+$tx = 550
 $fKicker = New-Object System.Drawing.Font 'Yu Mincho Demibold', 16, ([System.Drawing.GraphicsUnit]::Pixel)
 $fTitle  = New-Object System.Drawing.Font 'Yu Mincho Demibold', 36, ([System.Drawing.GraphicsUnit]::Pixel)
 $fLatin  = New-Object System.Drawing.Font 'Palatino Linotype', 15, ([System.Drawing.FontStyle]::Italic), ([System.Drawing.GraphicsUnit]::Pixel)
+$fAct    = New-Object System.Drawing.Font 'Yu Mincho Demibold', 20, ([System.Drawing.GraphicsUnit]::Pixel)
 $fQuote  = New-Object System.Drawing.Font 'BIZ UDMincho Medium', 16, ([System.Drawing.GraphicsUnit]::Pixel)
 $fFoot   = New-Object System.Drawing.Font 'Palatino Linotype', 13, ([System.Drawing.GraphicsUnit]::Pixel)
 
-Draw-Spaced $text['kicker'] $fKicker $NightGold $tx 104 6
-Draw-Spaced $text['title']  $fTitle  $NightInk  $tx 128 4
-Draw-Spaced $text['latin']  $fLatin  $NightGold $tx 182 1
+Draw-Spaced $text['kicker'] $fKicker $NightGold $tx 88 6
+Draw-Spaced $text['title']  $fTitle  $NightInk  $tx 112 4
+Draw-Spaced $text['latin']  $fLatin  $NightGold $tx 166 1
 
 # divider: a hairline fading out to both ends, with the lozenges in the middle
-$dy = Px ([int][Math]::Floor(219 * $OW / $W))
+$dy = Px ([int][Math]::Floor(203 * $OW / $W))
 foreach ($side in @(-1, 1)) {
     $x0 = $tx + $side * 16
     $x1 = $tx + $side * 96
@@ -198,13 +122,14 @@ Draw-Lozenge $tx $dy 5.5 2.6 $NightGold
 Draw-Lozenge ($tx - 11) $dy 2.2 1.6 $NightGold
 Draw-Lozenge ($tx + 11) $dy 2.2 1.6 $NightGold
 
-Draw-Spaced $text['quote1'] $fQuote $NightInkSoft $tx 240 1
-Draw-Spaced $text['quote2'] $fQuote $NightInkSoft $tx 268 1
+Draw-Spaced $text['act']    $fAct   $NightInk     $tx 220 2
+Draw-Spaced $text['quote1'] $fQuote $NightInkSoft $tx 262 1
+Draw-Spaced $text['quote2'] $fQuote $NightInkSoft $tx 288 1
 
 Draw-Spaced $text['footer'] $fFoot $NightInkSoft $tx 354 0.5
 
 # --- wax seal, the one broken symmetry (bottom right) ----------------------
-$sx = 676; $sy = 361; $sr = 15
+$sx = 662; $sy = 361; $sr = 15
 $seal = New-Object System.Drawing.Drawing2D.GraphicsPath
 $n = 36
 $pts = New-Object 'System.Drawing.PointF[]' $n
@@ -224,7 +149,7 @@ $fSeal = New-Object System.Drawing.Font 'Palatino Linotype', 15, ([System.Drawin
 Draw-Spaced 'C' $fSeal ([System.Drawing.Color]::FromArgb(220, $Vellum)) ($sx + 0.5) ($sy - 9.5) 0
 $seal.Dispose()
 
-foreach ($f in @($fKicker, $fTitle, $fLatin, $fQuote, $fFoot, $fSeal)) { $f.Dispose() }
+foreach ($f in @($fKicker, $fTitle, $fLatin, $fAct, $fQuote, $fFoot, $fSeal)) { $f.Dispose() }
 $g.Dispose()
 
 # --- scale down and save as an opaque 24bit PNG ---------------------------

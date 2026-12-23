@@ -2,10 +2,10 @@
 
 python work/site/make-portraits.py
 
-- site/img/s0、s5、s10.png: 全身（シェルと同じ大きさで、余白を切り落とす）
+- site/img/s0.png: 全身（シェルと同じ大きさで、余白を切り落とす）
 - site/img/f<番号>.png: 顔のまわり。表情が見えるように、もとの大きい絵から寄って切り抜く。
   クローディアは 140px、アンソニーは 120px 四方
-大きさが変わったら、index.html の width と height も合わせる。
+大きさが変わったら、index.html と wardrobe/index.html の width と height も合わせる。
 """
 import os
 import sys
@@ -27,7 +27,7 @@ def save(im, name):
     print(name, im.size)
 
 
-for n in (0, 5, 10):
+for n in (0,):
     im = Image.fromarray(b.load(n), 'RGBA')
     save(im.crop(im.getchannel('A').getbbox()), f's{n}')
 for n in (*range(10), 25, 26, 27, 10, 11, 12):
