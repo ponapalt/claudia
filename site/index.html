@@ -150,6 +150,16 @@ section { padding: 64px 0 16px; }
 .card.butler .faces figure { color: inherit; }
 .faces + .note { margin: 12px 0 0; }
 
+/* ---- wardrobe: dressed-up pairs, and the ones kept behind a mosaic ---- */
+.looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 32px 0 24px; }
+.looks figure, .secrets figure { margin: 0; text-align: center; min-width: 0; }
+.looks figure { background: var(--stage); border-radius: var(--radius-card); padding: 16px 16px 12px; }
+.looks img { margin: 0 auto; }
+.looks figcaption { margin-top: 8px; font-size: 15px; color: var(--ink-soft); }
+.stage.secrets { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 12px; }
+.secrets img { width: 100%; background: var(--paper); border-radius: var(--radius-part); }
+.secrets figcaption { margin-top: 4px; font-size: 13px; color: var(--ink-soft); }
+
 /* ---- features: real balloons captured in SSP ---- */
 .feature { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; align-items: center; margin-top: 48px; }
 .feature.flip .text { order: 2; }
@@ -214,6 +224,10 @@ footer { text-align: center; padding: 48px 16px 64px; font-size: 13px; color: va
   .hero h1 { font-size: 32px; }
   h2 { font-size: 24px; }
   .chars { grid-template-columns: 1fr; }
+  .looks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .looks figure { padding: 8px; }
+  .looks figcaption { font-size: 13px; }
+  .stage.secrets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feature, .feature.flip { grid-template-columns: 1fr; gap: 16px; }
   .feature.flip .text { order: 0; }
   .stage.cols { grid-template-columns: minmax(0, 1fr); }
@@ -303,6 +317,42 @@ footer { text-align: center; padding: 48px 16px 64px; font-size: 13px; color: va
           <figure><img src="img/f11.png" width="120" height="120" alt="刮目"><figcaption>刮目</figcaption></figure>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- ============ wardrobe (images: work/site/make-wardrobe.py) ============ -->
+  <section>
+    <h2>衣装部屋</h2>
+    <span class="latin">La garde-robe</span>
+    <div class="divider"><i class="s"></i><i class="l"></i><i class="s"></i></div>
+    <p class="lead">公爵家の令嬢が、着たきりで過ごすとでもお思い？<br>
+      衣装 6 着に扇 8 種、執事服 8 着にお盆の品が 16 種。<br>髪飾りと白薔薇も合わせれば、装いは 7 万通りを超えますのよ。</p>
+    <div class="looks">
+      <figure><img src="img/w-dress.png" width="440" height="490" alt="「ドレス」のクローディアと、白衣のアンソニー" loading="lazy"><figcaption>ドレスと白衣</figcaption></figure>
+      <figure><img src="img/w-gerbera.png" width="440" height="490" alt="白いブラウスに黒紫のコルセットの「ガーベラ」を着たクローディアと、白燕尾のアンソニー" loading="lazy"><figcaption>ガーベラと白燕尾</figcaption></figure>
+      <figure><img src="img/w-furisode.png" width="440" height="490" alt="赤い振袖に和扇のクローディアと、羽織袴で鏡餅を運ぶアンソニー" loading="lazy"><figcaption>振袖と羽織袴</figcaption></figure>
+      <figure><img src="img/w-maid.png" width="440" height="490" alt="丈の長いメイド服にホワイトブリムのクローディアと、いつもの燕尾服のアンソニー" loading="lazy"><figcaption>メイド服と燕尾服</figcaption></figure>
+      <figure><img src="img/w-witch.png" width="440" height="490" alt="魔女の服と帽子のクローディアと、シーツをかぶってかぼちゃを運ぶアンソニー" loading="lazy"><figcaption>魔女とおばけ</figcaption></figure>
+      <figure><img src="img/w-santa.png" width="440" height="490" alt="サンタの服と帽子で高笑いするクローディアと、トナカイの着ぐるみのアンソニー" loading="lazy"><figcaption>サンタとトナカイ</figcaption></figure>
+    </div>
+    <p class="lead note">右クリックのメニューの「着せ替え」からお選びなさい。<br>「振袖着て」のように話しかけても、着替えて差し上げますわ。<br>ハロウィンとクリスマス、三が日には、二人で自分から着替えますわ。<br>着せ替えは、シェル「Premiere」でお楽しみいただけますの。</p>
+
+    <div class="feature">
+      <div class="text">
+        <h3>お見せできないもの</h3>
+        <p>……衣装部屋の奥には、公爵家の品位にかかわる品もありますの。ここでは伏せておきますわ。中身は、お迎えくださった方だけのお楽しみでしてよ。</p>
+        <p class="note">アンソニーの顔は隠していませんの。何を着ても、何を載せても、あの顔ですもの。<br>最後の一皿だけは、はじめからモザイク付きですわ。……何か問題でも？</p>
+      </div>
+      <div class="stage secrets">
+        <figure><img src="img/x1.png" width="210" height="210" alt="モザイクで伏せた服を着て、いつもの半目のアンソニー" loading="lazy"><figcaption>水辺の装い</figcaption></figure>
+        <figure><img src="img/x2.png" width="180" height="180" alt="モザイクで伏せた物で口元を隠すクローディア" loading="lazy"><figcaption>ツッコミ用</figcaption></figure>
+        <figure><img src="img/x3.png" width="210" height="210" alt="モザイクで伏せた服を着て、いつもの半目のアンソニー" loading="lazy"><figcaption>下剋上</figcaption></figure>
+        <figure><img src="img/x4.png" width="180" height="180" alt="モザイクで伏せた物を掲げて高笑いするクローディア" loading="lazy"><figcaption>焼きたて</figcaption></figure>
+        <figure><img src="img/x5.png" width="210" height="210" alt="モザイクで伏せた物をお盆に載せ、目を見開くアンソニー" loading="lazy"><figcaption>発射準備よし</figcaption></figure>
+        <figure><img src="img/x6.png" width="180" height="180" alt="モザイクで伏せた物を手に驚くクローディア" loading="lazy"><figcaption>海の幸</figcaption></figure>
+        <figure><img src="img/x7.png" width="210" height="210" alt="モザイクで伏せた物をお盆に載せたアンソニー" loading="lazy"><figcaption>空飛ぶ何か</figcaption></figure>
+        <figure><img src="img/x8.png" width="210" height="210" alt="はじめからモザイクの付いた、紫色の料理をお盆に載せ、目を見開くアンソニー" loading="lazy"><figcaption>わたくしの手料理</figcaption></figure>
+      </div>
     </div>
   </section>
 

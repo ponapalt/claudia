@@ -383,6 +383,6 @@ function Get-PaletteColor([string]$Name, [int]$Alpha = 255) {
 
 - キャラクターとサーフェス、トークの書き方: `GHOST.md`
 - バルーンの画像を作るスクリプト: `work/balloon/make-balloon.ps1`（プレビューは `work/balloon/preview.ps1`）
-- メニューの画像: `work/menu/make-menu.ps1`、アイコン: `work/icon/make-icon.ps1`（両方のアイコン）、サムネイル: `work/thumbnail/make-thumbnail.ps1`、シェルのサムネイル: `work/thumbnail/make-shell-thumbnails.ps1`、AI グラフの背景: `work/aigraph/make-aigraph.ps1`、OGP: `work/ogp/make-ogp.ps1`、紹介ページの立ち絵と顔: `work/site/make-portraits.py`
+- メニューの画像: `work/menu/make-menu.ps1`、アイコン: `work/icon/make-icon.ps1`（両方のアイコン）、サムネイル: `work/thumbnail/make-thumbnail.ps1`、シェルのサムネイル: `work/thumbnail/make-shell-thumbnails.ps1`、AI グラフの背景: `work/aigraph/make-aigraph.ps1`、OGP: `work/ogp/make-ogp.ps1`、紹介ページの立ち絵と顔: `work/site/make-portraits.py`、紹介ページの衣装部屋: `work/site/make-wardrobe.py`
 - シェルの画像を直す手順: `docs/agents/workflows/edit-shell-image.md`
 - バルーンで確かめる: `docs/agents/workflows/try-in-ssp.md`
