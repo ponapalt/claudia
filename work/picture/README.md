@@ -1,7 +1,7 @@
 # 画材帳
 
 クローディアとアンソニーの一枚絵を描く道具。立ち絵と同じ部品（`work/surfaces_svg/`）で、場面、吹き出し、効果、動く絵まで描ける。
-Python に numpy、opencv-python、Pillow と、Chrome か Edge が要る。
+Python に numpy、opencv-python、Pillow、fonttools と、Chrome か Edge が要る。
 
 | 道具 | 向いているもの |
 |---|---|
@@ -40,6 +40,11 @@ Python に numpy、opencv-python、Pillow と、Chrome か Edge が要る。
 - `"figure": "anthony"`: `height`、`face`（10、11、19）、`outfit`、`tray`（`null` で手ぶら）、`monocle`。
 - `"prop": "bonsai"`: お盆の品か扇だけ。`height`。
 - `"text": "一行\n二行"`: `size`、`color`、`font`、`vertical`（縦書き）、`outline`（縁の色）、`spacing`、`align`。
+- `"wordart": "祝！\n開店"`: ワードアート風の飾り文字。60 字まで。書体の輪郭ごと曲げる。
+  - `style`（飾り方）: rainbow（既定）、blue、gold、chrome、fire、ice、sale、candy、neon、marble、wood。
+  - `shape`（形）: flat（既定）、arch、valley、chevron、wave、flag、slant、bulge、pinch、grow、shrink、crawl、loom。曲がりの強さは `bend`（既定 0.5。-1〜1。負で逆向き）。
+  - `size`（既定 120）、`font`（`--list` の「wordart の font」から）、`spacing`、`depth`（立体の厚み 0〜1。0 で平ら）、`angle`（立体の伸びる向き。度。既定 60 で右下）、`color`（塗りを替える。色か、色の列でグラデーション）、`outline`（いちばん外の縁の色）。
+  - 動く絵では `bend`、`depth`、`angle`、`size` も動かせる: `{"wordart": "大安売り", "style": "sale", "shape": "wave", "bend": [-1, 1, -1]}`。crawl は 3 行以上で映える。neon は暗い背景に置く。
 - `"bubble": "..."`: 吹き出し。`shape`（round、oval、shout、think、box）、`to`（しっぽの先）、`w`、`h`、`size`、`color`、`fill`、`font`、`vertical`。
 - `"svg": "<path .../>"`: 自分で描いた SVG の中身（`<svg>` の外枠は書かない。座標は絵の左上が 0,0）。図形、文字、グラデーション、模様、フィルターが使える。背景も小道具も、ここで何でも描ける。スクリプトと外のファイルは使えない。
 - `"picture": "1223-ribbon"`: 置き場にある自分の絵。絵の中の絵に。
@@ -80,7 +85,8 @@ Read では GIF の 1 コマ目しか見えないので、一緒にできる 置
 2. 新しい描画ファイル（`headwear.py` のような）を作ったときは、`claudia.py`、`surfaces.py`、`butler.py`、`trays.py` のどれかから読み込まれているかを見る。画材が読むのはこの 4 つと `anthony.py` だけなので、`build_shell.py` だけで読み込むと、画材からは描けない。
 3. 新しいカテゴリ（眼鏡や片眼鏡のような、表に無い種類）を足したときは、`draw-free.py` の `KINDS` と、`claudia()` か `anthony()` に項目を足し、早描きにも選択肢を足す。この README の「層の種類」と、`check.py` の一覧にも書く。
 4. 目、眉、口の形を足したときは、`draw-free.py` の `EYES`、`BROWS`、`MOUTHS` に足す。
-5. `python work/picture/check.py` を実行する（1 分ほど）。名前の漏れと余りを挙げ、全部の名前を 1 度ずつ描く。`NG` が出なくなったら、`out/check-*.png` を開いて、新しい品が欠けずに描けているかを目で見る。
+5. ワードアートの飾り方と形は、`wordart.py` の `STYLES` と `SHAPES` に足す。一覧と点検には自動で入るので、足したら、この README の「層の種類」に名前を書く。
+6. `python work/picture/check.py` を実行する（1 分ほど）。名前の漏れと余りを挙げ、全部の名前を 1 度ずつ描く。`NG` が出なくなったら、`out/check-*.png` を開いて、新しい品が欠けずに描けているかを目で見る。
 
 お盆の物と扇は、`prop` で単体でも描かれる。切り出す枠は `draw-free.py` の `prop()` にあり、枠を多少はみ出しても切れない。
 品を消したり名前を変えたりすると、その名前を使った場面の JSON は描けなくなる。シェルの ID と同じく、使った名前はなるべく変えない。

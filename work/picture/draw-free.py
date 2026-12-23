@@ -22,9 +22,16 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 
 sys.dont_write_bytecode = True
-_s = importlib.util.spec_from_file_location('draw_picture', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'draw-picture.py'))
-dp = importlib.util.module_from_spec(_s)
-_s.loader.exec_module(dp)
+
+
+def sibling(name):
+    s = importlib.util.spec_from_file_location(name.replace('-', '_'), os.path.join(os.path.dirname(os.path.abspath(__file__)), name + '.py'))
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    return m
+
+
+dp, wa = sibling('draw-picture'), sibling('wordart')
 sys.path.insert(0, os.path.join(dp.REPO, 'work', 'surfaces_svg'))
 
 import cv2  # noqa: E402
@@ -55,6 +62,7 @@ KINDS = {
     'anthony': {'height', 'face', 'outfit', 'tray', 'monocle'},
     'prop': {'height'}, 'text': {'size', 'color', 'font', 'vertical', 'outline', 'spacing', 'align'},
     'bubble': {'w', 'h', 'to', 'shape', 'size', 'color', 'fill', 'font', 'vertical'},
+    'wordart': {'style', 'shape', 'size', 'font', 'bend', 'spacing', 'depth', 'angle', 'color', 'outline'},
     'svg': set(), 'picture': {'height'}, 'scene': set(),
 }
 
@@ -257,6 +265,21 @@ def bubble(l, get, where):
     return (path + d_).replace('@', line) + (path + d_).replace('@', f'fill="{fill}"') + body
 
 
+def wordart(l, get, where):
+    text = l['wordart']
+    if not isinstance(text, str) or not 1 <= len(text) <= 60:
+        die(f'{where} の wordart は 60 字までの文字列')
+    colors = l.get('color')
+    if colors is not None:
+        colors = [color(v, where + ' の color') for v in (colors if isinstance(colors, list) else [colors])]
+        if not 1 <= len(colors) <= 12:
+            die(f'{where} の color の列は 1〜12 色')
+        colors *= 2 if len(colors) == 1 else 1
+    return wa.draw(text, pick(l.get('style', 'rainbow'), wa.STYLES, where + ' の style'), pick(l.get('shape', 'flat'), wa.SHAPES, where + ' の shape'),
+                   pick(l.get('font', 'gothic'), wa.FONTS, where + ' の font'), get('size', 120, 8, 1000), get('bend', .5, -1, 1), get('spacing', 0, -200, 500),
+                   get('depth', 0, 0, 1) if 'depth' in l else None, get('angle', 60, -3600, 3600), colors, color(l['outline'], where + ' の outline') if 'outline' in l else None, die)
+
+
 # ---------------------------------------------------------------- 場面
 def at(v, t, where, lo=-1e5, hi=1e5):
     """数はそのまま。列なら、動く絵の途中の値（等間隔のキーフレーム）。"""
@@ -278,7 +301,7 @@ def layer(l, i, t, W, H, extra, count):
     if l.get('figure') in ('claudia', 'anthony'):
         kind = l['figure']
     if not kind:
-        die(f'{where} に figure / prop / text / bubble / svg / picture / scene のどれかが要る')
+        die(f'{where} に figure / prop / text / wordart / bubble / svg / picture / scene のどれかが要る')
     unknown = set(l) - KINDS[kind] - PLACE - {'figure', kind}
     if unknown:
         die(f'{where}（{kind}）に知らない項目: {"、".join(sorted(unknown))}')
@@ -293,6 +316,8 @@ def layer(l, i, t, W, H, extra, count):
         x, y = get('x', W / 2), get('y', H / 2)
     elif kind == 'text':
         body, x, y = lettering(l, get, where)[0], get('x', W / 2), get('y', H / 2)
+    elif kind == 'wordart':
+        body, x, y = wordart(l, get, where), get('x', W / 2), get('y', H / 2)
     elif kind == 'bubble':
         body, x, y = bubble(l, get, where), get('x', W / 2), get('y', H / 2)
     elif kind == 'scene':
@@ -451,9 +476,9 @@ def shoot(job):
 
 def listing():
     dp.listing()
-    for title, d in (('claudia の face（追加）', {28: FACES[28], 29: FACES[29]}), ('anthony の face', BUTLER_FACES), ('効果 effects（既定の強さ）', {k: f'{d} {v}' for k, (v, d) in EFFECTS.items()})):
+    for title, d in (('claudia の face（追加）', {28: FACES[28], 29: FACES[29]}), ('anthony の face', BUTLER_FACES), ('wordart の style', {k: v['label'] for k, v in wa.STYLES.items()}), ('wordart の shape', {k: v[0] for k, v in wa.SHAPES.items()}), ('効果 effects（既定の強さ）', {k: f'{d} {v}' for k, (v, d) in EFFECTS.items()})):
         print(title + '\n' + '\n'.join(f'  {k}: {v}' for k, v in d.items()))
-    for title, d in (('eyes', EYES), ('brow', BROWS), ('mouth', MOUTHS), ('blend', BLENDS), ('font（ほかに、Windows にある書体の名前も書ける）', FONTS)):
+    for title, d in (('eyes', EYES), ('brow', BROWS), ('mouth', MOUTHS), ('blend', BLENDS), ('wordart の font', wa.FONTS), ('font（ほかに、Windows にある書体の名前も書ける）', FONTS)):
         print(f'{title}: {", ".join(d)}')
 
 

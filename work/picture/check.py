@@ -71,10 +71,17 @@ def main():
     # 1 枚に描ける層は 100 までなので、扇とお盆は分ける
     sheet('check-fan', [(k, {'prop': k, 'height': 120}) for k in dp.FANS])
     sheet('check-tray', [(k, {'prop': k, 'height': 200}) for k in dp.TRAYS])
+    art = [(f'{k}', {'wordart': '祝開店', 'style': k}) for k in df.wa.STYLES] + [(k, {'wordart': 'お茶会です', 'style': 'gold', 'shape': k, 'size': 62}) for k in df.wa.SHAPES] \
+        + [(k, {'wordart': 'Tea 茶', 'style': 'blue', 'font': k}) for k in df.wa.FONTS]
+    layers = []
+    for i, (label, layer) in enumerate(art):
+        x, y = (i % 5 + .5) * 380, i // 5 * 230
+        layers += [{'size': 95, **layer, 'x': x, 'y': y + 95}, {'text': label, 'x': x, 'y': y + 205, 'size': 19, 'font': 'gothic', 'color': '#3A2419'}]
+    write('check-wordart', {'size': [1900, -(-len(art) // 5) * 230], 'background': '#d8d4dc', 'layers': layers})
     shutil.copyfile(os.path.join(HERE, 'example.json'), os.path.join(OUT, 'check-example.json'))
     write('check-effect', {'layers': [{'scene': 'garden'}, lady(height=600)], 'effects': [{k: v} for k, (v, _) in df.EFFECTS.items()]})
     write('check-move', {'frames': 6, 'layers': [{'scene': 'snow'}, servant(rotate=[0, 360])]})
-    scenes = ['check-claudia', 'check-face', 'check-expression', 'check-anthony', 'check-fan', 'check-tray', 'check-example', 'check-effect', 'check-move']
+    scenes = ['check-claudia', 'check-face', 'check-expression', 'check-anthony', 'check-fan', 'check-tray', 'check-wordart', 'check-example', 'check-effect', 'check-move']
     jobs = [['draw-free.py', n] for n in scenes] + [['draw-picture.py', '--name', 'check-quick', '--scene', 'study', '--tray', 'bonsai', '--text', '点検']]
     with ThreadPoolExecutor(3) as pool:
         for name, code, said in pool.map(run, jobs):
