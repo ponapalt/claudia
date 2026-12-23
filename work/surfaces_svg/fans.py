@@ -4,7 +4,8 @@
   開いた形: (cx, cy) は要（手で握る所）、a0 から a1 は開く向き（度。右が 0、上が 90）、R は大きさ
   閉じた形: (x, y) は握る所、deg は左への倒れ、L は握る所から先までの長さ
 扇を握る手は、このあとに手前へ重ねて描かれる（claudia.py の LOOK の hand）。
-種類を足すときは、ここの FANS に描き方を、build_shell.py の FANS と、シェルの descript.txt と surfacetable.txt に番号と名前を足す。
+トランプや噴水などは props.py が足す。
+種類を足すときは、ここか props.py の FANS に描き方を、build_shell.py の FANS と、シェルの descript.txt と surfacetable.txt に番号と名前を足す。
 """
 from pen import *
 import claudia as c

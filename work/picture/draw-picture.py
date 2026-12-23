@@ -41,13 +41,15 @@ OUTFITS = {'dress': 'ドレス（いつもの）', 'gerbera': 'ガーベラ', 'f
 HATS = {'santa': 'サンタ帽', 'witch': '魔女帽', 'brim': 'ホワイトブリム', 'mobcap': 'メイドキャップ', 'cat': '猫耳', 'dog': '犬耳',
         'straw': '麦わら帽子', 'wimple': 'ウィンプル', 'peaked': '軍帽'}
 FANS = {'western': '洋扇（いつもの）', 'sensu': '和扇', 'icho': 'イチョウ', 'staff': '魔法の杖', 'stick': '魔女っ子ステッキ',
-        'crowbar': 'バールのようなもの', 'spanner': 'スパナ', 'tongs': 'トング', 'harisen': 'ハリセン', 'hotate': 'ホタテ貝', 'pizza': 'ピザ'}
+        'crowbar': 'バールのようなもの', 'spanner': 'スパナ', 'tongs': 'トング', 'harisen': 'ハリセン', 'hotate': 'ホタテ貝', 'pizza': 'ピザ',
+        'cards': 'トランプ', 'shower': 'シャワーヘッド', 'peacock': 'クジャクの尾羽', 'protractor': '分度器', 'knife': '十徳ナイフ', 'fountain': '噴水', 'plunger': 'ラバーカップ', 'shamoji': 'しゃもじ', 'roller': 'ペイントローラー', 'paddle': '卓球ラケット', 'maracas': 'マラカス', 'vane': '風見鶏'}
 BUTLERS = {'tailcoat': '燕尾服（いつもの）', 'white': '白燕尾', 'lab': '白衣', 'haori': '羽織袴', 'reindeer': 'トナカイ', 'hina': 'お内裏様',
            'monk': '修道士服', 'battle': 'バトルジャケット', 'ghost': 'おばけ', 'swan': '白鳥', 'gown': 'お嬢様ドレス'}
 TRAYS = {'tea': '紅茶とクッキー（いつもの）', 'cake': 'ショートケーキ', 'lunch': 'お子様ランチ', 'takoyaki': 'たこ焼き', 'bonsai': '盆栽', 'bomb': '爆弾',
          'server': 'サーバー', 'kagamimochi': '鏡餅', 'pumpkin': 'かぼちゃ', 'kadomatsu': '門松', 'runway': '滑走路', 'carrier': '現代の飛行甲板',
          'old_carrier': '戦時中の飛行甲板', 'tubes': '試験管', 'yakiimo': '焼き芋', 'bonfire': '焚き火',
-         'rocket': 'ロケット', 'spamon': 'スパモン（空飛ぶスパゲティ）', 'object_x': '物体X（料理の失敗作。モザイク付き）'}
+         'rocket': 'ロケット', 'spamon': 'スパモン（空飛ぶスパゲティ）', 'object_x': '物体X（料理の失敗作。モザイク付き）',
+         'pins': 'ボウリングのピン', 'gold': '金の延べ棒', 'snowman': '雪だるま', 'nest': '鳥の巣', 'fuji': '富士山', 'pyramid': 'ピラミッド', 'wheel': '観覧車', 'electric_fan': '扇風機', 'pirate': '樽の海賊'}
 SCENES = {'day': '昼の茶会（羊皮紙の地）', 'night': '夜会（黒葡萄色の地）', 'snow': '雪の降る窓辺', 'garden': '白薔薇の庭', 'study': '本棚のある書斎',
           'stars': '星空のバルコニー'}
 DARK = {'night', 'snow', 'study', 'stars'}

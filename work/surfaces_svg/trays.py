@@ -710,3 +710,6 @@ def old_carrier():
 a.PLATELESS |= {'runway', 'carrier', 'old_carrier'}
 a.TRAYS.update(cake=[cake], lunch=[lunch], takoyaki=[takoyaki], object_x=[object_x], bonsai=[bonsai], bomb=[bomb], server=[server], kagamimochi=[kagamimochi], pumpkin=[pumpkin], kadomatsu=[kadomatsu], rocket=[rocket], spamon=[spamon], runway=[runway], carrier=[carrier], old_carrier=[old_carrier],
                 tubes=[test_tubes], yakiimo=[yakiimo], bonfire=[bonfire])
+
+
+import servings  # noqa: E402,F401  続きの品を足す（この上の部品を使うので、最後に読み込む）

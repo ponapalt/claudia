@@ -1342,6 +1342,7 @@ def render_part(sources, scale):
 if __name__ == '__main__':
     # 衣装と扇は、import した側の claudia に足される。単体で動かしたこのファイル（__main__）とは別物なので、描くのもそちらに任せる
     import fans  # noqa: F401
+    import props  # noqa: F401
     import gerbera  # noqa: F401
     from claudia import OUTFITS, draw, render, start
     here = os.path.dirname(os.path.abspath(__file__))

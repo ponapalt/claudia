@@ -62,16 +62,28 @@ sakura.bindgroup37.name,扇,魔女っ子ステッキ
 sakura.bindgroup27.name,扇,バールのようなもの
 sakura.bindgroup28.name,扇,スパナ
 sakura.bindgroup29.name,扇,トング
+sakura.bindgroup60.name,扇,トランプ
+sakura.bindgroup61.name,扇,シャワーヘッド
+sakura.bindgroup62.name,扇,クジャクの尾羽
+sakura.bindgroup63.name,扇,分度器
+sakura.bindgroup64.name,扇,十徳ナイフ
+sakura.bindgroup65.name,扇,噴水
+sakura.bindgroup66.name,扇,ラバーカップ
+sakura.bindgroup67.name,扇,しゃもじ
+sakura.bindgroup68.name,扇,ペイントローラー
+sakura.bindgroup69.name,扇,卓球ラケット
+sakura.bindgroup70.name,扇,マラカス
+sakura.bindgroup71.name,扇,風見鶏
 // 扇を握る手。衣装と一緒に出し、扇の手前に重ねる（メニューには出さない）
-sakura.bindgroup10.addid,40
-sakura.bindgroup11.addid,41
-sakura.bindgroup12.addid,42
-sakura.bindgroup13.addid,43
-sakura.bindgroup14.addid,44
-sakura.bindgroup15.addid,45
-sakura.bindgroup16.addid,46
-sakura.bindgroup17.addid,47
-sakura.bindgroup18.addid,48,51
+sakura.bindgroup10.addid,90
+sakura.bindgroup11.addid,91
+sakura.bindgroup12.addid,92
+sakura.bindgroup13.addid,93
+sakura.bindgroup14.addid,94
+sakura.bindgroup15.addid,95
+sakura.bindgroup16.addid,96
+sakura.bindgroup17.addid,97
+sakura.bindgroup18.addid,98,51
 // 髪と体の後ろへ回る部分（ベールと外套）。ウィンプルと軍服に付いて出る（メニューには出さない）
 sakura.bindgroup4.addid,50
 sakura.bindoption0.group,衣装,mustselect
@@ -112,6 +124,18 @@ sakura.menuitem32,37
 sakura.menuitem33,27
 sakura.menuitem34,28
 sakura.menuitem35,29
+sakura.menuitem36,60
+sakura.menuitem37,61
+sakura.menuitem38,62
+sakura.menuitem39,63
+sakura.menuitem40,64
+sakura.menuitem41,65
+sakura.menuitem42,66
+sakura.menuitem43,67
+sakura.menuitem44,68
+sakura.menuitem45,69
+sakura.menuitem46,70
+sakura.menuitem47,71
 
 // アンソニーの着せ替え。執事服と、お盆（トレイごと）
 kero.bindgroup10.name,執事服,燕尾服
@@ -147,6 +171,15 @@ kero.bindgroup45.name,お盆,戦時中の飛行甲板
 kero.bindgroup46.name,お盆,試験管
 kero.bindgroup47.name,お盆,焼き芋
 kero.bindgroup48.name,お盆,焚き火
+kero.bindgroup49.name,お盆,ボウリングのピン
+kero.bindgroup50.name,お盆,金の延べ棒
+kero.bindgroup51.name,お盆,雪だるま
+kero.bindgroup52.name,お盆,鳥の巣
+kero.bindgroup53.name,お盆,富士山
+kero.bindgroup54.name,お盆,ピラミッド
+kero.bindgroup55.name,お盆,観覧車
+kero.bindgroup56.name,お盆,扇風機
+kero.bindgroup57.name,お盆,樽の海賊
 kero.bindoption0.group,執事服,mustselect
 kero.bindoption1.group,お盆,mustselect
 kero.menuitem0,10
@@ -182,3 +215,12 @@ kero.menuitem29,45
 kero.menuitem30,46
 kero.menuitem31,47
 kero.menuitem32,48
+kero.menuitem33,49
+kero.menuitem34,50
+kero.menuitem35,51
+kero.menuitem36,52
+kero.menuitem37,53
+kero.menuitem38,54
+kero.menuitem39,55
+kero.menuitem40,56
+kero.menuitem41,57

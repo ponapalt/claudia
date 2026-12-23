@@ -35,6 +35,7 @@ import saint  # 同じく、聖女と、ウィンプル
 import military  # 同じく、軍服と、軍帽
 import headwear  # 猫耳、犬耳、麦わら帽子を HATS に、眼鏡を GLASSES に足す
 import fans  # 扇の種類を FANS に足す
+import props  # noqa: F401  同じく、扇の代わりに持つ物を足す
 from claudia import BR, BRH, BRL, BRS, DRD, DRS, GO, GOH, GOL, Skin, turn, wearing
 
 MID = c.CX  # 左右を裏返す軸
