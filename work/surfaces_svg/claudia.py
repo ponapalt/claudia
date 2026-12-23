@@ -782,6 +782,25 @@ def eye_frame(cx, cy, s=1):
     emit(f'<g transform="translate({cx} {cy + EYE_BOTTOM * EYE_SIZE * (1 - EYE_TALL):.2f}) scale({s * EYE_SIZE} {EYE_SIZE * EYE_TALL:.3f})">')
 
 
+# 上まつげの中に流す、暗い髪色の筋。目頭から目尻まで、2 本を並行に通す。両端はまつげの全長より少し手前で止める。
+# (目頭側の端の x, 目尻側の端の x, 深さ, 太さ)。深さは帯の上の縁が 0、下の縁が 1。縁には黒を残し、目の形をぼかさない
+LASH_HAIR = '#94603A'
+LASH_DEEP = 9  # 帯の厚みの上限。目尻は下へ折れて厚くなるので、そこで筋が下へ曲がらないようにする
+LASH_STREAKS = [(-19, 36, .32, 1.6), (-16, 32, .68, 1.6)]
+
+
+def lash_band(pts):
+    """上まつげの帯。暗い地に、髪色の筋を毛の流れに沿って重ねる。"""
+    edge = sample(pts, closed=True)
+
+    def at(x, v):
+        ys = [a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]) for a, b in zip(edge, edge[1:] + edge[:1]) if min(a[0], b[0]) <= x < max(a[0], b[0])]
+        return x, min(ys) + min(LASH_DEEP, max(ys) - min(ys)) * v
+    with shape(pts, grad([(0, '#7A4132'), (.22, '#35201F'), (.82, '#35201F'), (1, '#7E4430')], x2=1, y2=.3)):
+        for x0, x1, v, w in LASH_STREAKS:
+            ink([at(x0 + (x1 - x0) * i / 8, v) for i in range(9)], LASH_HAIR, w, .25, .35)
+
+
 def upper_lash(cx, cy, m, lid=None):
     """上まつげと二重の線。目尻が髪に隠れないように、横髪のあとに描く。"""
     s = -1 if m else 1
@@ -789,7 +808,7 @@ def upper_lash(cx, cy, m, lid=None):
     if lid in CLOSED:
         narrow = lambda pts: [(5 + (p[0] - 5) * CLOSED_WIDTH,) + tuple(p[1:]) for p in pts]
         lash, *small, crease = map(narrow, (CLOSED[lid][0], *CLOSED[lid][1], CLOSED[lid][2]))
-        fill(sp(inward(lash)), grad([(0, '#7A4132'), (.22, '#35201F'), (.82, '#35201F'), (1, '#7E4430')], x2=1, y2=.3))
+        lash_band(inward(lash))
         for z in small:
             ink(z, '#35201F', 3.4, .05, .8)
         ink(inward(crease), '#B9785F', 2.2, .4, .6)
@@ -800,7 +819,7 @@ def upper_lash(cx, cy, m, lid=None):
     if lid:
         dy = lid_shift(lid)
         lash = [(p[0], p[1] + dy(p[0])) + tuple(p[2:]) for p in lash]
-    fill(sp(inward(lash)), grad([(0, '#7A4132'), (.22, '#35201F'), (.82, '#35201F'), (1, '#7E4430')], x2=1, y2=.3))
+    lash_band(inward(lash))
     ink(inward(move_lid([(-24, -23), (-8, -29.5), (11, -32)], lid, .75)), '#B9785F', 2.2, .4, .6)
     emit('</g>')
 
