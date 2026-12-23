@@ -112,6 +112,13 @@ OnDressupChanged
 		DressupTalk.Outfit(reference[1])
 		return
 	}
+	if reference[3] == '髪飾り' && reference[1] == 'サンタ帽' {
+		if TOINT(reference[2]) != 0 {
+			'\u\s[10]\0\s[25]この帽子、暖かいですわね。\w8\1お嬢様、先の玉が\w9\nお目元に。\w8\0\s[9]\n\nわ、わざとですわ！\e'
+			'\u\s[10]\0\s[26]帽子ひとつで、\w9\nサンタになれますのね。\w8\1お配りになるものは？\w8\0\s[27]\n\n‥\w5‥\w5ダメ出し、かしら。\e'
+		}
+		return
+	}
 	if reference[3] == '髪飾り' && reference[1] == 'ティアラ' {
 		DressupTalk.Tiara(TOINT(reference[2]))
 		return
@@ -197,6 +204,10 @@ DressupTalk.Outfit
 		'\u\s[10]\0\s[26]クロード公爵家の色ですもの。\w9\nやはり、これが落ち着きますわ。\w8\1お嬢様、胴着の紐が\w9\n少々きつそうでございます。\w8\0\s[9]\n\nク、クッキーのせいでは\w9\nありませんわ！\e'
 		'\u\s[10]\0\s[28]いつものドレスに戻りましたわ。\w8\1先ほどのお召し物は、\w9\nお洗濯に出しておきます。\w8\0\s[3]\n\n‥\w5‥\w5裾の染みは、\w9\n見なかったことになさい。\e'
 	}
+	elseif _argv[0] == 'サンタ' {
+		'\u\s[10]\0\s[26]悪役令嬢から、\w9\n贈り物ですわ。\w9\n泣いて喜びなさい。\w8\1お嬢様、サンタは\w9\n脅しません。\e'
+		'\u\s[10]\0\s[25]いかが？\w9\n白い毛皮が、よく映えますでしょう。\w8\1裾で、床の埃が\w9\nきれいに取れております。\w8\0\s[2]\n\n掃除道具ではありませんわ！\e'
+	}
 	elseif _argv[0] == '振袖' {
 		'\u\s[10]\0\s[25]いかが？\w9\nこの袖の長さ、見事でしょう。\w8\1お茶に浸さぬよう、\w9\nお気をつけくださいませ。\w8\0\s[7]\n\nそんなこと、しませんわ。\w8\s[2]\n‥\w5‥\w5あっ。\e'
 		'\u\s[10]\0\s[26]金の髪に、深紅の着物。\w9\n似合ってしまうのが、罪ですわね。\w8\1帯の下のほうが、\w9\nほどけかけております。\w8\0\s[9]\n\n早く直しなさい！\e'
@@ -252,6 +263,13 @@ DressupTalk.Butler
 			'\u\s[10]\0\s[27]羽織の紋、うちの薔薇ですわね。\w8\1お屋敷の蔵から出てまいりました。\w8\0\s[2]\n\nどうして公爵家の蔵に\w9\n袴がありますの！？\e'
 			if month == 1 && day <= 7 {
 				'\0\s[0]\1\s[10]新春の装いでございます。\w8\0\s[25]あら、めでたいこと。\w8\1\n\nお年玉でしたら、\w9\nいつでもお受けいたします。\w8\0\s[7]\n\n執事がもらう側ですの？\e'
+			}
+		}
+		when 'トナカイ' {
+			'\0\s[2]\1\s[10]トナカイでございます。\w8\0見ればわかりますわ！\w9\n‥\w5‥\w5その鼻は、何ですの。\w8\1\n\n必須部品と伺いましたので。\e'
+			'\0\s[25]\1\s[10]‥\w5‥\w5何か。\w8\0いえ、よく似合って‥\w5‥\w5\w9\nふ、ふふっ。\w8\1\n\nお嬢様が笑ってくださるなら、\w9\n本望でございます。\w8\0\s[1]\n\n‥\w5‥\w5急に、いいことを\w9\n言わないでちょうだい。\e'
+			if outfitnow == 'サンタ' {
+				'\0\s[26]\1\s[10]お供いたします、サンタ様。\w8\0では、そりを引きなさい。\w8\1\n\n両手がお盆で\w9\nふさがっております。\w8\0\s[7]\n\n置いてきなさい！\e'
 			}
 		}
 		when '白鳥' {
@@ -344,7 +362,7 @@ DressupTalk.Request
 	_part = ''
 	_on   = 1
 
-	if !RE_SEARCH(_text, '持って|持ち替え|出して|見せて|替えて|換えて|変えて|かえて|貸して|着て|着替え|着けて|付けて|つけて|外して|はずして|取って|載せて|乗せて|のせて|運んで|^(洋扇|和扇|ハリセン|ホタテ貝?|イチョウ|ピザ|ガーベラ|ドレス|振袖|ティアラ|白?燕尾服?|白衣|羽織袴|白鳥|(ショート)?ケーキ|お子様ランチ|たこ焼き|物体[XxＸ]|盆栽|爆弾|サーバー|鏡餅)$') {
+	if !RE_SEARCH(_text, '持って|持ち替え|出して|見せて|替えて|換えて|変えて|かえて|貸して|着て|着替え|着けて|付けて|つけて|外して|はずして|取って|載せて|乗せて|のせて|運んで|^(洋扇|和扇|ハリセン|ホタテ貝?|イチョウ|ピザ|ガーベラ|ドレス|振袖|サンタ帽?|トナカイ|ティアラ|白?燕尾服?|白衣|羽織袴|白鳥|(ショート)?ケーキ|お子様ランチ|たこ焼き|物体[XxＸ]|盆栽|爆弾|サーバー|鏡餅)$') {
 		''
 		return
 	}
@@ -366,6 +384,21 @@ DressupTalk.Request
 	}
 	elseif RE_SEARCH(_text, '洋扇|いつもの扇|普通の扇') {
 		_part = '洋扇'
+	}
+	elseif RE_SEARCH(_text, 'サンタ帽|サンタの帽子') {
+		_cat  = '髪飾り'
+		_part = 'サンタ帽'
+		if RE_SEARCH(_text, '外して|はずして|取って') {
+			_on = 0
+		}
+	}
+	elseif RE_SEARCH(_text, 'サンタ') {
+		_cat  = '衣装'
+		_part = 'サンタ'
+	}
+	elseif RE_SEARCH(_text, 'トナカイ') {
+		_cat  = '執事服'
+		_part = 'トナカイ'
 	}
 	elseif RE_SEARCH(_text, 'ティアラ') {
 		_cat  = '髪飾り'
@@ -458,7 +491,7 @@ DressupTalk.Request
 		'\u\s[10]\0\s[3]この姿では、着替えられませんの。\w8\1「Premiere」の肖像画でしたら、\w9\nご用意がございます。\e'
 		return
 	}
-	if _part == fannow || _part == outfitnow || _part == butlernow || _part == traynow || (_part == 'ティアラ' && _on != tiaraoff) {
+	if _part == fannow || _part == outfitnow || _part == butlernow || _part == traynow || (_cat == '髪飾り' && _on == (_part == Holiday.Hair)) {
 		'\u\s[10]\0\s[7]よくご覧なさい。\w9\nもう、そのとおりですわ。\w8\1眼鏡をお持ちいたしましょうか。\e'
 		return
 	}
@@ -473,8 +506,8 @@ DressupTalk.Request
 //------------------------------------------------------------------------------
 //今の着せ替えの状態。起動、シェルの切り替え（NOTIFY）と、着せ替えのたび（GET）に届く
 //
-//持っている扇を fannow に、着ている衣装を outfitnow に、ティアラを外しているかを tiaraoff に、
-//アンソニーの執事服を butlernow に、お盆の上の物を traynow に覚える（どれも一時変数）。なで・つつきの反応（yaya_mouse.dic）、ランダムトーク
+//持っている扇を fannow に、着ている衣装を outfitnow に、ティアラも帽子も無いかを tiaraoff に、
+//かぶっている帽子を hatnow に、アンソニーの執事服を butlernow に、お盆の上の物を traynow に覚える（どれも一時変数）。なで・つつきの反応（yaya_mouse.dic）、ランダムトーク
 //（yaya_aitalk.dic の DressupTalk.Random）、下の DressupTalk.Request が見る。着せ替えの無いシェルでは Reference が無く、
 //fannow、outfitnow、butlernow、traynow は空、tiaraoff は 0 になる。何も話さない
 //------------------------------------------------------------------------------
@@ -483,9 +516,10 @@ OnNotifyDressupInfo
 	fannow    = ''
 	outfitnow = ''
 	tiaraoff  = 0
+	hatnow    = ''
 	butlernow = ''
 	traynow   = ''
-	SHIORI3FW.RegisterTempVar('fannow', 'outfitnow', 'tiaraoff', 'butlernow', 'traynow')
+	SHIORI3FW.RegisterTempVar('fannow', 'outfitnow', 'tiaraoff', 'hatnow', 'butlernow', 'traynow')
 
 	//キャラクターID [1] カテゴリ名 [1] パーツ名 [1] オプション [1] 有効 1 / 無効 0 [1] サムネイル
 	foreach reference.raw ; _part {
@@ -505,120 +539,206 @@ OnNotifyDressupInfo
 		if _f[1] == '髪飾り' && _f[2] == 'ティアラ' && TOINT(_f[4]) == 0 {
 			tiaraoff = 1
 		}
+		if _f[1] == '髪飾り' && _f[2] == 'サンタ帽' && TOINT(_f[4]) != 0 {
+			hatnow = _f[2]
+		}
+	}
+	if hatnow != '' {
+		tiaraoff = 0
 	}
 }
 
 
 //******************************************************************************
-//三が日の晴れ着
+//暦の装い（クリスマスと三が日）
 //
-//1 月 1 日から 3 日のあいだに一度だけ、クローディアは振袖と和扇（ティアラは外す）、アンソニーは羽織袴と鏡餅に着替え、
-//過ぎたら、着替える前の姿に戻す。着替えたあとで利用者が替えたものには、もう手を出さない。
-//着せ替えのあるシェル（Premiere）でだけ動く。OnMinuteChange（yaya_aitalk.dic）から、話せるときに呼ばれる
+//その期間に入ると一度だけ着替えてあいさつし、過ぎたら、着替える前の姿に戻す。
+//  xmas    12 月 24、25 日  クローディアはサンタとサンタ帽、アンソニーはトナカイとショートケーキ（扇は替えない）
+//  newyear 1 月 1〜3 日     クローディアは振袖と和扇（ティアラは外す）、アンソニーは羽織袴と鏡餅
+//着替えたあとで利用者が替えたものには、もう手を出さない。着せ替えのあるシェル（Premiere）でだけ動く。
+//OnMinuteChange（yaya_aitalk.dic）から、話せるときに呼ばれる
 //
-//  nydone                              最後に着替えた年
-//  nyon                                着替えたままで、まだ戻していなければ 1
-//  nyoutfit nyfan nytiara nybutler nytray  着替える前の衣装、扇、ティアラ（着けていれば 1）、執事服、お盆
+//  hddone  最後に着替えた期間（'xmas2026' など）
+//  hdon    着替えたままで、まだ戻していない期間の名前（xmas か newyear）。無ければ空
+//  hdold   着替える前の姿。衣装、扇、髪飾り、執事服、お盆の順の配列
 //******************************************************************************
-NewYear.Check
+Holiday.Check
 {
-	NewYear.Step(month == 1 && day <= 3, year)
+	//---- 初回起動で名前を尋ねている間は、まだ着替えない
+	if STRLEN(username) == 0 {
+		''
+		return
+	}
+	_kind = ''
+	if month == 12 && (day == 24 || day == 25) {
+		_kind = 'xmas'
+	}
+	elseif month == 1 && day <= 3 {
+		_kind = 'newyear'
+	}
+	Holiday.Step(_kind, year)
 }
 
-//_argv[0] は三が日なら 1、_argv[1] は年。着替えるときは、そのスクリプトを返す。何もしないときは空
-NewYear.Step
+//その期間の姿。衣装、扇、髪飾り、執事服、お盆の順。空は、髪飾りなら「着けない」、ほかは「替えない」
+Holiday.Look
 {
+	if _argv[0] == 'xmas' {
+		('サンタ', '', 'サンタ帽', 'トナカイ', 'ショートケーキ')
+	}
+	else {
+		('振袖', '和扇', '', '羽織袴', '鏡餅')
+	}
+}
+
+//今の髪飾りの名前。無ければ空
+Holiday.Hair
+{
+	if hatnow != '' {
+		hatnow
+	}
+	elseif tiaraoff {
+		''
+	}
+	else {
+		'ティアラ'
+	}
+}
+
+//_argv[0] は今の期間の名前（どれでもなければ空）、_argv[1] は年。着替えるときは、そのスクリプトを返す。何もしないときは空
+Holiday.Step
+{
+	_kind = _argv[0]
+	_key  = _kind + TOSTR(_argv[1])
 	if outfitnow == '' || butlernow == '' {
 		''
 		return
 	}
-	if _argv[0] && TOINT(nydone) != _argv[1] {
-		if TOINT(nyon) == 0 {
-			nyoutfit = outfitnow
-			nyfan    = fannow
-			nytiara  = 1 - tiaraoff
-			nybutler = butlernow
-			nytray   = traynow
+	_enter = _kind != '' && hddone != _key
+	_leave = TOSTR(hdon) != '' && hdon != _kind
+	if !_enter && !_leave {
+		''
+		return
+	}
+
+	//---- 着替える前の姿。前の期間の装いが残っていれば、それは元に戻したものとして数える
+	_now = (outfitnow, fannow, Holiday.Hair, butlernow, traynow)
+	_old = _now
+	if TOSTR(hdon) != '' {
+		_look = Holiday.Look(hdon)
+		for _i = 0 ; _i < 5 ; _i++ {
+			//髪飾りは、衣装もそのままのときだけ戻す（着けていないだけでは、利用者が外したのと見分けられない）
+			if _now[_i] == _look[_i] && (_i != 2 || _now[0] == _look[0]) {
+				_old[_i] = hdold[_i]
+			}
 		}
-		nydone = _argv[1]
-		nyon   = 1
-		if day == 1 {
-			//---- 元日のあいさつ（SeasonTalk.Day）と重ねない
+	}
+
+	if _enter {
+		_look = Holiday.Look(_kind)
+		if _look[1] == '' {
+			_look[1] = _old[1]
+		}
+		hdold  = _old
+		hdon   = _kind
+		hddone = _key
+		if day == 1 || _kind == 'xmas' {
+			//---- 記念日のあいさつ（SeasonTalk.Day）と重ねない
 			SeasonTalk.DoneDate = "%(year)/%(month)/%(day)"
 		}
-		_bind = NewYear.Bind('振袖', '和扇', 0, '羽織袴', '鏡餅')
-		_bind + NewYear.Greet
+		_bind = Holiday.Bind(_look)
+		if _kind == 'xmas' {
+			_bind + Holiday.Xmas
+		}
+		else {
+			_bind + Holiday.NewYear
+		}
 		return
 	}
-	if !_argv[0] && TOINT(nyon) != 0 {
-		nyon = 0
-		//---- 三が日の装いのままのものだけを戻す
-		_outfit = outfitnow
-		_fan    = fannow
-		_tiara  = 1 - tiaraoff
-		_butler = butlernow
-		_tray   = traynow
-		if _outfit == '振袖' {
-			_outfit = nyoutfit
-			_tiara  = nytiara
-		}
-		if _fan == '和扇' { _fan = nyfan }
-		if _butler == '羽織袴' { _butler = nybutler }
-		if _tray == '鏡餅' { _tray = nytray }
-		_bind = NewYear.Bind(_outfit, _fan, _tiara, _butler, _tray)
-		if _bind == '' {
-			''
-			return
-		}
-		_bind + NewYear.Over
-		return
+
+	_was = hdon
+	hdon = ''
+	_bind = Holiday.Bind(_old)
+	if _bind == '' {
+		''
 	}
-	''
+	elseif _was == 'xmas' {
+		_bind + Holiday.XmasOver
+	}
+	else {
+		_bind + Holiday.NewYearOver
+	}
 }
 
-//今の姿から、指定の姿（衣装、扇、ティアラ、執事服、お盆）へ着替えるタグ。同じものは省く。
+//今の姿から、指定の姿（引数。Holiday.Look と同じ並び）へ着替えるタグ。同じものは省く。
+//YAYA は配列を引数に渡すと要素ごとの引数に開くので、_argv がそのまま姿の配列になる
 //替えるたびのトークが出ないように bind-noevent を使い、覚えている姿もここで書き換える
-NewYear.Bind
+Holiday.Bind
 {
+	_to   = _argv
+	_hair = Holiday.Hair
 	_s = ''
-	if outfitnow != _argv[0] {
-		_s += '\![bind-noevent,衣装,' + _argv[0] + ',1]'
+	if outfitnow != _to[0] {
+		_s += '\![bind-noevent,衣装,' + _to[0] + ',1]'
 	}
-	if fannow != _argv[1] {
-		_s += '\![bind-noevent,扇,' + _argv[1] + ',1]'
+	if fannow != _to[1] {
+		_s += '\![bind-noevent,扇,' + _to[1] + ',1]'
 	}
-	if tiaraoff != 1 - _argv[2] {
-		_s += '\![bind-noevent,髪飾り,ティアラ,' + TOSTR(_argv[2]) + ']'
+	if _hair != _to[2] {
+		if _hair != '' {
+			_s += '\![bind-noevent,髪飾り,' + _hair + ',0]'
+		}
+		if _to[2] != '' {
+			_s += '\![bind-noevent,髪飾り,' + _to[2] + ',1]'
+		}
 	}
 	if STRLEN(_s) != 0 {
 		_s = '\0' + _s
 	}
 	_k = ''
-	if butlernow != _argv[3] {
-		_k += '\![bind-noevent,執事服,' + _argv[3] + ',1]'
+	if butlernow != _to[3] {
+		_k += '\![bind-noevent,執事服,' + _to[3] + ',1]'
 	}
-	if traynow != _argv[4] {
-		_k += '\![bind-noevent,お盆,' + _argv[4] + ',1]'
+	if traynow != _to[4] {
+		_k += '\![bind-noevent,お盆,' + _to[4] + ',1]'
 	}
 	if STRLEN(_k) != 0 {
 		_s += '\1' + _k
 	}
-	outfitnow = _argv[0]
-	fannow    = _argv[1]
-	tiaraoff  = 1 - _argv[2]
-	butlernow = _argv[3]
-	traynow   = _argv[4]
-	SHIORI3FW.RegisterTempVar('fannow', 'outfitnow', 'tiaraoff', 'butlernow', 'traynow')
+	outfitnow = _to[0]
+	fannow    = _to[1]
+	hatnow    = ''
+	if _to[2] == 'サンタ帽' {
+		hatnow = _to[2]
+	}
+	tiaraoff  = 0
+	if _to[2] == '' {
+		tiaraoff = 1
+	}
+	butlernow = _to[3]
+	traynow   = _to[4]
+	SHIORI3FW.RegisterTempVar('fannow', 'outfitnow', 'tiaraoff', 'hatnow', 'butlernow', 'traynow')
 	_s
 }
 
-NewYear.Greet
+Holiday.Xmas
+{
+	"\1\s[10]\0\s[25]メリークリスマス、%(username)！\w9\n今宵のわたくしは、サンタですわ。\w8\1トナカイでございます。\w8\0\s[2]\n\n‥\w5‥\w5本当に着ましたのね、それ。\w8\1\n\nお嬢様のご命令でございます。\e"
+	"\1\s[10]\0\s[26]メリークリスマス。\w9\nよい子にしていまして？\w8\1%(username)様は、名簿では\w9\n「おおむね良好」でございます。\w8\0\s[25]\n\nでは、ケーキを\w9\n分けて差し上げますわ。\w8\1\n\n半分は、もうございませんが。\e"
+}
+
+Holiday.XmasOver
+{
+	"\1\s[10]\0\s[6]ふう、サンタの務めも\w9\n終わりですわね。\w8\1トナカイも、廃業いたしました。\w8\0\s[3]\n\n‥\w5‥\w5少しだけ、\w9\n寂しいですわね。\w8\1\n\n着ぐるみは、箪笥にございます。\e"
+	"\1\s[10]\0\s[0]衣装は仕舞いましたわ。\w9\n次は、もうお正月ですのね。\w8\1まず大掃除でございます、お嬢様。\w8\0\s[4]\n\n‥\w5‥\w5聞こえませんでしたわ。\e"
+}
+
+Holiday.NewYear
 {
 	"\1\s[10]\0\s[28]あけましておめでとう、%(username)。\w9\n三が日は、晴れ着で\w9\nお相手いたしますわ。\w8\1本年も、お嬢様ともども\w9\nよろしくお願い申し上げます。\w8\0\s[26]\n\nさあ、存分に褒めなさい。\e"
 	"\1\s[10]\0\s[25]ご覧なさい、%(username)。\w9\nお正月の晴れ着ですわ！\w8\1あけまして\w9\nおめでとうございます。\w8\0\s[2]\n\n‥\w5‥\w5先に言われましたわ！\w8\s[28]\nあけましておめでとう。\e"
 }
 
-NewYear.Over
+Holiday.NewYearOver
 {
 	"\1\s[10]\0\s[0]三が日も、終わりですわね。\w9\n晴れ着は仕舞いましたわ。\w8\1お餅は、まだ二十個ほど\w9\nございます。\w8\0\s[3]\n\n‥\w5‥\w5しばらくは、お餅ですわね。\e"
 	"\1\s[10]\0\s[26]さあ、%(username)。\w9\nいつもの装いで、\w9\n今年も働きますわよ。\w8\1お嬢様、帯を外されて\w9\nほっとしておいでです。\w8\0\s[9]\n\nそ、そんなことありませんわ！\e"

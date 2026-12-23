@@ -1,6 +1,6 @@
 """アンソニーの着せ替え「執事服」。燕尾服（anthony.py）のほかの服。
 
-白燕尾、白衣、羽織袴と、なぜか混ざっている「白鳥」。どれを着ても、顔は 1 画素も変えない。
+白燕尾、白衣、羽織袴、クリスマスの「トナカイ」と、なぜか混ざっている「白鳥」。どれを着ても、顔は 1 画素も変えない。
 シェルでは幅 200px ほどに縮むので、5 より細い模様は描かない。
 
 import すると anthony.py の OUTFITS に加わる。足すときは、build_shell.py の BUTLER、シェルの descript.txt と surfacetable.txt にも足す。
@@ -258,11 +258,107 @@ def plume():
         ell(q([(470, 0)])[0][0], 312, 12, 12, BAL)
 
 
+# ---------------------------------------------------------------- トナカイ: 着ぐるみ。赤い鼻まで付けているのに、顔はいつもどおり
+FR, FRS, FRH, FRL = '#A8713F', '#7E4F2A', '#C99258', '#3A2113'
+BE, BES = '#F3DDB8', '#D9BB8D'
+
+
+def suit():
+    """茶色い全身と、淡い色の腹。"""
+    side = [(262, 596), (232, 690), (204, 780), (188, 880), (180, 960), (174, 1042), (180, 1092), (194, 1150), (228, 1216), (281, 1275), (342, 1315)]
+    other = m(side)
+    with shape(corner(side) + [(410, 1330), (491, 1334), (533, 1334), (614, 1330)] + corner(other)[::-1] + [(660, 664), (AX, 690), (364, 664)], grad([(0, FR), (.7, FR), (1, FRS)])):
+        for q in both:
+            fill(sp(q([(170, 700), (240, 700), (220, 900), (214, 1060), (260, 1230), (360, 1340), (150, 1340)])), FRS, .55)
+        ell(AX, 1090, 222, 212, FRS)
+        with shape(None, BE, d=a.oval(AX, 1086, 214, 206)):
+            fill(sp([(300, 1170), (400, 1262), (AX, 1282), (624, 1262), (724, 1170), (690, 1290), (AX, 1330), (334, 1290)]), BES, .8)
+    for q in both:
+        line(q(side))
+    line([(491, 1334), (533, 1334)])
+
+
+def suit_arms():
+    out_ = [(780, 640), (822, 690), (864, 756), (892, 820), (904, 878), (896, 930), (872, 966)]
+    with shape(corner(out_) + [(846, 934), (828, 880), (806, 826, 'c'), (788, 710)], grad([(0, FR), (1, FRS)])):
+        ink([(822, 730), (868, 820), (880, 890)], FRH, 14, .5, .5, .6)
+    line(out_)
+    ink([(806, 828), (806, 796), (812, 760)], LN, 5, .02, .85)
+    out_ = [(248, 640), (202, 686), (156, 744), (122, 816), (106, 864), (112, 906), (142, 934), (188, 938), (234, 918), (268, 880), (290, 828)]
+    with shape(corner(out_) + [(266, 750), (262, 690)], grad([(0, FR), (1, FRS)])):
+        fill(sp([(120, 826), (296, 826), (286, 852), (220, 850), (150, 854)]), FRS, .8)
+        ink([(120, 880), (146, 918), (194, 924)], FRH, 9, .4, .4, .7)
+        # 手は蹄
+        fill(sp([(164, 820), (300, 820), (276, 890), (232, 930), (180, 900)]), '#4A2E1E')
+        ink([(222, 836), (226, 880), (222, 918)], '#20120A', 6, .1, .4)
+    line(out_)
+
+
+def hooves():
+    for q in (lambda p: p, lambda p: m(p, 512.5)):
+        with shape(q(a.FOOT[:1] + [(350, 1330), (352, 1366), (368, 1384), (420, 1389), (470, 1380), (486, 1352), (491, 1325, 'c')]), '#4A2E1E', LN, W):
+            fill(sp(q([(330, 1300), (500, 1300), (490, 1346), (420, 1352), (350, 1342)])), FR)
+            ink(q([(420, 1350), (416, 1372), (418, 1390)]), '#20120A', 7, .1, 0)
+            ink(q([(368, 1364), (388, 1376)]), '#7A543C', 7, .4, .4)
+
+
+def antlers():
+    for q in both:
+        for p, w in (([(400, 326), (372, 262), (330, 212), (296, 146)], 34), ([(352, 238), (300, 232), (262, 196)], 27), ([(330, 206), (352, 160), (350, 118)], 27)):
+            ink(q(p), LN, w + 12, 0, .3)
+        for p, w in (([(400, 326), (372, 262), (330, 212), (296, 146)], 34), ([(352, 238), (300, 232), (262, 196)], 27), ([(330, 206), (352, 160), (350, 118)], 27)):
+            ink(q(p), '#8A6242', w, 0, .3)
+        ink(q([(386, 292), (364, 252), (326, 206), (304, 162)]), '#B98B62', 8, .3, .4)
+
+
+def hood():
+    """顔だけを出した頭巾。眉と口より外だけを覆う。"""
+    head = [(262, 604), (263, 566), (266, 508), (278, 445), (304, 381), (344, 332), (394, 300), (444, 284.5), (AX, 278)]
+    outer = sp(corner(head)[:-1] + [head[-1]] + corner(m(head))[-2::-1] + [(660, 672), (AX, 700), (364, 672)])
+    hole = a.oval(AX, 482, 194, 150)
+    i = nid('c')
+    defs.append(f'<clipPath id="{i}"><path clip-rule="evenodd" d="{outer}{hole}"/></clipPath>')
+    emit(f'<path fill-rule="evenodd" d="{outer}{hole}" fill="{FR}"/><g clip-path="url(#{i})">')
+    fill(poly([(250, 270), (774, 270), (774, 710), (250, 710)]), a.sides(FRS, .8, .14))
+    ink([(330, 390), (390, 332), (460, 306)], FRH, 13, .4, .5, .7)
+    emit(f'<path d="{hole}" fill="none" stroke="{FRS}" stroke-width="26"/>')
+    emit('</g>')
+    line(head)
+    line(m(head))
+    emit(f'<path d="{hole}" fill="none" stroke="{LN}" stroke-width="{W * LINE:.2f}"/>')
+    # 耳
+    for q in both:
+        with shape(q([(286, 420, 'c'), (246, 396), (202, 398), (168, 424, 'c'), (196, 452), (240, 464), (276, 456, 'c')]), FR, LN, W):
+            fill(sp(q([(276, 432), (240, 416), (204, 416), (186, 426), (214, 442), (250, 448)])), '#E9B9A0')
+
+
+def red_nose():
+    """顔の真ん中に載せた付け鼻。目と口のあいだに収める。"""
+    ell(AX, 498, 19.5, 18.5, LN)
+    ell(AX, 498, 16, 15, '#E3262E')
+    ell(506, 492, 5.5, 4.5, '#FFC9C4')
+
+
+def harness():
+    """そりを引くための赤い胴輪と、鈴の首輪。"""
+    collar_ = [(262, 612), (330, 668), (420, 700), (AX, 710), (604, 700), (694, 668), (761, 612)]
+    line(collar_, 46, LN)
+    line(collar_, 35, '#C9252F')
+    line([(x, y - 8) for x, y in collar_[1:-1]], 5, '#E9696C')
+    for x, y, r in ((352, 682, 15), (432, 708, 17), (AX, 722, 30), (591, 708, 17), (671, 682, 15)):
+        ell(x, y, r + 3.6, r + 3.6, LN)
+        ell(x, y, r, r, '#EDB948')
+        ell(x - r * .3, y - r * .35, r * .32, r * .28, '#FFF2C4')
+        ink([(x - r, y + r * .12), (x, y + r * .3), (x + r, y + r * .12)], '#6B4312', 4.5, 0, 0)
+        ink([(x, y + r * .3), (x, y + r)], '#6B4312', 5.5, 0, .2)
+
+
 a.OUTFITS['white'] = ([recolor(a.tails, WHITE), a.feet, a.belly], [recolor(f_, WHITE) for f_ in (a.coat, a.shirt, a.arm_right, a.arm_left, a.lapels, a.flap)] + [recolor(a.bow_tie, LILAC), a.brooch])
 a.OUTFITS['lab'] = ([a.feet, a.belly], [lab_coat, recolor(a.shirt, LAB), necktie, recolor(a.arm_right, LAB), recolor(a.arm_left, LAB), recolor(a.lapels, LAB), lab_pocket])
 a.OUTFITS['haori'] = ([a.feet, hakama], [kimono, haori, haori_cord, sleeves])
 a.OUTFITS['swan'] = (a.BODY, [toe_shoes, leotard, swan, tutu, plume])
+a.OUTFITS['reindeer'] = ([suit, hooves], [suit_arms, antlers, hood, red_nose, harness])
 # 当たり判定の塗り分けで、胴（Body）にしないもの。None はどこにもしない（下の部品を隠すだけ）
-a.KINDS = {a.feet: 'foot', toe_shoes: 'foot', plume: 'horn', a.tails: None, a.arm_right: None, a.arm_left: None, a.bare_arms: None, sleeves: None, tutu: None}
+a.KINDS = {a.feet: 'foot', toe_shoes: 'foot', plume: 'horn', hooves: 'foot', antlers: 'horn', hood: 'head', red_nose: 'head', suit_arms: None, a.tails: None, a.arm_right: None, a.arm_left: None, a.bare_arms: None, sleeves: None, tutu: None}
 for f_, g_ in ((a.OUTFITS['white'][0][0], None), (a.OUTFITS['white'][1][2], None), (a.OUTFITS['white'][1][3], None), (a.OUTFITS['lab'][1][3], None), (a.OUTFITS['lab'][1][4], None)):
     a.KINDS[f_] = g_

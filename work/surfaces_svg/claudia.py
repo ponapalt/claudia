@@ -916,8 +916,14 @@ def tiara():
     fill(poly([(499, 169), (499, 189), (495, 178)]), GOH)
 
 
+# 帽子の種類。名前 → 描き方。衣装のファイルが足す
+HATS = {}
+
+
 def hair_ornaments():
-    if now['look']['tiara']:
+    if now['look']['hat']:
+        HATS[now['look']['hat']]()
+    elif now['look']['tiara']:
         # 髪の幅に合わせてわずかに縮め、低くした髪の上へ下ろす
         emit(f'<g transform="translate(0 36) translate(500 160) scale(.92) translate(-500 -160)">')
         warp[0] = seat
@@ -1010,7 +1016,8 @@ LOOK = dict(
     hand=None,  # 扇を握る手。扇の手前に描く。None は素の姿の、曲げた腕の手
     item='western',  # 扇の種類（FANS の名前）
     tiara=True,  # ティアラを着けるか
-    layer=None,  # 着せ替えのパーツだけを描く。cloth（服と腕）、front（服より手前の髪と腕。顔は描かない）、face（顔の肌の形）、outline（顔の輪郭線）、tiara、fan（扇）、hand（扇を握る手）。None は全部
+    hat=None,  # ティアラの代わりにかぶる帽子（HATS の名前）
+    layer=None,  # 着せ替えのパーツだけを描く。cloth（服と腕）、front（服より手前の髪と腕。顔は描かない）、face（顔の肌の形）、outline（顔の輪郭線）、tiara（ティアラか帽子）、fan（扇）、hand（扇を握る手）。None は全部
 )
 
 

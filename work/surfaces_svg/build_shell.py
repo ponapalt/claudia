@@ -22,6 +22,7 @@ from PIL import Image
 import pen
 import gerbera as g
 import furisode as fu
+import santa as sa
 import claudia as c
 import surfaces as s
 import anthony as a
@@ -37,14 +38,15 @@ ANTHONY = (300 / 1536, 66, 200)
 FACE = (115, 90, 205, 165)  # 表情だけの差分で、絵が変わってよい範囲
 GROW = 3  # 表情のパーツの切り抜きを、違う画素から広げる幅（px）。たまたま土台と同じ色の画素が穴にならず、切り抜きを目で確かめやすい
 # 着せ替え。アニメーション ID、衣装のパーツのサーフェス番号（+ 姿の番号）、ファイル名の頭。メニューの名前は descript.txt に書く
-OUTFITS = {'dress': (10, 10000), 'gerbera': (11, 20000), 'furisode': (12, 70000)}
+OUTFITS = {'dress': (10, 10000), 'gerbera': (11, 20000), 'furisode': (12, 70000), 'santa': (13, 80000)}
 TIARA = (20, 30000)
+HAT = (21, 32000)  # サンタ帽。ティアラと同じく、髪飾りの白薔薇ごと重ねる
 CHIN = 466  # 1024x1536 での、表情のパーツより下で、服より上の高さ。手前のパーツの髪はここから下だけを使う
 FRONT = 5000  # 衣装のパーツの番号に足すと、服より手前のパーツ（髪の先、腕）の番号になる
-CHIN_LINE = {'dress': (4,), 'gerbera': (4, 1010, 1011), 'furisode': (4, 1010, 1011)}  # 襟があごに深く重なり、輪郭線が隠れる姿。服のパーツに線を描き足す
+CHIN_LINE = {'dress': (4,), 'gerbera': (4, 1010, 1011), 'furisode': (4, 1010, 1011), 'santa': (4, 1010, 1011)}  # 襟があごに深く重なり、輪郭線が隠れる姿。服のパーツに線を描き足す
 FANS = {'western': (30, 40000), 'sensu': (31, 42000), 'harisen': (32, 44000), 'hotate': (33, 46000), 'icho': (34, 48000), 'pizza': (35, 50000)}
 # アンソニーの着せ替え。姿は 10 と 19 だけ（11 は 10 の服をそのまま使う）
-BUTLER = {'tailcoat': (10, 60000), 'white': (11, 60100), 'lab': (12, 60200), 'haori': (13, 60300), 'swan': (14, 60400)}
+BUTLER = {'tailcoat': (10, 60000), 'white': (11, 60100), 'lab': (12, 60200), 'haori': (13, 60300), 'swan': (14, 60400), 'reindeer': (15, 60500)}
 TRAYS = {'tea': (30, 61000), 'cake': (31, 61100), 'lunch': (32, 61200), 'takoyaki': (33, 61300), 'object_x': (34, 61400), 'bonsai': (35, 61500), 'bomb': (36, 61600), 'server': (37, 61700), 'kagamimochi': (38, 61800)}
 HAND = (30, 8000)  # 扇を握る手。衣装のアニメーション ID とパーツの番号に足す。扇より手前になる ID にする
 
@@ -116,14 +118,14 @@ def costume_pictures(ns, tmp):
     素体の上に、服と腕（cloth）、その手前に来る髪の先と腕（front。顔は含めない）、扇（fan）、扇を握る手（hand）を、そのまま重ねる。
     顔は素体のものを見せるので、服の、顔の肌（face）に隠れる所は抜いておく。輪郭線の所は抜かず、
     CHIN_LINE の姿では、服の上に線を描き足す。ティアラは髪飾りごと重ねる。"""
-    jobs = [('surface', 'body', None), ('face', 'body', 'face'), ('outline', 'body', 'outline'), ('tiara_', 'body', 'tiara')] + [(name + part, name, look) for name in OUTFITS for part, look in (('_', 'cloth'), ('_front_', 'front'), ('_hand_', 'hand'))] + [(f'fan_{k}_', 'body', 'fan') for k in FANS]
+    jobs = [('surface', 'body', None), ('face', 'body', 'face'), ('outline', 'body', 'outline'), ('tiara_', 'body', 'tiara'), ('hat_', 'body', 'tiara')] + [(name + part, name, look) for name in OUTFITS for part, look in (('_', 'cloth'), ('_front_', 'front'), ('_hand_', 'hand'))] + [(f'fan_{k}_', 'body', 'fan') for k in FANS]
     files = {}
     for n in ns:
         for name, outfit, layer in jobs:
             c.start()
             if name == 'surface':
                 s.UNDER.get(n, s.none)()
-            c.draw(outfit, dict(s.SURFACES[n], tiara=layer == 'tiara', layer=layer, item=name[4:-1] if layer == 'fan' else 'western'))
+            c.draw(outfit, dict(s.SURFACES[n], tiara=layer == 'tiara', hat='santa' if name == 'hat_' else None, layer=layer, item=name[4:-1] if layer == 'fan' else 'western'))
             files[name, n] = os.path.join(tmp, f'{name}{n}.svg')
             with open(files[name, n], 'w', encoding='utf-8') as fp:
                 fp.write(pen.svg())
@@ -205,7 +207,8 @@ def dye():
         c.FANS[k] = tuple(tag('fan', f) for f in fs)
     kinds = {c.shoes: 'foot', c.underskirt: 'skirt', c.overskirt: 'skirt', c.bodice: 'torso', c.bow: 'torso',
              g.boots: 'foot', g.petticoat: 'skirt', g.drapes: 'skirt', g.blouse: 'torso', g.chain: 'torso', g.collar: 'torso',
-             fu.zori: 'foot', fu.skirt: 'skirt', fu.bodice: 'torso', fu.eri: 'torso', fu.obi: 'torso'}
+             fu.zori: 'foot', fu.skirt: 'skirt', fu.bodice: 'torso', fu.eri: 'torso', fu.obi: 'torso',
+             sa.boots: 'foot', sa.petticoat: 'skirt', sa.skirt: 'skirt', sa.bodice: 'torso', sa.collar: 'torso'}
     dyed = {f: tag(kind, f) for f, kind in kinds.items()}
     c.trunk = tag('torso', c.trunk)
     for name in OUTFITS:
@@ -370,7 +373,8 @@ def main():
         for name, (i, k) in OUTFITS.items():
             mine = [h for h in hits.get((name, n), []) if h not in shared(n)]
             out.append([f'animation{i}.interval,bind', f'animation{i}.pattern0,add,{k + n},0,0,0', f'animation{i}.pattern1,add,{k + FRONT + n},0,0,0'] + [f'animation{i}.collisionex{j},{h}' for j, h in enumerate(mine)])
-        out.append([f'animation{TIARA[0]}.interval,bind', f'animation{TIARA[0]}.pattern0,add,{TIARA[1] + n},0,0,0'])
+        for i, k in (TIARA, HAT):
+            out.append([f'animation{i}.interval,bind', f'animation{i}.pattern0,add,{k + n},0,0,0'])
         for name, (i, k) in FANS.items():
             out.append([f'animation{i}.interval,bind', f'animation{i}.pattern0,add,{k + n},0,0,0'] + [f'animation{i}.collisionex{j},{h}' for j, h in enumerate(hits.get((name, n), []))])
         for i, k in OUTFITS.values():
@@ -399,7 +403,7 @@ def main():
         print(n, '当たり判定', *[sum('collisionex' in x for x in k) for k in groups])
     for n in (1010, 1011):  # お辞儀のコマ。コマの側に書いた着せ替えも SSP が重ねる
         blocks.append(f'surface{n}\n{{\n' + '\n\n'.join('\n'.join(k) for k in [[f'element0,base,surface{n}.png,0,0']] + dress(n)) + '\n}\n')
-    for name, k in (*((o + f, k + x) for o, (_, k) in OUTFITS.items() for f, x in (('', 0), ('_front', FRONT), ('_hand', HAND[1]))), ('tiara', TIARA[1]), *((f'fan_{o}', k) for o, (_, k) in FANS.items())):
+    for name, k in (*((o + f, k + x) for o, (_, k) in OUTFITS.items() for f, x in (('', 0), ('_front', FRONT), ('_hand', HAND[1]))), ('tiara', TIARA[1]), ('hat', HAT[1]), *((f'fan_{o}', k) for o, (_, k) in FANS.items())):
         for n in whole:
             blocks.append(f'surface{k + n}\n{{\nelement0,base,{name}_{n}.png,0,0\n}}\n')
     for name, k in (*((f'butler_{o}', k) for o, (_, k) in BUTLER.items()), *((f'tray_{o}', k) for o, (_, k) in TRAYS.items())):

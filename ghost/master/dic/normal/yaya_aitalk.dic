@@ -290,14 +290,14 @@ OnMinuteChange
 {
 	//---- 時間の分を見て 0 であれば時報。それ以外のときは重なり処理を行う
 	//---- 執務で集中している間は、時報を出さない（yaya_teatimer.dic）
-	//---- 三が日に入ったら晴れ着に着替え、過ぎたら元に戻す（yaya_etc.dic）。時報より先に見る
+	//---- クリスマスと三が日に入ったらその装いに着替え、過ぎたら元に戻す（yaya_etc.dic）。時報より先に見る
 
-	_newyear = ''
+	_holiday = ''
 	if TOINT(reference[3]) == 1 && !TM.Focusing {
-		_newyear = NewYear.Check
+		_holiday = Holiday.Check
 	}
-	if STRLEN(_newyear) != 0 {
-		_newyear
+	if STRLEN(_holiday) != 0 {
+		_holiday
 	}
 	elseif minute == 0 && !TM.Focusing{
 		//---- 分 = 0 だったので時報
@@ -507,6 +507,12 @@ DressupTalk.Random
 	if outfitnow == 'ガーベラ' {
 		DressupTalk.Random_ガーベラ
 	}
+	if outfitnow == 'サンタ' {
+		DressupTalk.Random_サンタ
+		if butlernow == 'トナカイ' {
+			'\u\s[10]\0\s[26]わたくしがサンタ、\w9\nあなたがトナカイ。\w9\n完璧な布陣ですわ。\w8\1そりがございません。\w8\0\s[2]\n\n先に言いなさい！\w8\1\n\n本日は、バスで参ります。\e'
+		}
+	}
 	if outfitnow == '振袖' {
 		DressupTalk.Random_振袖
 		if butlernow == '羽織袴' {
@@ -522,6 +528,9 @@ DressupTalk.Random
 		}
 		when '羽織袴' {
 			DressupTalk.Random_羽織袴
+		}
+		when 'トナカイ' {
+			DressupTalk.Random_トナカイ
 		}
 		when '白鳥' {
 			DressupTalk.Random_白鳥
@@ -602,6 +611,13 @@ DressupTalk.Random_ガーベラ : nonoverlap
 	'\u\s[10]\0\s[25]ガーベラは、まっすぐ\w9\n上を向いて咲きますのよ。\w8\1お嬢様は、横を向いて\w9\n照れておいでですが。\w8\0\s[9]\n\n今のは数に入りませんわ！\e'
 }
 
+DressupTalk.Random_サンタ : nonoverlap
+{
+	'\u\s[10]\0\s[27]よい子の名簿を\w9\n作りましたの。\w8\1拝見します。\w9\n‥\w5‥\w5一行目が、お嬢様ですが。\w8\0\s[26]\n\n当然ですわ。\e'
+	"\u\s[10]\0\s[26]%(username)への贈り物は、\w9\nもう決めてありますわ。\w8\1お嬢様が三日三晩、\w9\n悩まれたお品でございます。\w8\0\s[9]\n\nアンソニー！\e"
+	'\u\s[10]\0\s[3]煙突のある家が、\w9\nなかなかありませんのよ。\w8\1最近は、置き配で\w9\nよろしいかと。\w8\0\s[4]\n\n‥\w5‥\w5夢がありませんわ。\e'
+}
+
 DressupTalk.Random_振袖 : nonoverlap
 {
 	'\u\s[10]\0\s[27]この袖、便利ですのよ。\w9\nお菓子が三つは入りますわ。\w8\1四つ、入っております。\w8\0\s[2]\n\nどうして数を知っていますの！\e'
@@ -626,6 +642,13 @@ DressupTalk.Random_羽織袴 : nonoverlap
 {
 	'\u\s[10]\0\s[27]袴の裾、踏みませんの？\w8\1足が短うございますので、\w9\n踏むほど歩幅がございません。\w8\0\s[3]\n\n‥\w5‥\w5聞いて悪かったですわ。\e'
 	'\u\s[10]\0\s[25]その格好なら、\w9\nお抹茶も似合いそうですわね。\w8\1お点てしますか。\w8\0\s[1]\n\n‥\w5‥\w5苦いのは、少しだけに\w9\nしてちょうだい。\e'
+}
+
+DressupTalk.Random_トナカイ : nonoverlap
+{
+	'\u\s[10]\0\s[27]頭に三本、生えていますわね。\w8\1一本は自前でございます。\w8\0\s[3]\n\n‥\w5‥\w5見分けはつきますわよ。\e'
+	'\u\s[10]\0\s[0]その着ぐるみ、暑くありませんの？\w8\1顔に出ませんので、\w9\nご心配には及びません。\w8\0\s[2]\n\n暑いのではありませんの！\e'
+	'\u\s[10]\0\s[25]真っ赤なお鼻の‥\w5‥\w5\w8\1\s[10]笑いものでは、ございません。\w8\0\s[3]\n\n‥\w5‥\w5まだ何も\w9\n言っていませんわ。\e'
 }
 
 DressupTalk.Random_白鳥 : nonoverlap
