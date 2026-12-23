@@ -5,6 +5,8 @@ python surfaces.py 5 1011     指定した番号だけを描く
 python surfaces.py --sheet    描いてある絵を並べた見本 surfaces/sheet.png を作り直す
 python surfaces.py --no-tiara [番号...]
                               ティアラを外した姿で描く（surfaces_plain/、surfaces_<衣装>_plain/ に出す）
+python surfaces.py --no-rose [番号...]
+                              髪の白薔薇を外した姿で描く（surfaces_norose/ などに出す）
 python surfaces.py --hat witch  ティアラの代わりに帽子をかぶせる（claudia.py の HATS の名前。surfaces_hat_witch/ などに出す）
 python surfaces.py --outfit base [番号...]
                               ほかの衣装で描く（claudia.py の OUTFITS の名前。surfaces_base/ に出す）
@@ -505,13 +507,16 @@ if __name__ == '__main__':
     plain = '--no-tiara' in args
     if plain:
         args.remove('--no-tiara')
-    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces' + (f'_{outfit}' if outfit != 'dress' else '') + (f'_{item}' if item != 'western' else '') + ('_plain' if plain else '') + (f'_hat_{hat}' if hat else ''))
+    bare = '--no-rose' in args
+    if bare:
+        args.remove('--no-rose')
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces' + (f'_{outfit}' if outfit != 'dress' else '') + (f'_{item}' if item != 'western' else '') + ('_plain' if plain else '') + ('_norose' if bare else '') + (f'_hat_{hat}' if hat else ''))
     os.makedirs(here, exist_ok=True)
     done = []
     for n in [] if args == ['--sheet'] else map(int, args or SURFACES):
         c.start()
         UNDER.get(n, none)()
-        c.draw(outfit, dict(SURFACES[n], tiara=not plain, hat=hat, item=item))
+        c.draw(outfit, dict(SURFACES[n], tiara=not plain, rose=not bare, hat=hat, item=item))
         s = os.path.join(here, f'surface{n:02}.svg')
         with open(s, 'w', encoding='utf-8', newline='\n') as fp:
             fp.write(svg())

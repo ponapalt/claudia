@@ -36,6 +36,8 @@ sakura.bindgroup20.name,髪飾り,ティアラ
 sakura.bindgroup20.default,1
 sakura.bindgroup21.name,髪飾り,サンタ帽
 sakura.bindgroup22.name,髪飾り,魔女帽
+sakura.bindgroup25.name,髪の花,白薔薇
+sakura.bindgroup25.default,1
 sakura.bindgroup30.name,扇,洋扇
 sakura.bindgroup30.default,1
 sakura.bindgroup31.name,扇,和扇
@@ -61,12 +63,14 @@ sakura.menuitem6,20
 sakura.menuitem7,21
 sakura.menuitem8,22
 sakura.menuitem9,-
-sakura.menuitem10,30
-sakura.menuitem11,31
-sakura.menuitem12,32
-sakura.menuitem13,33
-sakura.menuitem14,34
-sakura.menuitem15,35
+sakura.menuitem10,25
+sakura.menuitem11,-
+sakura.menuitem12,30
+sakura.menuitem13,31
+sakura.menuitem14,32
+sakura.menuitem15,33
+sakura.menuitem16,34
+sakura.menuitem17,35
 
 // アンソニーの着せ替え。執事服と、お盆（トレイごと）
 kero.bindgroup10.name,執事服,燕尾服

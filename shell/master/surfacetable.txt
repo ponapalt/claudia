@@ -261,6 +261,15 @@ group,__disabled
 	34029,__parts
 	35010,__parts
 	35011,__parts
+	36000,__parts
+	36002,__parts
+	36004,__parts
+	36005,__parts
+	36008,__parts
+	36027,__parts
+	36029,__parts
+	37010,__parts
+	37011,__parts
 	90000,__parts
 	90002,__parts
 	90004,__parts

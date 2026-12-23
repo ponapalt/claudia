@@ -96,7 +96,7 @@ TalkToUser
 
 	//上から順に見て、最初に当てはまったものに返事する
 	if STRLEN(_dressup) != 0 {
-		//---- 「ハリセン持って」「ティアラ外して」など（yaya_etc.dic）
+		//---- 「ハリセン持って」「ティアラ外して」「薔薇を外して」など（yaya_etc.dic）
 		_dressup
 	}
 	elseif 'こんにちは' _in_ reference[1] || 'ごきげんよう' _in_ reference[1]{

@@ -197,7 +197,7 @@ foreach ($name in $Shell) {
     $og.DrawImage($bmp, (New-Object System.Drawing.Rectangle 0, 0, $W, $H), 0, 0, $bmp.Width, $bmp.Height, 'Pixel', $attr)
     $attr.Dispose(); $bmp.Dispose()
 
-    $c = Get-Dressed $dir @('surface0.png', 'dress_0.png', 'dress_front_0.png', 'tiara_0.png', 'fan_western_0.png', 'dress_hand_0.png')
+    $c = Get-Dressed $dir @('surface0.png', 'dress_0.png', 'dress_front_0.png', 'tiara_0.png', 'rose_0.png', 'fan_western_0.png', 'dress_hand_0.png')
     $a = Get-Dressed $dir @('surface10.png', 'butler_tailcoat_10.png', 'tray_tea_10.png')
     $cr = Get-Bounds $c
     $ar = Get-Bounds $a

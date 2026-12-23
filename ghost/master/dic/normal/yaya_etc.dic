@@ -100,7 +100,7 @@ OnShellChanged
 
 
 //------------------------------------------------------------------------------
-//着せ替え。シェル Premiere の衣装、ティアラ、扇と、アンソニーの執事服、お盆を替えたときに話す
+//着せ替え。シェル Premiere の衣装、ティアラ、髪の白薔薇、扇と、アンソニーの執事服、お盆を替えたときに話す
 //
 //SSP は、外したパーツ（Reference2 が 0）を NOTIFY で先に、着けたパーツ（1）を最後に GET で
 //知らせる。外した扇を fanbefore に覚えておき（一時変数）、着けた扇の知らせで話す。
@@ -131,6 +131,10 @@ OnDressupChanged
 	}
 	if reference[3] == '髪飾り' && reference[1] == 'ティアラ' {
 		DressupTalk.Tiara(TOINT(reference[2]))
+		return
+	}
+	if reference[3] == '髪の花' && reference[1] == '白薔薇' {
+		DressupTalk.Rose(TOINT(reference[2]))
 		return
 	}
 	if reference[3] == '執事服' && TOINT(reference[2]) != 0 {
@@ -248,6 +252,19 @@ DressupTalk.Tiara
 	else {
 		'\u\s[10]\0\s[0]今日は、ティアラはお休みですわ。\w8\1頭が軽くなられて何よりです。\w8\0\s[7]\n\nその言い方、\w9\n引っかかりますわね。\e'
 		'\u\s[10]\0\s[26]飾りなどなくても、\w9\n気品は隠せませんわ。\w8\1では、今のうちに磨いておきます。\w9\nお菓子の指の跡が、ずいぶんと。\w8\0\s[9]\n\nだ、黙って磨きなさい！\e'
+	}
+}
+
+//髪の白薔薇を着けた（_argv[0] が 1）、外した（0）
+DressupTalk.Rose
+{
+	if _argv[0] {
+		'\u\s[10]\0\s[25]やはり、髪には薔薇ですわね。\w8\1朝露は払ってございます。\w8\0\s[26]\n\nよろしい。\w9\n棘のほうは、\w9\nわたくしが受け持ちますわ。\e'
+		'\u\s[10]\0\s[0]どう、曲がっていなくて？\w8\1葉の先が、\w9\n一度ほど右へ。\w8\0\s[7]\n\n直してから言いなさい！\e'
+	}
+	else {
+		'\u\s[10]\0\s[0]薔薇は、花瓶で休ませますわ。\w8\1では、水を替えてまいります。\w8\0\s[25]\n\n一輪だけでも、\w9\n大切になさいな。\e'
+		'\u\s[10]\0\s[26]花を外しても、\w9\n華はここにありますもの。\w8\1‥\w5‥\w5。\w8\0\s[9]\n\n何か言いなさい！\e'
 	}
 }
 
@@ -388,7 +405,7 @@ DressupTalk.Request
 	_part = ''
 	_on   = 1
 
-	if !RE_SEARCH(_text, '持って|持ち替え|出して|見せて|替えて|換えて|変えて|かえて|貸して|着て|着替え|着けて|付けて|つけて|かぶって|被って|外して|はずして|取って|載せて|乗せて|のせて|運んで|(魔女|サンタ|トナカイ|おばけ|お化け|白鳥)になって|^(洋扇|和扇|ハリセン|ホタテ貝?|イチョウ|ピザ|ガーベラ|ドレス|振袖|サンタ帽?|魔女帽?|トナカイ|おばけ|お化け|ティアラ|白?燕尾服?|白衣|羽織袴|白鳥|(ショート)?ケーキ|お子様ランチ|たこ焼き|物体[XxＸ]|盆栽|爆弾|サーバー|鏡餅|かぼちゃ|カボチャ)$') {
+	if !RE_SEARCH(_text, '持って|持ち替え|出して|見せて|替えて|換えて|変えて|かえて|貸して|着て|着替え|着けて|付けて|つけて|かぶって|被って|外して|はずして|取って|載せて|乗せて|のせて|運んで|(魔女|サンタ|トナカイ|おばけ|お化け|白鳥)になって|^(洋扇|和扇|ハリセン|ホタテ貝?|イチョウ|ピザ|ガーベラ|ドレス|振袖|サンタ帽?|魔女帽?|トナカイ|おばけ|お化け|ティアラ|白?(薔薇|バラ)|白?燕尾服?|白衣|羽織袴|白鳥|(ショート)?ケーキ|お子様ランチ|たこ焼き|物体[XxＸ]|盆栽|爆弾|サーバー|鏡餅|かぼちゃ|カボチャ)$') {
 		''
 		return
 	}
@@ -444,6 +461,14 @@ DressupTalk.Request
 	elseif RE_SEARCH(_text, 'ティアラ') {
 		_cat  = '髪飾り'
 		_part = 'ティアラ'
+		if RE_SEARCH(_text, '外して|はずして|取って') {
+			_on = 0
+		}
+	}
+	//---- お庭の薔薇などの話と間違えないように、着け外しの言葉があるときだけ
+	elseif RE_SEARCH(_text, '(薔薇|バラ).*(着けて|付けて|つけて|外して|はずして|取って)|^白?(薔薇|バラ)$') {
+		_cat  = '髪の花'
+		_part = '白薔薇'
 		if RE_SEARCH(_text, '外して|はずして|取って') {
 			_on = 0
 		}
@@ -536,7 +561,7 @@ DressupTalk.Request
 		'\u\s[10]\0\s[3]この姿では、着替えられませんの。\w8\1「Premiere」の肖像画でしたら、\w9\nご用意がございます。\e'
 		return
 	}
-	if _part == fannow || _part == outfitnow || _part == butlernow || _part == traynow || (_cat == '髪飾り' && _on == (_part == Holiday.Hair)) {
+	if _part == fannow || _part == outfitnow || _part == butlernow || _part == traynow || (_cat == '髪飾り' && _on == (_part == Holiday.Hair)) || (_cat == '髪の花' && _on != roseoff) {
 		'\u\s[10]\0\s[7]よくご覧なさい。\w9\nもう、そのとおりですわ。\w8\1眼鏡をお持ちいたしましょうか。\e'
 		return
 	}
@@ -552,9 +577,9 @@ DressupTalk.Request
 //今の着せ替えの状態。起動、シェルの切り替え（NOTIFY）と、着せ替えのたび（GET）に届く
 //
 //持っている扇を fannow に、着ている衣装を outfitnow に、ティアラも帽子も無いかを tiaraoff に、
-//かぶっている帽子を hatnow に、アンソニーの執事服を butlernow に、お盆の上の物を traynow に覚える（どれも一時変数）。なで・つつきの反応（yaya_mouse.dic）、ランダムトーク
+//かぶっている帽子を hatnow に、髪の白薔薇を外しているかを roseoff に、アンソニーの執事服を butlernow に、お盆の上の物を traynow に覚える（どれも一時変数）。なで・つつきの反応（yaya_mouse.dic）、ランダムトーク
 //（yaya_aitalk.dic の DressupTalk.Random）、下の DressupTalk.Request が見る。着せ替えの無いシェルでは Reference が無く、
-//fannow、outfitnow、butlernow、traynow は空、tiaraoff は 0 になる。何も話さない
+//fannow、outfitnow、butlernow、traynow は空、tiaraoff と roseoff は 0 になる。何も話さない
 //------------------------------------------------------------------------------
 OnNotifyDressupInfo
 {
@@ -562,9 +587,10 @@ OnNotifyDressupInfo
 	outfitnow = ''
 	tiaraoff  = 0
 	hatnow    = ''
+	roseoff   = 0
 	butlernow = ''
 	traynow   = ''
-	SHIORI3FW.RegisterTempVar('fannow', 'outfitnow', 'tiaraoff', 'hatnow', 'butlernow', 'traynow')
+	SHIORI3FW.RegisterTempVar('fannow', 'outfitnow', 'tiaraoff', 'hatnow', 'roseoff', 'butlernow', 'traynow')
 
 	//キャラクターID [1] カテゴリ名 [1] パーツ名 [1] オプション [1] 有効 1 / 無効 0 [1] サムネイル
 	foreach reference.raw ; _part {
@@ -583,6 +609,9 @@ OnNotifyDressupInfo
 		}
 		if _f[1] == '髪飾り' && _f[2] == 'ティアラ' && TOINT(_f[4]) == 0 {
 			tiaraoff = 1
+		}
+		if _f[1] == '髪の花' && TOINT(_f[4]) == 0 {
+			roseoff = 1
 		}
 		if _f[1] == '髪飾り' && _f[2] != 'ティアラ' && TOINT(_f[4]) != 0 {
 			hatnow = _f[2]

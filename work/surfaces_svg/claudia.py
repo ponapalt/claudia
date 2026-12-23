@@ -955,10 +955,11 @@ def hair_ornaments():
         tiara()
         warp[0] = None
         emit('</g>')
-    emit('<g transform="translate(-37 13)"><g transform="translate(676 292) scale(1.08) translate(-676 -292)">')
-    rose(676, 292)
-    emit('</g>')
-    emit('</g>')
+    if now['look']['rose']:
+        emit('<g transform="translate(-37 13)"><g transform="translate(676 292) scale(1.08) translate(-676 -292)">')
+        rose(676, 292)
+        emit('</g>')
+        emit('</g>')
 
 
 EAR_TOP, EAR_HEIGHT = 370, 44  # 耳の上端の高さと、耳の縦の長さ。目（まつげの上端から下端まで約 50）より少し小さく、わずかに下に置く
@@ -1040,7 +1041,8 @@ LOOK = dict(
     item='western',  # 扇の種類（FANS の名前）
     tiara=True,  # ティアラを着けるか
     hat=None,  # ティアラの代わりにかぶる帽子（HATS の名前）
-    layer=None,  # 着せ替えのパーツだけを描く。cloth（服と腕）、front（服より手前の髪と腕。顔は描かない）、face（顔の肌の形）、outline（顔の輪郭線）、tiara（ティアラか帽子）、fan（扇）、hand（扇を握る手）。None は全部
+    rose=True,  # 髪の白薔薇を着けるか
+    layer=None,  # 着せ替えのパーツだけを描く。cloth（服と腕）、front（服より手前の髪と腕。顔は描かない）、face（顔の肌の形）、outline（顔の輪郭線）、ornament（ティアラ、帽子、白薔薇のうち、着けるもの）、fan（扇）、hand（扇を握る手）。None は全部
 )
 
 
@@ -1222,7 +1224,7 @@ def draw(outfit, look=None):
             wear('wrist')
 
     def figure():
-        if layer == 'tiara':
+        if layer == 'ornament':
             return group(k['head'], lambda: group(f'rotate({-TILT} 502 500)', hair_ornaments))
         if layer in ('face', 'outline'):
             return group(k['head'], face_shape if layer == 'face' else face_outline)
