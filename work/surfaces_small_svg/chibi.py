@@ -444,7 +444,8 @@ ARC_BOTTOM = [(30.4, 4.8, 'c'), (30.5, -5.5), (26.5, -13), (18, -17.6), (6, -18.
 c.EYE_TALL, c.EYE_INNER = 1, 0
 EYE_ARC = [(-24, -8, 'c'), (-10, -17.5), (6, -21.5), (22, -20), (31, -8, 'c')]
 FLOOR = 19.5  # 下まぶたの高さ。Premiere と同じく、瞳の底を平らに切って、細い線で締める
-FLOOR_LINE, FLOOR_END = 4, 21  # 線の太さと、目尻の側の端（瞳の中心から）
+FLOOR_LINE, FLOOR_END = 4, 21  # 線の太さと、目尻の側の端
+LOW = 23.5  # 瞳が上を向いたときの、下まぶたの線の高さ
 HOOD = .15
 
 
@@ -478,7 +479,10 @@ def eye(m, lid, gaze):
     s_ = -1 if m else 1
     d = (c.lid_shift(lid)(-8 * s_) if lid else 0) + hood(-8 * s_)
     emit(f'<g transform="scale({s_} 1)">')
-    with shape(c.move_lid(WHITE, lid), '#FFFEFD'):
+    # 瞳が上を向いて底から離れるときは、下まぶたを浅い弧にする
+    lifted = gaze[1] < -4
+    low = [(17, LOW - 1.6), (1, LOW), (-14, LOW - 1.4)]
+    with shape(c.move_lid(WHITE[:5] + [(30, 4), (26.5, 12)] + low + [(-20.5, 14), (-24, -2)] if lifted else WHITE, lid), '#FFFEFD'):
         emit(f'<g transform="translate({s_ * gaze[0]} {gaze[1]})">')
         with shape(IRIS, grad([(0, '#33205C'), (.42, '#5F409B'), (1, '#9A74D2')]), '#2B174C', 4):
             pen.fill(sp([(-23, 3), (-11, 6), (0, 7), (11, 6), (23, 3), (20, 28), (-20, 28)]), '#AF86EA')
@@ -490,9 +494,9 @@ def eye(m, lid, gaze):
         k = 1 - max(0, d) * .022
         for x, y, a, b in ((-9.5, -11 + d * .75, 6.6 * k, 7 * k), (10.5, 11, 3.6, 3.8)):
             pen.fill(oval(s_ * (x + gaze[0]), y + gaze[1] * .5, a, b), '#fff')
-    # 下まぶたの線。目頭の側は瞳の端で止め、目尻の側は瞳より外へ少し出す。視線と一緒に動かす
-    g = s_ * gaze[0]
-    pen.ink([(g - 16, FLOOR - 1.6), (g, FLOOR + .2), (g + 15, FLOOR - .7), (g + FLOOR_END, FLOOR - .7 - (FLOOR_END - 15) * .3)], '#2B174C', FLOOR_LINE, .2, .3)
+    # 下まぶたの区切り線。Premiere と同じく目に固定し、目尻の側は瞳より外へ少し出す。瞳が目頭へ寄ったときは、瞳の底を受ける所まで伸ばす
+    line = low[::-1] if lifted else [(max(-19, min(-16, s_ * gaze[0] - 13)), FLOOR - 1.6), (0, FLOOR + .2), (15, FLOOR - .7), (FLOOR_END, FLOOR - .7 - (FLOOR_END - 15) * .3)]
+    pen.ink(line, '#2B174C', FLOOR_LINE * (.65 if lifted else 1), .2, .3)  # 離れた線が濃いと、目のくまに見える
     emit('</g>')
 
 
@@ -688,7 +692,7 @@ POSE = {
             head='translate(-11 14) rotate(-3.5 521 621)', dip=38, droop=56, bow=36),
     5: dict(swing=24, back=(hand_on_hip,), front=(right_aloft,), head='translate(-2 -6) rotate(-3.5 521 621)'),
     8: dict(back=(arm_down,), front=(right_across,)),
-    27: dict(back=(arm_down,), front=(right_to_chin,), head='translate(0 6) rotate(-3.5 521 621)', gaze=(7, -6)),
+    27: dict(back=(arm_down,), front=(right_to_chin,), head='translate(0 6) rotate(-3.5 521 621)', gaze=(7, -8)),
     29: dict(stage='translate(2 -13)', back=(lambda: group('translate(10 -34)', forearm_low),), front=(lambda: group('translate(10 -34)', right_low), fist_up), curl_warp=flare, swing=16, body='translate(5 64) scale(1 .897)', skirt_stage='translate(5 -48) rotate(2 521 940) translate(521 940) scale(1.02 .74) translate(-521 -940)', shoes=dangling),
     1010: dict(back=(pinch_1, lambda: group('translate(18 32)', forearm_low)), front=(lambda: group('translate(18 32)', right_low),), head='translate(0 52) rotate(-3 521 621)', bow=10, curl='translate(-4 34)', body='translate(4 45)',
                skirt=dict(left=PINCH_1, right=dict(HALF, side=[(427, 926, 'c'), (390, 954), (350, 1000), (298, 1072), (250, 1144), (212, 1198), (186, 1238, 'c')], front=HALF['front'][:-1] + [(490, 960, 'c')]), extra=(pulled(256, 996), None), folds=([], FOLDS),
