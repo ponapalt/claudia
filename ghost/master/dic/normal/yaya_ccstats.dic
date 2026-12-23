@@ -1169,8 +1169,8 @@ CCS.OddTitles
 	if ARRAYSIZE(ccstrayset) >= 10 {
 		_list ,= CCS.Title('o.trayset', 'お盆に何でも載せる者', '十種すべて、\w9\n水平にお運びいたしました。')
 	}
-	if ARRAYSIZE(ccsbutlerset) >= 7 {
-		_list ,= CCS.Title('o.butlerset', '執事の衣装係', '七着すべて、袖を通しました。\w9\n二着には、袖がございませんが。')
+	if ARRAYSIZE(ccsbutlerset) >= 8 {
+		_list ,= CCS.Title('o.butlerset', '執事の衣装係', '八着すべて、袖を通しました。\w9\n二着には、袖がございませんが。')
 	}
 	if ccsrecord >= 20 {
 		_list ,= CCS.Title('o.record', '称号を気にしすぎる者', '功績録をお開きになるのは、\w9\nこれで二十回目でございます。')

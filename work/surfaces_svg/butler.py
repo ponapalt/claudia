@@ -1,6 +1,6 @@
 """アンソニーの着せ替え「執事服」。燕尾服（anthony.py）のほかの服。
 
-白燕尾、白衣、羽織袴、クリスマスの「トナカイ」、ハロウィンの「おばけ」と、なぜか混ざっている「白鳥」。どれを着ても、顔は 1 画素も変えない。
+白燕尾、白衣、羽織袴、クリスマスの「トナカイ」、ハロウィンの「おばけ」と、なぜか混ざっている「白鳥」と「お嬢様ドレス」。どれを着ても、顔は 1 画素も変えない。
 シェルでは幅 200px ほどに縮むので、5 より細い模様は描かない。
 
 import すると anthony.py の OUTFITS に加わる。足すときは、build_shell.py の BUTLER、シェルの descript.txt と surfacetable.txt にも足す。
@@ -9,6 +9,7 @@ python anthony.py --outfit haori [番号...]
 """
 from pen import *
 import anthony as a
+import claudia as c
 from anthony import AX, LN, SK, SKH, W, corner, ell, line, m
 
 
@@ -418,13 +419,87 @@ def sheet_tie():
         a.bow_tie()
 
 
+# ---------------------------------------------------------------- お嬢様ドレス: クローディアの「ドレス」（claudia.py）を、この体型の丈に詰めたもの。ティアラまで載せる
+DR, DRS, DRH, BR, BRL = c.DR, c.DRS, c.DRH, c.BR, c.BRL
+FI, FIS, FIL = '#FFF9F0', '#E9DCCF', '#8D7364'  # フリルと前布
+VIOLET = dict(CT=c.PU, CTS=c.PUS, CTH=c.PUH, SHS=FIS)
+
+
+def banded(p, w=17):
+    """茶色い縁取りと、金の線。"""
+    line(p, w + 8, LN)
+    line(p, w, BR)
+    line(p, 5, c.GO)
+
+
+def gown_skirt():
+    side = [(204, 958), (178, 1006), (138, 1090), (106, 1190), (88, 1284)]
+    hem = [(88, 1284), (200, 1314), (350, 1328), (AX, 1332)]
+    ruffle([(100, 1270), (220, 1296), (AX, 1310), (803, 1296), (923, 1270)], [(92, 1316), (214, 1340), (AX, 1352), (809, 1340), (931, 1316)], 17, 12, FI, FIS, FIL, 4.4, folds=.6)
+    with shape(corner(side) + hem[1:] + m(hem)[-2:0:-1] + corner(m(side))[::-1], grad([(0, DR), (.7, DR), (1, DRS)]), LN, W):
+        front = [(470, 930), (436, 1060), (384, 1200), (338, 1326)]
+        for q in both:
+            for z in ([(262, 930), (190, 1120), (140, 1310), (196, 1320), (238, 1120)], [(350, 930), (296, 1110), (244, 1330), (290, 1334), (334, 1120)]):
+                fill(sp(q([z[0] + ('c',)] + z[1:])), DRS, .8)
+            ink(q([(244, 980), (182, 1130), (146, 1260)]), DRH, 14, .4, .4, .8)
+        with shape(corner(front) + corner(m(front))[::-1], FI):
+            for q in both:
+                fill(sp(q([(484, 930, 'c'), (462, 1080), (424, 1340), (462, 1340), (486, 1080)])), FIS)
+            fill(sp([(430, 930), (AX, 1050), (593, 930)]), FIS)
+        for q in both:
+            banded(q(front))
+            # 裾の刺繍
+            for x, y, ang, l in ((216, 1262, -90, 76), (212, 1240, -140, 44), (222, 1240, -40, 44), (214, 1210, -132, 34), (222, 1210, -48, 34)):
+                (px, py), t = q([(x, y)])[0], ang if q is both[0] else 180 - ang
+                leaf(px, py, t, l, l * .42, c.GO)
+    banded([(94, 1280), (200, 1306), (350, 1320)], 13)
+    banded(m([(94, 1280), (200, 1306), (350, 1320)]), 13)
+
+
+def gown_bodice():
+    side = [(234, 700), (216, 780), (206, 880), (202, 950)]
+    neck = [(246, 690), (310, 742), (410, 782), (AX, 822)]
+    low = [(202, 950), (340, 984), (AX, 1034)]
+    with shape(corner(neck) + m(neck)[-2::-1] + m(side)[1:] + m(low)[1:-1] + [(AX, 1034, 'c')] + low[-2:0:-1] + side[::-1], grad([(0, DR), (1, DRS)])):
+        for q in both:
+            fill(sp(q([(180, 700), (244, 720), (236, 860), (240, 1000), (180, 1000)])), DRS, .8)
+            ink(q([(330, 790), (318, 880), (326, 960)]), DRH, 13, .4, .4, .8)
+            banded(q([(404, 782), (424, 880), (468, 1006)]), 11)
+    for q in both:
+        line(q(side))
+    banded([(202, 950), (340, 984), (AX, 1034, 'c'), (683, 984), (821, 950)])
+    top = neck[:-1] + [(AX, 822, 'c')] + m(neck)[-2::-1]
+    ruffle(top, [(x, y + 34) + tuple(r) for x, y, *r in top], 13, 9, FI, FIS, FIL, 4, folds=.6)
+
+
+def gown_sleeves():
+    for q in both:
+        with shape(q([(286, 628, 'c'), (238, 624), (186, 656), (150, 716), (150, 768), (186, 796), (240, 800), (278, 776, 'c'), (290, 700)]), FI, LN, W):
+            fill(sp(q([(290, 640), (262, 700), (250, 760), (190, 780), (146, 756), (160, 820), (300, 820)])), FIS)
+            for z in ([(196, 790), (190, 752), (200, 716)], [(240, 798), (236, 756), (246, 720)]):
+                ink(q(z), FIL, 5, .1, .7)
+        for w, col in ((18, LN), (9, c.GO)):
+            line(q([(158, 782), (196, 804), (244, 808), (276, 788)]), w, col)
+
+
+def gown_tiara():
+    """つのの根元に載せたティアラ。"""
+    base = [(356, 344), (400, 318), (454, 302), (AX, 297), (569, 302), (623, 318), (667, 344)]
+    for x, y, ang, l, w in ((384, 324, -122, 40, 19), (432, 306, -108, 54, 24)):
+        for q in both:
+            leaf(*q([(x, y)])[0], ang if q is both[0] else 180 - ang, l, w, c.GO, LN, 3.6)
+    metal(base, 13, line=LN)
+    c.gem(AX, 284, 15, 20)
+
+
 a.OUTFITS['white'] = ([recolor(a.tails, WHITE), a.feet, a.belly], [recolor(f_, WHITE) for f_ in (a.coat, a.shirt, a.arm_right, a.arm_left, a.lapels, a.flap)] + [recolor(a.bow_tie, LILAC), a.brooch])
 a.OUTFITS['lab'] = ([a.feet, a.belly], [lab_coat, recolor(a.shirt, LAB), necktie, recolor(a.arm_right, LAB), recolor(a.arm_left, LAB), recolor(a.lapels, LAB), lab_pocket])
 a.OUTFITS['haori'] = ([a.feet, hakama], [kimono, haori, haori_cord, sleeves])
 a.OUTFITS['swan'] = (a.BODY, [toe_shoes, leotard, swan, tutu, plume])
 a.OUTFITS['reindeer'] = ([suit, hooves], [suit_arms, antlers, hood, red_nose, harness])
+a.OUTFITS['gown'] = (a.BODY, [gown_skirt, gown_bodice, gown_sleeves, recolor(a.bow_tie, VIOLET), lambda: c.gem(AX, 693, 13, 16), gown_tiara])
 a.OUTFITS['ghost'] = ([], [sheet, sheet_hand, sheet_head, sheet_tie])
 # 当たり判定の塗り分けで、胴（Body）にしないもの。None はどこにもしない（下の部品を隠すだけ）
-a.KINDS = {a.feet: 'foot', toe_shoes: 'foot', plume: 'horn', hooves: 'foot', antlers: 'horn', hood: 'head', red_nose: 'head', suit_arms: None, sheet_hand: None, sheet_head: 'head', a.tails: None, a.arm_right: None, a.arm_left: None, a.bare_arms: None, sleeves: None, tutu: None}
+a.KINDS = {a.feet: 'foot', toe_shoes: 'foot', plume: 'horn', hooves: 'foot', antlers: 'horn', hood: 'head', red_nose: 'head', suit_arms: None, sheet_hand: None, sheet_head: 'head', a.tails: None, a.arm_right: None, a.arm_left: None, a.bare_arms: None, sleeves: None, tutu: None, gown_sleeves: None, gown_tiara: 'horn'}
 for f_, g_ in ((a.OUTFITS['white'][0][0], None), (a.OUTFITS['white'][1][2], None), (a.OUTFITS['white'][1][3], None), (a.OUTFITS['lab'][1][3], None), (a.OUTFITS['lab'][1][4], None)):
     a.KINDS[f_] = g_

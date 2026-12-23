@@ -28,6 +28,7 @@ import gerbera  # 衣装を OUTFITS に足す
 import furisode  # 同じく、振袖
 import santa  # 同じく、サンタと、サンタ帽
 import witch  # 同じく、魔女と、魔女帽
+import maid  # 同じく、メイド服と、ホワイトブリム、メイドキャップ
 import fans  # 扇の種類を FANS に足す
 from claudia import BR, BRH, BRL, BRS, DRD, DRS, GO, GOH, GOL, Skin, turn, wearing
 

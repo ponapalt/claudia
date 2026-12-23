@@ -24,6 +24,7 @@ import gerbera as g
 import furisode as fu
 import santa as sa
 import witch as wi
+import maid as md
 import claudia as c
 import surfaces as s
 import anthony as a
@@ -39,17 +40,17 @@ ANTHONY = (300 / 1536, 66, 200)
 FACE = (115, 90, 205, 165)  # 表情だけの差分で、絵が変わってよい範囲
 GROW = 3  # 表情のパーツの切り抜きを、違う画素から広げる幅（px）。たまたま土台と同じ色の画素が穴にならず、切り抜きを目で確かめやすい
 # 着せ替え。アニメーション ID、衣装のパーツのサーフェス番号（+ 姿の番号）、ファイル名の頭。メニューの名前は descript.txt に書く
-OUTFITS = {'dress': (10, 10000), 'gerbera': (11, 20000), 'furisode': (12, 70000), 'santa': (13, 80000), 'witch': (14, 90000)}
+OUTFITS = {'dress': (10, 10000), 'gerbera': (11, 20000), 'furisode': (12, 70000), 'santa': (13, 80000), 'witch': (14, 90000), 'maid': (15, 100000)}
 TIARA = (20, 30000)
-HATS = {'santa': (21, 32000), 'witch': (22, 34000)}  # 帽子
-HAT_FILE = {'santa': 'hat', 'witch': 'hat_witch'}  # ファイル名の頭
+HATS = {'santa': (21, 32000), 'witch': (22, 34000), 'brim': (23, 38000), 'mobcap': (24, 52000)}  # 帽子
+HAT_FILE = {'santa': 'hat', 'witch': 'hat_witch', 'brim': 'hat_brim', 'mobcap': 'hat_mobcap'}  # ファイル名の頭
 ROSE = (25, 36000)  # 髪の白薔薇。ティアラと帽子の手前、扇の奥に重ねる
 CHIN = 466  # 1024x1536 での、表情のパーツより下で、服より上の高さ。手前のパーツの髪はここから下だけを使う
 FRONT = 5000  # 衣装のパーツの番号に足すと、服より手前のパーツ（髪の先、腕）の番号になる
-CHIN_LINE = {'dress': (4,), 'gerbera': (4, 1010, 1011), 'furisode': (4, 1010, 1011), 'santa': (4, 1010, 1011), 'witch': (4, 1010, 1011)}  # 襟があごに深く重なり、輪郭線が隠れる姿。服のパーツに線を描き足す
+CHIN_LINE = {'dress': (4,), 'gerbera': (4, 1010, 1011), 'furisode': (4, 1010, 1011), 'santa': (4, 1010, 1011), 'witch': (4, 1010, 1011), 'maid': (4, 1010, 1011)}  # 襟があごに深く重なり、輪郭線が隠れる姿。服のパーツに線を描き足す
 FANS = {'western': (30, 40000), 'sensu': (31, 42000), 'harisen': (32, 44000), 'hotate': (33, 46000), 'icho': (34, 48000), 'pizza': (35, 50000)}
 # アンソニーの着せ替え。姿は 10 と 19 だけ（11 は 10 の服をそのまま使う）
-BUTLER = {'tailcoat': (10, 60000), 'white': (11, 60100), 'lab': (12, 60200), 'haori': (13, 60300), 'swan': (14, 60400), 'reindeer': (15, 60500), 'ghost': (16, 60600)}
+BUTLER = {'tailcoat': (10, 60000), 'white': (11, 60100), 'lab': (12, 60200), 'haori': (13, 60300), 'swan': (14, 60400), 'reindeer': (15, 60500), 'ghost': (16, 60600), 'gown': (17, 60700)}
 TRAYS = {'tea': (30, 61000), 'cake': (31, 61100), 'lunch': (32, 61200), 'takoyaki': (33, 61300), 'object_x': (34, 61400), 'bonsai': (35, 61500), 'bomb': (36, 61600), 'server': (37, 61700), 'kagamimochi': (38, 61800), 'pumpkin': (39, 61900)}
 HAND = (30, 8000)  # 扇を握る手。衣装のアニメーション ID とパーツの番号に足す。扇より手前になる ID にする
 
@@ -226,7 +227,8 @@ def dye():
              g.boots: 'foot', g.petticoat: 'skirt', g.drapes: 'skirt', g.blouse: 'torso', g.chain: 'torso', g.collar: 'torso',
              fu.zori: 'foot', fu.skirt: 'skirt', fu.bodice: 'torso', fu.eri: 'torso', fu.obi: 'torso',
              sa.boots: 'foot', sa.petticoat: 'skirt', sa.skirt: 'skirt', sa.bodice: 'torso', sa.collar: 'torso',
-             wi.boots: 'foot', wi.petticoat: 'skirt', wi.skirt: 'skirt', wi.bodice: 'torso', wi.collar: 'torso'}
+             wi.boots: 'foot', wi.petticoat: 'skirt', wi.skirt: 'skirt', wi.bodice: 'torso', wi.collar: 'torso',
+             md.boots: 'foot', md.petticoat: 'skirt', md.skirt: 'skirt', md.bodice: 'torso', md.collar: 'torso'}
     dyed = {f: tag(kind, f) for f, kind in kinds.items()}
     c.trunk = tag('torso', c.trunk)
     for name in OUTFITS:

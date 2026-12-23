@@ -15,6 +15,7 @@ from claudia import CX, GO, GOH, GOL, Skin, mir, tailored, dot
 
 # 白の影は青みの紫。暖色のドレスと見分けが付き、瞳の色ともそろう
 W, WS, WD, WL = '#FFFDFA', '#E5DBE8', '#CBBCD3', '#725F7C'
+FR, FRS, FRL = W, WS, WL  # 袖口のフリル。袖と違う色にする衣装（maid.py）のために分けてある
 NV, NVS, NVH, NVL = '#2B2235', '#1C1524', '#54466A', '#130D19'  # 限りなく黒に近い紫
 OR, ORS, ORH, ORL = '#EE7F32', '#C95A1E', '#F9A35C', '#8A3A12'
 GD = '#F2B63C'  # 布に刷った金の線
@@ -273,7 +274,7 @@ def chain():
 # ---------------------------------------------------------------- 袖、ケープ、襟元
 def sleeve(out_, in_, cuff, end, creases):
     """手首で絞った長袖。cuff は手首の二点、end はフリルの先の二点。"""
-    ruffle(cuff, end, 6, 6, W, WS, WL, 2.2)
+    ruffle(cuff, end, 6, 6, FR, FRS, FRL, 2.2)
     with shape(out_ + [cuff[0] + ('c',), cuff[1] + ('c',)] + in_[::-1], W, WL, 2.8):
         n = len(in_)
         fill(sp([in_[0]] + in_[1:] + [cuff[1]] + [(x + (a - x) * .3, y + (b - y) * .3) for (x, y, *_), (a, b, *_) in zip(in_, (out_ + [out_[-1]] * n)[:n])][::-1]), WS)
@@ -367,7 +368,7 @@ class Sleeve:
         """肘から手首まで。ふくらませて、手首の手前で絞る。"""
         P, Q = puffed(a, b, 0, at, lambda t: (1.1 if end else 1.02 + .08 * min(1, t * 3)) + .26 * math.sin(math.pi * min(1, t * 1.02)) ** .8 * (.5 + .5 * t))
         R0, R1 = puffed(a, b, at, at + .16, lambda t: 1.12 + .42 * t)
-        ruffle([R0[0], R1[0]], [R0[-1], R1[-1]], 6, 4, W, WS, WL, 2.2)
+        ruffle([R0[0], R1[0]], [R0[-1], R1[-1]], 6, 4, FR, FRS, FRL, 2.2)
         mx, my = (P[0][0] + Q[0][0]) / 2, (P[0][1] + Q[0][1]) / 2
         tip = [(mx + (x - mx) * 1.12, my + (y - my) * 1.12) for x, y in end]
         line = Q[::-1] + tip + P if end else None
