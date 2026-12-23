@@ -430,10 +430,11 @@ BODY = [feet, bare, bare_arms]
 OUTFITS = {'tailcoat': ([tails, feet, belly], [coat, shirt, arm_right, arm_left, lapels, flap, bow_tie, brooch])}
 # 着せ替え「お盆」。名前: トレイの上に描くもの
 TRAYS = {'tea': [saucer, cup, cookie]}
+PLATELESS = set()  # 銀のトレイを描かず、それ自体をトレイの代わりに持つ物
 
 
 def draw(n, outfit='tailcoat', item='tea', layer=None):
-    """layer は着せ替えのパーツの別。body は素体、wear は服だけ、tray はトレイと上の物だけ。None なら全部を描く。"""
+    """layer は着せ替えのパーツの別。body は素体、wear は服だけ、tray はトレイと上の物だけ（PLATELESS ならその物だけ）。None なら全部を描く。"""
     face, lift, under = SURFACES[n]
     behind, front = OUTFITS[outfit]
     if layer is None and outfit != 'tailcoat':
@@ -454,7 +455,8 @@ def draw(n, outfit='tailcoat', item='tea', layer=None):
     for f_ in front if layer != 'tray' else ():
         f_()
     if layer in (None, 'tray') and item:
-        tray()
+        if item not in PLATELESS:
+            tray()
         for f_ in TRAYS[item]:
             f_()
     emit('</g>')

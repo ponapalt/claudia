@@ -1,6 +1,6 @@
 """アンソニーの着せ替え「お盆」。紅茶とクッキー（anthony.py）のほかに、トレイへ載せる物。
 
-食べ物（ショートケーキ、お子様ランチ、たこ焼き、正月の鏡餅と門松、ハロウィンのかぼちゃ）、食べ物だったはずの物（物体X）、載せるべきでない物（盆栽、爆弾、サーバー、ロケット、スパモン）。
+食べ物（ショートケーキ、お子様ランチ、たこ焼き、正月の鏡餅と門松、ハロウィンのかぼちゃ）、食べ物だったはずの物（物体X）、載せるべきでない物（盆栽、爆弾、サーバー、ロケット、スパモン）、トレイの代わりに持つ物（滑走路、現代と戦時中の飛行甲板）。
 トレイの面は中心 (228, 790)、横 175、縦 25 の楕円。シェルでは幅 70px ほどに縮むので、大きな形と色で見分けさせる。
 x が 270 より右で y が 600 より上は顔に掛かるので、描かない。
 
@@ -8,6 +8,7 @@ import すると anthony.py の TRAYS に加わる。足すときは、build_she
 
 python anthony.py --tray bonsai [番号...]
 """
+from contextlib import contextmanager
 from pen import *
 import anthony as a
 from anthony import LN, W, ell, line, oval
@@ -401,4 +402,176 @@ def spamon():
             line([(x - 26, y - 3), (x + 26, y - 3)], 7)
 
 
-a.TRAYS.update(cake=[cake], lunch=[lunch], takoyaki=[takoyaki], object_x=[object_x], bonsai=[bonsai], bomb=[bomb], server=[server], kagamimochi=[kagamimochi], pumpkin=[pumpkin], kadomatsu=[kadomatsu], rocket=[rocket], spamon=[spamon])
+# ---------------------------------------------------------------- お盆の代わりに持つ物（PLATELESS。銀のトレイは描かない）
+def deck(u, v):
+    """甲板の上の点。u は左端 0 から右端 1、v は奥 0 から手前 1。"""
+    return 84 + 336 * u - (62 + 2 * u) * v + 42 * u * v, 742 + 66 * v
+
+
+def patch(u0, u1, v0, v1, col, op=1):
+    fill(poly([deck(u0, v0), deck(u1, v0), deck(u1, v1), deck(u0, v1)]), col, op)
+
+
+@contextmanager
+def craft(x, y, tilt=0, k=1.0):
+    """機体の座標系。左が機首、原点が胴の中ほど。tilt が正なら機首を上げる。"""
+    emit(f'<g transform="translate({x} {y}) rotate({tilt}) scale({k})">')
+    yield
+    emit('</g>')
+
+
+def crest(x, y, r):
+    """公爵家の白薔薇の印。実在の国籍標識や社章の代わりに付ける。"""
+    ell(x, y, r, r, '#5B3F8C')
+    for i in range(5):
+        t = math.radians(72 * i - 90)
+        ell(f'{x + r * .4 * math.cos(t):.1f}', f'{y + r * .4 * math.sin(t):.1f}', f'{r * .34:.1f}', f'{r * .34:.1f}', '#FFFFFF')
+    ell(x, y, r * .2, r * .2, '#D9B8A8')
+
+
+def runway():
+    """滑走路。芝生ごと切り出してある。管制塔と、離陸したばかりの旅客機つき。"""
+    rim = [deck(0, 0), deck(1, 0), deck(1, 1), deck(0, 1)]
+    (rx, ry), (lx, ly) = deck(1, 1), deck(0, 1)
+    # 切り口の土
+    with shape(None, '#9A6B42', LN, W, d=poly([deck(0, 1), deck(1, 1), deck(1, 0), (deck(1, 0)[0], 764), (rx, ry + 26), (lx, ly + 26)])):
+        fill(poly([(lx, ly + 14), (rx, ry + 14), (rx + 60, 760), (rx + 60, 860), (lx, 860)]), '#70492B')
+    with shape(None, '#79B84F', LN, W, d=poly(rim)):
+        patch(0, 1, .2, .84, '#F4F4F0')
+        patch(0, 1, .24, .8, '#4B4F5B')
+        # 進入端の縞、中心線
+        for v in (.29, .42, .55, .68):
+            patch(.05, .17, v, v + .07, '#FFFFFF')
+            patch(.86, .96, v, v + .07, '#FFFFFF')
+        for u in (.24, .39, .54, .69):
+            patch(u, u + .09, .47, .57, '#FFFFFF')
+        ell(*deck(.36, .52), 78, 9, '#1F222B', 'opacity=".45"')
+    for i in range(6):
+        ell(*deck(.06 + i * .176, .92), 5.5, 4.5, '#FFD93B')
+    # 管制塔
+    with shape(None, grad([(0, '#FFFFFF'), (1, '#B9BECC')], x2=1, y2=0), LN, W, d=poly([(348, 676), (380, 676), (386, 752), (342, 752)])):
+        pass
+    with shape(None, '#5FC6C9', LN, W, d=poly([(324, 640), (404, 640), (392, 680), (336, 680)])):
+        fill(poly([(330, 640), (352, 640), (342, 680), (330, 680)]), '#C9F3EE')
+        for x in (352, 376):
+            line([(x, 636), (x, 684)], 4)
+    with shape(None, '#E8573A', LN, W, d=poly([(322, 626), (406, 626), (406, 641), (322, 641)])):
+        pass
+    # 旅客機
+    with craft(186, 668, 13, 1.12):
+        with shape([(-12, -18, 'c'), (28, -18, 'c'), (70, -58, 'c'), (50, -61, 'c')], '#AEB5C4', LN, L):
+            pass
+        with shape([(66, -20, 'c'), (100, -78, 'c'), (130, -80, 'c'), (124, -14, 'c')], '#6B4AA0', LN, L):
+            crest(110, -52, 12)
+        with shape([(-132, 4), (-116, -16), (-82, -27), (50, -27), (134, -20, 'c'), (136, -8, 'c'), (72, 20), (-88, 25), (-122, 17)], '#FFFFFF', LN, W):
+            fill(sp([(-150, 8), (-60, 12), (60, 6), (150, -10), (150, 40), (-150, 40)]), '#C5CBDA')
+            fill(poly([(-122, -8), (-100, -20), (-90, -20), (-90, -6)]), '#26304A')
+            for i in range(7):
+                ell(-66 + i * 21, -9, 6, 6, '#3F6FB0')
+        with shape([(84, -10, 'c'), (112, -12, 'c'), (150, 6, 'c'), (130, 9, 'c')], '#DDE1EA', LN, L):
+            pass
+        with shape(None, '#8F97AA', LN, L, d=oval(4, 32, 23, 12)):
+            ell(-14, 32, 7, 12, '#3A3F4E')
+        with shape([(-26, 8, 'c'), (28, 6, 'c'), (92, 56, 'c'), (66, 60, 'c')], '#DDE1EA', LN, L):
+            pass
+
+
+def hull(col, dark, plates=()):
+    """甲板の下の船体。左が艦首。"""
+    (lx, ly), (rx, ry) = deck(0, 1), deck(1, 1)
+    with shape(None, col, LN, W, d=poly([(lx, ly), (rx, ry), deck(1, 0), (deck(1, 0)[0] - 4, 770), (rx - 10, ry + 40), (lx + 62, ly + 40)])):
+        fill(poly([(lx, ly + 24), (rx + 40, ry + 24), (rx + 40, ry + 60), (lx, ry + 60)]), dark)
+        for x in plates:
+            line([(x, ly), (x + 8, ly + 26)], 4, dark)
+
+
+def carrier():
+    """現代の飛行甲板。斜めの着艦帯と、射出される寸前のジェット機。"""
+    hull('#8D96A6', '#A33B35')
+    # 艦橋。奥の縁に立つ
+    line([(362, 654), (362, 622)], 7)
+    with shape(None, '#FFFFFF', LN, L, d=oval(362, 620, 13, 13)):
+        pass
+    line([(334, 654), (334, 636)], 6)
+    line([(322, 640), (346, 630)], 8)
+    with shape(None, grad([(0, '#B9C1CE'), (1, '#7F8898')], x2=1, y2=0), LN, W, d=poly([(308, 700), (322, 700), (322, 652), (384, 652), (384, 690), (398, 690), (398, 754), (308, 754)])):
+        fill(poly([(326, 664), (380, 664), (380, 677), (326, 677)]), '#26304A')
+        fill(poly([(312, 712), (394, 712), (394, 718), (312, 718)]), '#6A7282')
+    with shape(None, '#565C68', LN, W, d=poly([deck(0, 0), deck(1, 0), deck(1, 1), deck(0, 1)])):
+        # 着艦帯は斜め、射出路はまっすぐ
+        for a_, b in ((.06, .46), (.36, .82)):
+            p, q = deck(.99, a_), deck(.2, b + .3)
+            line([p, q], 6, '#FFFFFF')
+        for i in range(5):
+            t = i / 5
+            p, q = deck(.96 - .74 * t, .25 + .68 * t), deck(.96 - .74 * (t + .1), .25 + .68 * (t + .1))
+            line([p, q], 7, '#FFD93B', 'butt')
+        line([deck(.02, .3), deck(.5, .3)], 6, '#FFFFFF')
+    # 射出機の蒸気
+    for x, y, r in ((62, 782, 15), (92, 790, 18), (128, 787, 15)):
+        ell(x, y, r * 1.5, r * .7, '#FFFFFF', 'opacity=".85"')
+    with craft(178, 712, 4, 1.1):
+        for w, x, col in ((15, 186, '#E8452A'), (10, 164, '#FFB52E'), (5, 142, '#FFF6C8')):
+            fill(sp([(108, -w, 'c'), (134, -w * .8), (x, 0, 'c'), (134, w * .8), (108, w, 'c')]), col)
+        for x in (-64, 44):
+            line([(x, 14), (x - 4, 48)], 8)
+            ell(x - 5, 52, 10, 10, LN)
+        with shape([(42, -14, 'c'), (84, -70, 'c'), (106, -70, 'c'), (100, -10, 'c')], '#6D7688', LN, L):
+            pass
+        with shape([(-88, -8, 'c'), (-66, -32), (-38, -37), (-2, -16, 'c')], '#E9B64A', LN, L):
+            ink([(-70, -22), (-56, -30), (-40, -31)], '#FFF0BE', 6, .3, .3)
+        with shape([(-144, 6, 'c'), (-96, -9), (-50, -17), (50, -21), (112, -15, 'c'), (112, 14, 'c'), (20, 20), (-80, 17)], '#AEB7C6', LN, W):
+            fill(sp([(-150, 8), (-40, 6), (120, 2), (120, 40), (-150, 40)]), '#7F899B')
+            fill(poly([(-150, -20), (-116, -20), (-112, 30), (-150, 30)]), '#5A6272')
+        with shape([(56, -12, 'c'), (100, -80, 'c'), (124, -80, 'c'), (116, -8, 'c')], '#98A2B3', LN, L):
+            crest(103, -48, 11)
+        with shape([(-30, 4, 'c'), (44, 2, 'c'), (86, 40, 'c'), (44, 44, 'c')], '#C6CDD9', LN, L):
+            pass
+
+
+def old_carrier():
+    """戦時中の飛行甲板。板張りで、横へ寝かせた煙突と、発艦を待つプロペラ機。"""
+    hull('#77808A', '#56606A', (120, 180, 240, 300, 360))
+    # 小さな艦橋
+    line([(362, 676), (362, 616)], 7)
+    line([(344, 634), (380, 634)], 6)
+    with shape([(364, 618, 'c'), (398, 622), (396, 642), (364, 640, 'c')], '#FFFDF6', LN, L):
+        crest(380, 630, 8)
+    with shape(None, grad([(0, '#A3ABB2'), (1, '#6F7982')], x2=1, y2=0), LN, W, d=poly([(330, 706), (340, 706), (340, 674), (386, 674), (386, 706), (396, 706), (396, 754), (330, 754)])):
+        fill(poly([(344, 684), (382, 684), (382, 695), (344, 695)]), '#26304A')
+    with shape(None, '#C79A5E', LN, W, d=poly([deck(0, 0), deck(1, 0), deck(1, 1), deck(0, 1)])):
+        for i in range(1, 6):
+            line([deck(0, i / 6), deck(1, i / 6)], 3.6, '#97693A')
+        for u, v in ((.12, 0), (.36, 1), (.6, 0), (.82, 1), (.24, 2), (.5, 3), (.74, 2), (.12, 4), (.38, 5), (.64, 4), (.9, 5)):
+            line([deck(u, v / 6), deck(u, (v + 1) / 6)], 3.6, '#97693A')
+        for i in range(6):
+            patch(.03 + i * .165, .12 + i * .165, .74, .86, '#FFFDF6')
+        for u in (.8, .87, .94):
+            line([deck(u, .04), deck(u, .96)], 5, '#4A4038')
+        ell(*deck(.36, .5), 86, 10, '#4B3016', 'opacity=".45"')
+    with craft(190, 706, 9, 1.1):
+        for x in (-54, -12):
+            line([(x, 14), (x - 8, 50)], 8)
+            ell(x - 9, 55, 13, 13, LN)
+            ell(x - 9, 55, 5, 5, '#A9AEBA')
+        with shape([(76, -8, 'c'), (92, -46), (112, -58), (128, -44), (132, 2, 'c')], '#3F7048', LN, L):
+            pass
+        with shape([(-60, -20, 'c'), (-46, -42), (-14, -46), (16, -38), (44, -16, 'c')], '#BFE6EE', LN, L):
+            for x in (-34, -12, 10):
+                line([(x, -50), (x, -14)], 4)
+        with shape([(-98, -24, 'c'), (-50, -25), (20, -21), (90, -11), (136, -4), (132, 6), (70, 16), (-20, 25), (-98, 24, 'c')], '#4C8456', LN, W):
+            fill(sp([(-110, 8), (0, 10), (140, 0), (140, 40), (-110, 40)]), '#E6DFC6')
+        with shape([(-120, -14), (-112, -25), (-76, -27, 'c'), (-76, 27, 'c'), (-112, 25), (-120, 14)], '#3A3B46', LN, L):
+            ink([(-108, -14), (-84, -16)], '#8D90A2', 6, .3, .3)
+        crest(52, -3, 13)
+        with shape([(-66, 10, 'c'), (2, 8, 'c'), (52, 42), (40, 54), (4, 50)], '#4C8456', LN, L):
+            fill(poly([(-70, 6), (-50, 6), (12, 54), (0, 58)]), '#E8B93A')
+        # 回るプロペラ
+        ell(-126, 0, 12, 62, '#E9EEF5', f'opacity=".6"')
+        ell(-126, 0, 12, 62, 'none', f'stroke="{LN}" stroke-width="3.4"')
+        ink([(-131, -54), (-124, 0), (-121, 54)], LN, 10, .3, .3)
+        ell(-128, 0, 11, 10, '#E8B93A', f'stroke="{LN}" stroke-width="3.6"')
+
+
+a.PLATELESS |= {'runway', 'carrier', 'old_carrier'}
+a.TRAYS.update(cake=[cake], lunch=[lunch], takoyaki=[takoyaki], object_x=[object_x], bonsai=[bonsai], bomb=[bomb], server=[server], kagamimochi=[kagamimochi], pumpkin=[pumpkin], kadomatsu=[kadomatsu], rocket=[rocket], spamon=[spamon], runway=[runway], carrier=[carrier], old_carrier=[old_carrier])

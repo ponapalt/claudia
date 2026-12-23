@@ -107,6 +107,9 @@ kero.bindgroup39.name,お盆,かぼちゃ
 kero.bindgroup40.name,お盆,門松
 kero.bindgroup41.name,お盆,ロケット
 kero.bindgroup42.name,お盆,スパモン
+kero.bindgroup43.name,お盆,滑走路
+kero.bindgroup44.name,お盆,現代の飛行甲板
+kero.bindgroup45.name,お盆,戦時中の飛行甲板
 kero.bindoption0.group,執事服,mustselect
 kero.bindoption1.group,お盆,mustselect
 kero.menuitem0,10
@@ -131,3 +134,6 @@ kero.menuitem18,39
 kero.menuitem19,40
 kero.menuitem20,41
 kero.menuitem21,42
+kero.menuitem22,43
+kero.menuitem23,44
+kero.menuitem24,45
