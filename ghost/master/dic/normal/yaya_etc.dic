@@ -100,7 +100,7 @@ OnShellChanged
 
 
 //------------------------------------------------------------------------------
-//着せ替え。シェル Premiere の衣装、ティアラ、扇を替えたときに話す
+//着せ替え。シェル Premiere の衣装、ティアラ、扇と、アンソニーの執事服、お盆を替えたときに話す
 //
 //SSP は、外したパーツ（Reference2 が 0）を NOTIFY で先に、着けたパーツ（1）を最後に GET で
 //知らせる。外した扇を fanbefore に覚えておき（一時変数）、着けた扇の知らせで話す。
@@ -114,6 +114,20 @@ OnDressupChanged
 	}
 	if reference[3] == '髪飾り' && reference[1] == 'ティアラ' {
 		DressupTalk.Tiara(TOINT(reference[2]))
+		return
+	}
+	if reference[3] == '執事服' && TOINT(reference[2]) != 0 {
+		DressupTalk.Butler(reference[1])
+		return
+	}
+	if reference[3] == 'お盆' {
+		if TOINT(reference[2]) != 0 {
+			DressupTalk.Tray(reference[1])
+		}
+		else {
+			traybefore = reference[1]
+			SHIORI3FW.RegisterTempVar('traybefore')
+		}
 		return
 	}
 	if reference[3] != '扇' {
@@ -183,6 +197,13 @@ DressupTalk.Outfit
 		'\u\s[10]\0\s[26]クロード公爵家の色ですもの。\w9\nやはり、これが落ち着きますわ。\w8\1お嬢様、胴着の紐が\w9\n少々きつそうでございます。\w8\0\s[9]\n\nク、クッキーのせいでは\w9\nありませんわ！\e'
 		'\u\s[10]\0\s[28]いつものドレスに戻りましたわ。\w8\1先ほどのお召し物は、\w9\nお洗濯に出しておきます。\w8\0\s[3]\n\n‥\w5‥\w5裾の染みは、\w9\n見なかったことになさい。\e'
 	}
+	elseif _argv[0] == '振袖' {
+		'\u\s[10]\0\s[25]いかが？\w9\nこの袖の長さ、見事でしょう。\w8\1お茶に浸さぬよう、\w9\nお気をつけくださいませ。\w8\0\s[7]\n\nそんなこと、しませんわ。\w8\s[2]\n‥\w5‥\w5あっ。\e'
+		'\u\s[10]\0\s[26]金の髪に、深紅の着物。\w9\n似合ってしまうのが、罪ですわね。\w8\1帯の下のほうが、\w9\nほどけかけております。\w8\0\s[9]\n\n早く直しなさい！\e'
+		if butlernow == '羽織袴' {
+			'\u\s[10]\0\s[25]これで、おそろいですわね。\w8\1光栄でございます。\w9\n‥\w5‥\w5お嬢様、草履が\w9\n左右逆でございます。\w8\0\s[2]\n\nえっ！？\w8\1\n\n冗談でございます。\e'
+		}
+	}
 	elseif _argv[0] == 'ガーベラ' {
 		'\u\s[10]\0\s[25]ガーベラの花言葉は「希望」。\w9\nわたくしにぴったりですわ。\w8\1橙色のものは「我慢強さ」と\w9\n聞いております。\w8\0\s[9]\n\n‥\w5‥\w5そこは聞き流しなさい。\e'
 		'\u\s[10]\0\s[1]手袋がないと、\w9\n少し落ち着きませんわね。\w8\1お嬢様、指先にクッキーの粉が。\w8\0\s[9]\n\nみ、見ないでちょうだい！\e'
@@ -202,6 +223,116 @@ DressupTalk.Tiara
 	}
 }
 
+//アンソニーが執事服を着替えた（_argv[0] は着た服）。何を着ても、顔は変わらない
+DressupTalk.Butler
+{
+	CCS.HoldButler(_argv[0])
+
+	case _argv[0] {
+		when '燕尾服' {
+			if butlernow == '白鳥' {
+				'\0\s[0]\1\s[10]‥\w5‥\w5いつもの服に戻りました。\w8\0\s[8]あら、もうおしまいですの？\w8\1\n\n何のお話か、\w9\nわかりかねます。\e'
+				'\0\s[0]\1\s[10]着替えてまいりました。\w8\0\s[27]先ほどのあれは、\w9\n何だったのかしら。\w8\1\n\n幻覚でございます。\e'
+			}
+			else {
+				'\0\s[0]\1\s[10]やはり、燕尾服が\w9\nいちばん落ち着きます。\w8\0\s[26]見慣れた姿がいちばんですわ。\w8\1\n\n同じものが、あと六着\w9\nございます。\e'
+				'\0\s[0]\1\s[10]本日より、通常の勤務に\w9\n戻ります。\w8\0\s[3]いままでは、何の勤務でしたの。\e'
+			}
+		}
+		when '白燕尾' {
+			'\0\s[0]\1\s[10]夜会用の白でございます。\w8\0\s[25]あら、見違えましたわ。\w8\1\n\n紅茶をこぼしたら\w9\n終わりでございます。\w8\0\s[2]\n\nなぜ紅茶を持って着ますの！\e'
+			'\u\s[10]\0\s[26]白を着こなすとは、やりますわね。\w8\1黒いほうは、いま\w9\n洗濯中でございます。\w8\0\s[7]\n\n代わりでしたの。\e'
+		}
+		when '白衣' {
+			'\0\s[0]\1\s[10]研究所の皆様に合わせてみました。\w8\0\s[27]名札まで付けて。\w9\n‥\w5‥\w5写真も、その顔ですのね。\w8\1\n\nほかの顔は、ございません。\e'
+			'\0\s[0]\1\s[10]これより、茶葉の抽出実験を\w9\n始めます。\w8\0\s[7]紅茶を淹れるだけですわよね？\w8\1\n\n対照群は、水道水でございます。\e'
+		}
+		when '羽織袴' {
+			'\0\s[0]\1\s[10]京都にふさわしい装いを、と\w9\n思いまして。\w8\0\s[25]粋ですわね。\w9\nどこかの若旦那のようですわ。\w8\1\n\nお代は、お嬢様のお名前で。\w8\0\s[2]\n\nなんですって！？\e'
+			'\u\s[10]\0\s[27]羽織の紋、うちの薔薇ですわね。\w8\1お屋敷の蔵から出てまいりました。\w8\0\s[2]\n\nどうして公爵家の蔵に\w9\n袴がありますの！？\e'
+			if month == 1 && day <= 7 {
+				'\0\s[0]\1\s[10]新春の装いでございます。\w8\0\s[25]あら、めでたいこと。\w8\1\n\nお年玉でしたら、\w9\nいつでもお受けいたします。\w8\0\s[7]\n\n執事がもらう側ですの？\e'
+			}
+		}
+		when '白鳥' {
+			'\0\s[0]\1\s[10]‥\w5‥\w5\w8\0\s[2]‥\w5‥\w5‥\w5‥\w5\w8\1\n\nお茶が入りました。\w8\0\n\nその前に言うことが\w9\nありますでしょう！？\e'
+			'\0\s[2]\1\s[10]なぜか、箪笥に入っておりました。\w8\0なぜか着ましたの！？\w8\1\n\nなぜか、寸法が\w9\nぴったりでございました。\e'
+			"\0\s[3]\1\s[10]何か。\w8\0‥\w5‥\w5いいえ、何も。\w8\1\n\nご用命は、%(username)様から\w9\nいただきました。\w8\0\s[7]\n\n%(username)、\w9\nあとで話がありますわ。\e"
+		}
+	}
+}
+
+//アンソニーのお盆の上が替わった（_argv[0] は載せた物）。前に載っていた物は traybefore
+DressupTalk.Tray
+{
+	CCS.HoldTray(_argv[0])
+
+	//---- 続けざまに（前の載せ替えから 20 秒以内に）何度も載せ替えた
+	if GETSECCOUNT - TOINT(trayswapat) > 20 {
+		trayswaps = 0
+	}
+	trayswaps += 1
+	trayswapat = GETSECCOUNT
+	SHIORI3FW.RegisterTempVar('trayswaps', 'trayswapat')
+
+	if trayswaps >= 5 {
+		trayswaps = 0
+		'\0\s[0]\1\s[10]五度目の載せ替えでございます。\w8\0\s[27]厨房からここまで、\w9\n何往復したのかしら。\w8\1\n\n盆栽は、厨房には\w9\nございません。\e'
+		'\0\s[0]\1\s[10]少々、手首が\w9\n重くなってまいりました。\w8\0\s[9]選んでいるのは、\w9\nわたくしではなくてよ！\e'
+	}
+	else {
+		case _argv[0] {
+			when '紅茶とクッキー' {
+				if traybefore == '物体X' {
+					'\0\s[0]\1\s[10]お口直しの紅茶でございます。\w8\0\s[3]‥\w5‥\w5カップは、\w9\nきちんと洗いましたの？\w8\1\n\n三度。\e'
+				}
+				elseif traybefore == '爆弾' {
+					'\0\s[0]\1\s[10]処理が済みました。\w9\n紅茶をどうぞ。\w8\0\s[2]どこで済ませましたの！？\e'
+				}
+				elseif traybefore == 'サーバー' {
+					'\0\s[0]\1\s[10]サーバーは、元の棚へ\w9\n戻してまいりました。\w8\0\s[27]ケーブルは？\w8\1\n\n‥\w5‥\w5いま、挿してまいります。\e'
+				}
+				else {
+					'\0\s[0]\1\s[10]いつもの紅茶でございます。\w8\0\s[25]これですわ、これ。\w9\nやはり落ち着きますわね。\e'
+					'\0\s[0]\1\s[10]紅茶とクッキーを\w9\nお持ちいたしました。\w8\0\s[26]執事のお盆は、\w9\nこうでなくてはなりませんわ。\e'
+				}
+			}
+			when 'ショートケーキ' {
+				'\0\s[25]\1\s[10]本日のケーキでございます。\w8\0まあ！\w9\n苺が大きいですわ！\w8\1\n\n‥\w5‥\w5まだ、どなたの分とも。\w8\0\s[7]\n\nわたくしの分ですわ。\e'
+				'\0\s[0]\1\s[10]苺は、最初に召し上がりますか、\w9\n最後になさいますか。\w8\0\s[27]‥\w5‥\w5究極の選択ですわね。\w8\1\n\n毎回、最初でございます。\w8\0\s[9]\n\nでしたら聞かないで！\e'
+			}
+			when 'お子様ランチ' {
+				'\0\s[7]\1\s[10]お昼でございます。\w8\0わたくしを何歳だと\w9\n思っていますの。\w8\1\n\nでは、お下げいたします。\w8\0\s[9]\n\nま、待ちなさい。\w9\n旗は置いていきなさい。\e'
+				'\0\s[0]\1\s[10]旗は、クロード公爵家の\w9\n薔薇でございます。\w8\0\s[25]細やかですわね。\w8\1\n\n倒さずに召し上がるのが、\w9\n当家の作法でございます。\w8\0\s[2]\n\n初めて聞きましたわ！\e'
+			}
+			when 'たこ焼き' {
+				'\0\s[0]\1\s[10]焼きたてでございます。\w8\0\s[26]ふん、庶民の味ですわね。\w9\n‥\w5‥\w5はふっ。\w8\s[2]\nあ、あふいれふわ！\w8\1\n\n焼きたてと申し上げました。\e'
+				'\0\s[27]\1\s[10]たこ焼きでございます。\w8\0この丸さ、どうやって\w9\n作りますの？\w8\1\n\n千枚通しと、根気でございます。\w8\0\s[26]\n\nデバッグと同じですわね。\e'
+			}
+			when '物体X' {
+				'\0\s[2]\1\s[10]お嬢様がお作りになった\w9\nクッキーでございます。\w8\0‥\w5‥\w5いま、動きませんでした？\w8\1\n\nはい。\e'
+				'\0\s[3]\1\s[10]試作品でございます。\w8\0どうして、もやもやして\w9\n見えますの？\w8\1\n\n規制が掛かっております。\e'
+				'\0\s[9]\1\s[10]レシピどおりに作ったと\w9\n伺っておりますが。\w8\0れ、レシピどおりですわ！\w9\n途中までは！\w8\1\n\n残りの工程を、\w9\nお聞かせ願えますか。\e'
+			}
+			when '鏡餅' {
+				'\0\s[25]\1\s[10]鏡餅でございます。\w8\0めでたいですわね。\w9\nこちらは、いつ食べますの？\w8\1\n\n飾ってから、でございます。\w8\0\s[1]\n\n‥\w5‥\w5知っていますわ。\e'
+			}
+			when '盆栽' {
+				'\0\s[27]\1\s[10]盆栽でございます。\w8\0‥\w5‥\w5お盆だから、盆栽？\w8\1\n\n‥\w5‥\w5\w8\0\s[7]\n\n黙らないでくださる？\e'
+				'\0\s[0]\1\s[10]樹齢は、二百年ほどと\w9\n聞いております。\w8\0\s[2]それを片手で運びますの！？\w8\1\n\n両手がふさがりますと、\w9\n剪定ができませんので。\e'
+			}
+			when '爆弾' {
+				'\0\s[2]\1\s[10]お届け物でございます。\w8\0火がついていますわ！\w8\1\n\n受け取りのご署名を。\w8\0\s[7]\n\nするわけがありませんでしょう！\e'
+				'\0\s[2]\1\s[10]不発弾でございます。\w8\0どう見ても、発する気で\w9\n満ちていますわ！\w8\1\n\nご安心を。\w9\n金曜の夕方までは持ちます。\w8\0\s[4]\n\nいちばん困る時刻ですわ‥\w5‥\w5\e'
+			}
+			when 'サーバー' {
+				'\0\s[2]\1\s[10]サーバーをお持ちしました。\w8\0給仕という意味では\w9\nありませんわよ！\w8\1\n\nケーブルが抜けておりますが、\w9\n些細なことかと。\e'
+				'\0\s[3]\1\s[10]「落ちた」と伺いましたので、\w9\n拾ってまいりました。\w8\0そういう意味で落ちたのでは\w9\nありませんわ。\w8\1\n\nひとつ、赤く光っております。\e'
+			}
+		}
+	}
+}
+
 //------------------------------------------------------------------------------
 //話しかけられた言葉（_argv[0]）が着せ替えの頼みなら、着せ替えのスクリプトを返す。違えば空
 //（yaya_communicate.dic の TalkToUser から。着せ替えたあとのトークは OnDressupChanged が話す）
@@ -213,7 +344,7 @@ DressupTalk.Request
 	_part = ''
 	_on   = 1
 
-	if !RE_SEARCH(_text, '持って|持ち替え|出して|見せて|替えて|換えて|変えて|かえて|貸して|着て|着替え|着けて|付けて|つけて|外して|はずして|取って|^(洋扇|和扇|ハリセン|ホタテ貝?|イチョウ|ピザ|ガーベラ|ドレス|ティアラ)$') {
+	if !RE_SEARCH(_text, '持って|持ち替え|出して|見せて|替えて|換えて|変えて|かえて|貸して|着て|着替え|着けて|付けて|つけて|外して|はずして|取って|載せて|乗せて|のせて|運んで|^(洋扇|和扇|ハリセン|ホタテ貝?|イチョウ|ピザ|ガーベラ|ドレス|振袖|ティアラ|白?燕尾服?|白衣|羽織袴|白鳥|(ショート)?ケーキ|お子様ランチ|たこ焼き|物体[XxＸ]|盆栽|爆弾|サーバー|鏡餅)$') {
 		''
 		return
 	}
@@ -247,12 +378,78 @@ DressupTalk.Request
 		_cat  = '衣装'
 		_part = 'ガーベラ'
 	}
+	elseif RE_SEARCH(_text, '振袖|振り袖|着物|和服') {
+		_cat  = '衣装'
+		_part = '振袖'
+	}
 	elseif RE_SEARCH(_text, 'ドレス') {
 		_cat  = '衣装'
 		_part = 'ドレス'
 	}
+	//---- ここから、アンソニーの執事服とお盆
+	elseif RE_SEARCH(_text, '白燕尾|白い燕尾') {
+		_cat  = '執事服'
+		_part = '白燕尾'
+	}
+	elseif RE_SEARCH(_text, '燕尾') {
+		_cat  = '執事服'
+		_part = '燕尾服'
+	}
+	elseif RE_SEARCH(_text, '白衣') {
+		_cat  = '執事服'
+		_part = '白衣'
+	}
+	elseif RE_SEARCH(_text, '羽織|袴') {
+		_cat  = '執事服'
+		_part = '羽織袴'
+	}
+	elseif RE_SEARCH(_text, '白鳥|チュチュ') {
+		_cat  = '執事服'
+		_part = '白鳥'
+	}
+	elseif RE_SEARCH(_text, 'ケーキ') {
+		_cat  = 'お盆'
+		_part = 'ショートケーキ'
+	}
+	elseif RE_SEARCH(_text, 'お子様ランチ') {
+		_cat  = 'お盆'
+		_part = 'お子様ランチ'
+	}
+	elseif RE_SEARCH(_text, 'たこ焼き|タコ焼き|たこやき') {
+		_cat  = 'お盆'
+		_part = 'たこ焼き'
+	}
+	elseif RE_SEARCH(_text, '物体[XxＸ]') {
+		_cat  = 'お盆'
+		_part = '物体X'
+	}
+	elseif RE_SEARCH(_text, '鏡餅') {
+		_cat  = 'お盆'
+		_part = '鏡餅'
+	}
+	elseif RE_SEARCH(_text, '盆栽') {
+		_cat  = 'お盆'
+		_part = '盆栽'
+	}
+	elseif RE_SEARCH(_text, '爆弾') {
+		_cat  = 'お盆'
+		_part = '爆弾'
+	}
+	elseif RE_SEARCH(_text, 'サーバー') {
+		_cat  = 'お盆'
+		_part = 'サーバー'
+	}
+	elseif RE_SEARCH(_text, '紅茶|クッキー') {
+		_cat  = 'お盆'
+		_part = '紅茶とクッキー'
+	}
 
 	if _part == '' {
+		''
+		return
+	}
+	if _cat == 'お盆' && (traynow == '' || (_part == '紅茶とクッキー' && _part == traynow)) {
+		//---- お盆の無いシェルや、もう出ている紅茶は、ふつうの話しかけとして返事する
 		''
 		return
 	}
@@ -261,8 +458,13 @@ DressupTalk.Request
 		'\u\s[10]\0\s[3]この姿では、着替えられませんの。\w8\1「Premiere」の肖像画でしたら、\w9\nご用意がございます。\e'
 		return
 	}
-	if _part == fannow || _part == outfitnow || (_part == 'ティアラ' && _on != tiaraoff) {
+	if _part == fannow || _part == outfitnow || _part == butlernow || _part == traynow || (_part == 'ティアラ' && _on != tiaraoff) {
 		'\u\s[10]\0\s[7]よくご覧なさい。\w9\nもう、そのとおりですわ。\w8\1眼鏡をお持ちいたしましょうか。\e'
+		return
+	}
+	if _cat == '執事服' || _cat == 'お盆' {
+		//---- \1 の着せ替えは、\1 に切り替えてから頼む
+		"\1\![bind,%(_cat),%(_part),%(_on)]\e"
 		return
 	}
 	"\![bind,%(_cat),%(_part),%(_on)]\e"
@@ -271,17 +473,19 @@ DressupTalk.Request
 //------------------------------------------------------------------------------
 //今の着せ替えの状態。起動、シェルの切り替え（NOTIFY）と、着せ替えのたび（GET）に届く
 //
-//持っている扇を fannow に、着ている衣装を outfitnow に、ティアラを外しているかを tiaraoff に
-//覚える（どれも一時変数）。なで・つつきの反応（yaya_mouse.dic）、ランダムトーク
+//持っている扇を fannow に、着ている衣装を outfitnow に、ティアラを外しているかを tiaraoff に、
+//アンソニーの執事服を butlernow に、お盆の上の物を traynow に覚える（どれも一時変数）。なで・つつきの反応（yaya_mouse.dic）、ランダムトーク
 //（yaya_aitalk.dic の DressupTalk.Random）、下の DressupTalk.Request が見る。着せ替えの無いシェルでは Reference が無く、
-//fannow と outfitnow は空、tiaraoff は 0 になる。何も話さない
+//fannow、outfitnow、butlernow、traynow は空、tiaraoff は 0 になる。何も話さない
 //------------------------------------------------------------------------------
 OnNotifyDressupInfo
 {
 	fannow    = ''
 	outfitnow = ''
 	tiaraoff  = 0
-	SHIORI3FW.RegisterTempVar('fannow', 'outfitnow', 'tiaraoff')
+	butlernow = ''
+	traynow   = ''
+	SHIORI3FW.RegisterTempVar('fannow', 'outfitnow', 'tiaraoff', 'butlernow', 'traynow')
 
 	//キャラクターID [1] カテゴリ名 [1] パーツ名 [1] オプション [1] 有効 1 / 無効 0 [1] サムネイル
 	foreach reference.raw ; _part {
@@ -292,10 +496,132 @@ OnNotifyDressupInfo
 		if _f[1] == '衣装' && TOINT(_f[4]) != 0 {
 			outfitnow = _f[2]
 		}
+		if _f[1] == '執事服' && TOINT(_f[4]) != 0 {
+			butlernow = _f[2]
+		}
+		if _f[1] == 'お盆' && TOINT(_f[4]) != 0 {
+			traynow = _f[2]
+		}
 		if _f[1] == '髪飾り' && _f[2] == 'ティアラ' && TOINT(_f[4]) == 0 {
 			tiaraoff = 1
 		}
 	}
+}
+
+
+//******************************************************************************
+//三が日の晴れ着
+//
+//1 月 1 日から 3 日のあいだに一度だけ、クローディアは振袖と和扇（ティアラは外す）、アンソニーは羽織袴と鏡餅に着替え、
+//過ぎたら、着替える前の姿に戻す。着替えたあとで利用者が替えたものには、もう手を出さない。
+//着せ替えのあるシェル（Premiere）でだけ動く。OnMinuteChange（yaya_aitalk.dic）から、話せるときに呼ばれる
+//
+//  nydone                              最後に着替えた年
+//  nyon                                着替えたままで、まだ戻していなければ 1
+//  nyoutfit nyfan nytiara nybutler nytray  着替える前の衣装、扇、ティアラ（着けていれば 1）、執事服、お盆
+//******************************************************************************
+NewYear.Check
+{
+	NewYear.Step(month == 1 && day <= 3, year)
+}
+
+//_argv[0] は三が日なら 1、_argv[1] は年。着替えるときは、そのスクリプトを返す。何もしないときは空
+NewYear.Step
+{
+	if outfitnow == '' || butlernow == '' {
+		''
+		return
+	}
+	if _argv[0] && TOINT(nydone) != _argv[1] {
+		if TOINT(nyon) == 0 {
+			nyoutfit = outfitnow
+			nyfan    = fannow
+			nytiara  = 1 - tiaraoff
+			nybutler = butlernow
+			nytray   = traynow
+		}
+		nydone = _argv[1]
+		nyon   = 1
+		if day == 1 {
+			//---- 元日のあいさつ（SeasonTalk.Day）と重ねない
+			SeasonTalk.DoneDate = "%(year)/%(month)/%(day)"
+		}
+		_bind = NewYear.Bind('振袖', '和扇', 0, '羽織袴', '鏡餅')
+		_bind + NewYear.Greet
+		return
+	}
+	if !_argv[0] && TOINT(nyon) != 0 {
+		nyon = 0
+		//---- 三が日の装いのままのものだけを戻す
+		_outfit = outfitnow
+		_fan    = fannow
+		_tiara  = 1 - tiaraoff
+		_butler = butlernow
+		_tray   = traynow
+		if _outfit == '振袖' {
+			_outfit = nyoutfit
+			_tiara  = nytiara
+		}
+		if _fan == '和扇' { _fan = nyfan }
+		if _butler == '羽織袴' { _butler = nybutler }
+		if _tray == '鏡餅' { _tray = nytray }
+		_bind = NewYear.Bind(_outfit, _fan, _tiara, _butler, _tray)
+		if _bind == '' {
+			''
+			return
+		}
+		_bind + NewYear.Over
+		return
+	}
+	''
+}
+
+//今の姿から、指定の姿（衣装、扇、ティアラ、執事服、お盆）へ着替えるタグ。同じものは省く。
+//替えるたびのトークが出ないように bind-noevent を使い、覚えている姿もここで書き換える
+NewYear.Bind
+{
+	_s = ''
+	if outfitnow != _argv[0] {
+		_s += '\![bind-noevent,衣装,' + _argv[0] + ',1]'
+	}
+	if fannow != _argv[1] {
+		_s += '\![bind-noevent,扇,' + _argv[1] + ',1]'
+	}
+	if tiaraoff != 1 - _argv[2] {
+		_s += '\![bind-noevent,髪飾り,ティアラ,' + TOSTR(_argv[2]) + ']'
+	}
+	if STRLEN(_s) != 0 {
+		_s = '\0' + _s
+	}
+	_k = ''
+	if butlernow != _argv[3] {
+		_k += '\![bind-noevent,執事服,' + _argv[3] + ',1]'
+	}
+	if traynow != _argv[4] {
+		_k += '\![bind-noevent,お盆,' + _argv[4] + ',1]'
+	}
+	if STRLEN(_k) != 0 {
+		_s += '\1' + _k
+	}
+	outfitnow = _argv[0]
+	fannow    = _argv[1]
+	tiaraoff  = 1 - _argv[2]
+	butlernow = _argv[3]
+	traynow   = _argv[4]
+	SHIORI3FW.RegisterTempVar('fannow', 'outfitnow', 'tiaraoff', 'butlernow', 'traynow')
+	_s
+}
+
+NewYear.Greet
+{
+	"\1\s[10]\0\s[28]あけましておめでとう、%(username)。\w9\n三が日は、晴れ着で\w9\nお相手いたしますわ。\w8\1本年も、お嬢様ともども\w9\nよろしくお願い申し上げます。\w8\0\s[26]\n\nさあ、存分に褒めなさい。\e"
+	"\1\s[10]\0\s[25]ご覧なさい、%(username)。\w9\nお正月の晴れ着ですわ！\w8\1あけまして\w9\nおめでとうございます。\w8\0\s[2]\n\n‥\w5‥\w5先に言われましたわ！\w8\s[28]\nあけましておめでとう。\e"
+}
+
+NewYear.Over
+{
+	"\1\s[10]\0\s[0]三が日も、終わりですわね。\w9\n晴れ着は仕舞いましたわ。\w8\1お餅は、まだ二十個ほど\w9\nございます。\w8\0\s[3]\n\n‥\w5‥\w5しばらくは、お餅ですわね。\e"
+	"\1\s[10]\0\s[26]さあ、%(username)。\w9\nいつもの装いで、\w9\n今年も働きますわよ。\w8\1お嬢様、帯を外されて\w9\nほっとしておいでです。\w8\0\s[9]\n\nそ、そんなことありませんわ！\e"
 }
 
 

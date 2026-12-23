@@ -6,7 +6,8 @@ python build_shell.py --hits   当たり判定の塗り分け図（surfaces/hits
 - 画像: クローディアは 1024x1536 を 333x500 に縮小する。アンソニーは高さ 300 に縮小し、333x500 の下端中央に置く。
   表情だけの差分は、土台の絵と違う画素を GROW だけ広げた範囲で切り出したパーツにする（重ねると、元の絵と 1 画素も違わない）
 - 着せ替え: 素体の上に、服と腕、服より手前の髪の先と腕、ティアラ、扇、扇を握る手の順に重ねる。
-  握る手は衣装で違う（手袋か素手か、袖口）ので、衣装の addid（descript.txt）で一緒に出す
+  握る手は衣装で違う（手袋か素手か、袖口）ので、衣装の addid（descript.txt）で一緒に出す。
+  アンソニーは、素体の上に、執事服、お盆（トレイと上の物）の順に重ねる
 - 当たり判定: 部品ごとに 1 色で塗った絵を SVG から描かせ、見えている形を多角形（collisionex の polygon）に起こす。
   手前の部品に隠れた所は、手前の判定になる。どの部品がどの判定かは TAGS と regions にある
 - surfaces.txt はこのスクリプトが書く。手で直さないこと（descript.txt と surfacetable.txt は手で書く）
@@ -20,9 +21,12 @@ from PIL import Image
 
 import pen
 import gerbera as g
+import furisode as fu
 import claudia as c
 import surfaces as s
 import anthony as a
+import butler  # noqa: F401  anthony の OUTFITS に服を足す
+import trays  # noqa: F401  anthony の TRAYS に、お盆の上の物を足す
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'surfaces')
@@ -33,12 +37,15 @@ ANTHONY = (300 / 1536, 66, 200)
 FACE = (115, 90, 205, 165)  # 表情だけの差分で、絵が変わってよい範囲
 GROW = 3  # 表情のパーツの切り抜きを、違う画素から広げる幅（px）。たまたま土台と同じ色の画素が穴にならず、切り抜きを目で確かめやすい
 # 着せ替え。アニメーション ID、衣装のパーツのサーフェス番号（+ 姿の番号）、ファイル名の頭。メニューの名前は descript.txt に書く
-OUTFITS = {'dress': (10, 10000), 'gerbera': (11, 20000)}
+OUTFITS = {'dress': (10, 10000), 'gerbera': (11, 20000), 'furisode': (12, 70000)}
 TIARA = (20, 30000)
 CHIN = 466  # 1024x1536 での、表情のパーツより下で、服より上の高さ。手前のパーツの髪はここから下だけを使う
 FRONT = 5000  # 衣装のパーツの番号に足すと、服より手前のパーツ（髪の先、腕）の番号になる
-CHIN_LINE = {'dress': (4,), 'gerbera': (4, 1010, 1011)}  # 襟があごに深く重なり、輪郭線が隠れる姿。服のパーツに線を描き足す
+CHIN_LINE = {'dress': (4,), 'gerbera': (4, 1010, 1011), 'furisode': (4, 1010, 1011)}  # 襟があごに深く重なり、輪郭線が隠れる姿。服のパーツに線を描き足す
 FANS = {'western': (30, 40000), 'sensu': (31, 42000), 'harisen': (32, 44000), 'hotate': (33, 46000), 'icho': (34, 48000), 'pizza': (35, 50000)}
+# アンソニーの着せ替え。姿は 10 と 19 だけ（11 は 10 の服をそのまま使う）
+BUTLER = {'tailcoat': (10, 60000), 'white': (11, 60100), 'lab': (12, 60200), 'haori': (13, 60300), 'swan': (14, 60400)}
+TRAYS = {'tea': (30, 61000), 'cake': (31, 61100), 'lunch': (32, 61200), 'takoyaki': (33, 61300), 'object_x': (34, 61400), 'bonsai': (35, 61500), 'bomb': (36, 61600), 'server': (37, 61700), 'kagamimochi': (38, 61800)}
 HAND = (30, 8000)  # 扇を握る手。衣装のアニメーション ID とパーツの番号に足す。扇より手前になる ID にする
 
 
@@ -139,6 +146,20 @@ def costume_pictures(ns, tmp):
     return {k: p for k, p in pics.items() if k[0] not in ('face', 'outline')}
 
 
+def butler_pictures(ns, tmp):
+    """アンソニーの着せ替えの絵を描いて、(名前, 番号) → 配列にする。"""
+    files = {}
+    for n in ns:
+        for name, look in [('surface', dict(layer='body'))] + [(f'butler_{o}_', dict(outfit=o, layer='wear')) for o in BUTLER] + [(f'tray_{t}_', dict(item=t, layer='tray')) for t in TRAYS]:
+            c.start()
+            a.draw(n, **look)
+            files[name, n] = os.path.join(tmp, f'{name}{n}.svg')
+            with open(files[name, n], 'w', encoding='utf-8') as fp:
+                fp.write(pen.svg())
+    c.render(files.values())
+    return {k: tidy(place(Image.open(f[:-3] + 'png').convert('RGBA'), ANTHONY)) for k, f in files.items()}
+
+
 # ---------------------------------------------------------------- 当たり判定
 # 塗り分けの色。元の絵に出てこない色にする
 INK = dict(fan='#00FF01', face='#FF00FE', hair='#0100FF', crown='#FF8001', rose='#01FFA0', torso='#00FFFE', skirt='#FEFF00', foot='#FF0001',
@@ -183,8 +204,9 @@ def dye():
     for k, fs in c.FANS.items():
         c.FANS[k] = tuple(tag('fan', f) for f in fs)
     kinds = {c.shoes: 'foot', c.underskirt: 'skirt', c.overskirt: 'skirt', c.bodice: 'torso', c.bow: 'torso',
-             g.boots: 'foot', g.petticoat: 'skirt', g.drapes: 'skirt', g.blouse: 'torso', g.chain: 'torso', g.collar: 'torso'}
-    dyed = {f: tag(k, f) for f, k in kinds.items()}
+             g.boots: 'foot', g.petticoat: 'skirt', g.drapes: 'skirt', g.blouse: 'torso', g.chain: 'torso', g.collar: 'torso',
+             fu.zori: 'foot', fu.skirt: 'skirt', fu.bodice: 'torso', fu.eri: 'torso', fu.obi: 'torso'}
+    dyed = {f: tag(kind, f) for f, kind in kinds.items()}
     c.trunk = tag('torso', c.trunk)
     for name in OUTFITS:
         o = dict(c.OUTFITS[name])
@@ -192,29 +214,34 @@ def dye():
             o[layer] = [dyed.get(f, f) for f in o[layer]]
         o['fan'] = False  # 扇は種類ごとに別の図にする
         c.OUTFITS[name] = o
-    for names, k in ((('tray', 'saucer', 'cup', 'cookie'), 'tray'), (('horn',), 'horn'), (('head',), 'head'),
-                     (('feet',), 'foot'), (('belly', 'coat', 'shirt', 'lapels', 'flap', 'bow_tie', 'brooch'), 'body')):
-        for n in names:
-            setattr(a, n, tag(k, getattr(a, n)))
+    a.head, a.horn = tag('head', a.head), tag('horn', a.horn)
+    for o, layers in a.OUTFITS.items():
+        a.OUTFITS[o] = tuple([tag(k, f) if (k := a.KINDS.get(f, 'body')) else f for f in fs] for fs in layers)
+    a.BODY = [tag(k, f) if (k := a.KINDS.get(f, 'body')) else f for f in a.BODY]
+    a.tray = tag('tray', a.tray)
+    for o, fs in a.TRAYS.items():
+        a.TRAYS[o] = [tag('tray', f) for f in fs]
 
 
 def dyed_pictures(ns, tmp):
-    """塗り分け図を描いて、(衣装か扇の種類, 番号) → 1024x1536 の配列にする。アンソニーは None。
+    """塗り分け図を描いて、(衣装か扇の種類, 番号) → 1024x1536 の配列にする。アンソニーは、執事服かお盆の種類。
 
-    衣装の図に扇は描かない。扇の判定は着せ替えの側に書き、ほかの判定より手前になる。"""
+    衣装の図に扇は、執事服の図にトレイは描かない。どちらの判定も着せ替えの側に書き、ほかの判定より手前になる。"""
     dye()
     files = {}
-    for o, n in [(o, n) for n in ns for o in ([None] if n in s.ANTHONY else [*OUTFITS, *FANS])]:
+    for o, n in [(o, n) for n in ns for o in ([*BUTLER, *TRAYS] if n in s.ANTHONY else [*OUTFITS, *FANS])]:
         c.start()
         pen.defs.extend(map(flat, INK))
         if o in FANS:
             # 扇と、その手前の手
             c.draw('body', dict(s.SURFACES[n], layer='fan', item=o))
             c.draw('body', dict(s.SURFACES[n], layer='hand'))
-        elif o:
-            c.draw(o, s.SURFACES[n])
+        elif o in TRAYS:
+            a.draw(n, item=o, layer='tray')
+        elif o in BUTLER:
+            a.draw(n, o, item=None)
         else:
-            a.draw(n)
+            c.draw(o, s.SURFACES[n])
         files[o, n] = os.path.join(tmp, f'hit_{o}_{n}.svg')
         with open(files[o, n], 'w', encoding='utf-8') as fp:
             fp.write(pen.svg())
@@ -230,7 +257,7 @@ def regions(pic, n):
         brow = 415  # 眉のすぐ上。ここから上とひれが Head、下が Face
         # 目鼻は塗り分けの外なので、頭の形の穴として埋める
         head = close(is_['head'], 91)
-        return dict(Tray=close(is_['tray'], 9), Head=is_['horn'] | head & (y < brow), Face=head & (y >= brow),
+        return dict(Head=is_['horn'] | head & (y < brow), Face=head & (y >= brow),
                     Foot=is_['foot'], Body=close(is_['body'], 9))
     rose = close(is_['rose'], 9)
     hair = close(is_['hair'], 11) & ~rose & ~is_['torso'] & ~is_['crown']
@@ -281,9 +308,9 @@ def polygons(m, how, eps=.9):
     return sorted(out, key=lambda r: min(r))
 
 
-def collisions(pic, n, fan=False):
-    """(名前, 座標) の列。上にあるものほど手前。"""
-    r = dict(Fan=close((pic == [*bytes.fromhex(INK['fan'][1:]), 255]).all(-1), 9)) if fan else regions(pic, n)
+def collisions(pic, n, held=None):
+    """(名前, 座標) の列。上にあるものほど手前。held は手に持つものの判定の名前（Fan か Tray）で、図にはそれだけが描いてある。"""
+    r = {held: close((pic == [*bytes.fromhex(INK[held.lower()][1:]), 255]).all(-1), 9)} if held else regions(pic, n)
     lines = []
     for name in COLLISION_ORDER:
         if name in r:
@@ -312,11 +339,11 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     whole = (0, 2, 4, 5, 8, 27, 29, 1010, 1011)
     im = {n: load(n) for n in (*s.SURFACES, *s.ANTHONY)}
-    for n in s.ANTHONY[::2]:
-        save(im[n], f'surface{n}')
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         for (name, n), p in costume_pictures(whole, tmp).items():
+            save(p if name == 'surface' else crop(p), f'{name}{n}')
+        for (name, n), p in butler_pictures(s.ANTHONY[::2], tmp).items():
             save(p if name == 'surface' else crop(p), f'{name}{n}')
     parts = {'claudia_eyes_1': (0, 1), 'claudia_eyes_3': (0, 3), 'claudia_eyes_7': (0, 7), 'claudia_eyes_25': (0, 25), 'claudia_eyes_26': (0, 26),
              'surface1000': (0, 1000), 'surface1001': (0, 1001), 'surface1700': (7, 1700), 'surface1701': (7, 1701),
@@ -330,11 +357,16 @@ def main():
     posed = (0, 2, 4, 5, 8, 27, 10)
     with tempfile.TemporaryDirectory() as tmp:
         pics = dyed_pictures(posed, tmp)
-    hits = {k: collisions(p, k[1], k[0] in FANS) for k, p in pics.items()}
+    hits = {k: collisions(p, k[1], 'Fan' if k[0] in FANS else 'Tray' if k[0] in TRAYS else None) for k, p in pics.items()}
 
     def dress(n):
         """姿 n の着せ替え。衣装で形の変わる当たり判定は、衣装の側に書く。"""
         out = []
+        if n in s.ANTHONY:
+            for name, (i, k) in (*BUTLER.items(), *TRAYS.items()):
+                mine = [h for h in hits.get((name, n), []) if h not in shared(n)]
+                out.append([f'animation{i}.interval,bind', f'animation{i}.pattern0,add,{k + n},0,0,0'] + [f'animation{i}.collisionex{j},{h}' for j, h in enumerate(mine)])
+            return out
         for name, (i, k) in OUTFITS.items():
             mine = [h for h in hits.get((name, n), []) if h not in shared(n)]
             out.append([f'animation{i}.interval,bind', f'animation{i}.pattern0,add,{k + n},0,0,0', f'animation{i}.pattern1,add,{k + FRONT + n},0,0,0'] + [f'animation{i}.collisionex{j},{h}' for j, h in enumerate(mine)])
@@ -347,10 +379,8 @@ def main():
 
     def shared(n):
         """どの衣装でも同じ当たり判定。"""
-        if n in s.ANTHONY:
-            return hits.get((None, n), [])
-        a, *rest = [hits.get((name, n), []) for name in OUTFITS]
-        return [h for h in a if all(h in b for b in rest)]
+        first, *rest = [hits.get((name, n), []) for name in (BUTLER if n in s.ANTHONY else OUTFITS)]
+        return [h for h in first if all(h in b for b in rest)]
     blocks = []
     for n in (*range(10), 25, 26, 27, 28, 29, 10, 11, 19):
         els, anim, at = [], [], n
@@ -364,14 +394,16 @@ def main():
         elif n in (29, 19):
             els = [f'surface{n}']
         groups = [[f'element{i},{"overlay" if i else "base"},{e}.png,0,0' for i, e in enumerate(els)], [f'collisionex{j},{h}' for j, h in enumerate(shared(at))], anim]
-        if n not in s.ANTHONY:
-            groups += dress(at)
+        groups += dress(at)
         blocks.append(f'surface{n}\n{{\n' + '\n\n'.join('\n'.join(g) for g in groups if g) + '\n}\n')
         print(n, '当たり判定', *[sum('collisionex' in x for x in k) for k in groups])
     for n in (1010, 1011):  # お辞儀のコマ。コマの側に書いた着せ替えも SSP が重ねる
         blocks.append(f'surface{n}\n{{\n' + '\n\n'.join('\n'.join(k) for k in [[f'element0,base,surface{n}.png,0,0']] + dress(n)) + '\n}\n')
     for name, k in (*((o + f, k + x) for o, (_, k) in OUTFITS.items() for f, x in (('', 0), ('_front', FRONT), ('_hand', HAND[1]))), ('tiara', TIARA[1]), *((f'fan_{o}', k) for o, (_, k) in FANS.items())):
         for n in whole:
+            blocks.append(f'surface{k + n}\n{{\nelement0,base,{name}_{n}.png,0,0\n}}\n')
+    for name, k in (*((f'butler_{o}', k) for o, (_, k) in BUTLER.items()), *((f'tray_{o}', k) for o, (_, k) in TRAYS.items())):
+        for n in s.ANTHONY[::2]:
             blocks.append(f'surface{k + n}\n{{\nelement0,base,{name}_{n}.png,0,0\n}}\n')
     head = ('charset,UTF-8\n\n// work/surfaces_svg/build_shell.py が書き出すファイル。手で直さないこと\n'
             '// 当たり判定は、立ち絵の部品の見えている形を多角形にしたもの\n\ndescript\n{\nversion,1\n}\n\n')
@@ -381,20 +413,27 @@ def main():
     if '--hits' in sys.argv:
         hue = dict(Fan='#1DB954', Rose='#FF7A00', Tray='#1DB954', Face='#FF4FA3', Head='#8A5BFF', Hair='#2F7BFF', Bust='#00C2D1', Foot='#E53935', Body='#7CB342', Skirt='#FFB300')
         from PIL import ImageDraw
-        # 衣装は洋扇と、扇はドレスと組み合わせる
-        shown = [(k, k[0] if k[0] in OUTFITS else 'dress', k[0] if k[0] in FANS else 'western') for k in hits if k[0] != 'western']
+        # 衣装は洋扇と、扇はドレスと組み合わせる。執事服は紅茶と、お盆は燕尾服と
+        def stack(name, n):
+            if n in s.ANTHONY:
+                wear, held = (name, 'tea') if name in BUTLER else ('tailcoat', name)
+                return wear, held, (f'surface{n}', f'butler_{wear}_{n}', f'tray_{held}_{n}')
+            wear, held = (name, 'western') if name in OUTFITS else ('dress', name)
+            return wear, held, (f'surface{n}', f'{wear}_{n}', f'{wear}_front_{n}', f'tiara_{n}', f'fan_{held}_{n}', f'{wear}_hand_{n}')
+        shown = [k for k in hits if k[0] not in ('western', 'tea')]
         cols = len(OUTFITS) + len(FANS) - 1  # 姿ごとに 1 段
         o = Image.new('RGBA', (W * 2 * cols, H * 2 * -(-len(shown) // cols)), '#dde4ea')
-        for i, ((name, n), wear, fan) in enumerate(shown):
+        for i, (name, n) in enumerate(shown):
             at = (i % cols * W * 2, i // cols * H * 2)
-            big = Image.new('RGBA', (W, H)) if name else Image.fromarray(im[n], 'RGBA')
-            for part_ in (f'surface{n}', f'{wear}_{n}', f'{wear}_front_{n}', f'tiara_{n}', f'fan_{fan}_{n}', f'{wear}_hand_{n}') if name else ():
+            wear, held, files = stack(name, n)
+            big = Image.new('RGBA', (W, H))
+            for part_ in files:
                 big.alpha_composite(Image.open(os.path.join(OUT, part_ + '.png')).convert('RGBA'))
             big = big.resize((W * 2, H * 2), Image.LANCZOS)
             o.alpha_composite(big, at)
             lay = Image.new('RGBA', big.size)
             d = ImageDraw.Draw(lay)
-            for line in ((hits[fan, n] if name else []) + hits[wear if name else None, n])[::-1]:
+            for line in (hits[held, n] + hits[wear, n])[::-1]:
                 part_, _, *v = line.split(',')
                 pts = [(2 * int(x), 2 * int(y)) for x, y in zip(v[::2], v[1::2])]
                 d.polygon(pts, fill=hue[part_] + '80')

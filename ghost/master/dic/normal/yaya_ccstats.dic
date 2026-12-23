@@ -294,6 +294,30 @@ CCS.HoldFan
 }
 
 //------------------------------------------------------------------------------
+//アンソニーのお盆に載せたことのある物を ccstrayset に、着せたことのある執事服を ccsbutlerset に、
+//重ねずに覚える（_argv[0] は名前）。値は返さない
+//------------------------------------------------------------------------------
+CCS.HoldTray
+{
+	if !ISVAR('ccstrayset') {
+		ccstrayset = IARRAY
+	}
+	if ASEARCH(_argv[0], ccstrayset) < 0 {
+		ccstrayset ,= _argv[0]
+	}
+}
+
+CCS.HoldButler
+{
+	if !ISVAR('ccsbutlerset') {
+		ccsbutlerset = IARRAY
+	}
+	if ASEARCH(_argv[0], ccsbutlerset) < 0 {
+		ccsbutlerset ,= _argv[0]
+	}
+}
+
+//------------------------------------------------------------------------------
 //続けて作業した時間の最長記録を更新する。値は返さない
 //  _argv[0] 今の区切りで続けて作業している秒数
 //------------------------------------------------------------------------------
@@ -1141,6 +1165,12 @@ CCS.OddTitles
 	}
 	if ARRAYSIZE(ccsfanset) >= 6 {
 		_list ,= CCS.Title('o.fanset', '扇道楽の仕掛け人', '六種すべてを、\w9\nお嬢様に持たせてくださいました。')
+	}
+	if ARRAYSIZE(ccstrayset) >= 9 {
+		_list ,= CCS.Title('o.trayset', 'お盆に何でも載せる者', '九種すべて、\w9\n水平にお運びいたしました。')
+	}
+	if ARRAYSIZE(ccsbutlerset) >= 5 {
+		_list ,= CCS.Title('o.butlerset', '執事の衣装係', '五着すべて、袖を通しました。\w9\n一着には、袖がございませんが。')
 	}
 	if ccsrecord >= 20 {
 		_list ,= CCS.Title('o.record', '称号を気にしすぎる者', '功績録をお開きになるのは、\w9\nこれで二十回目でございます。')

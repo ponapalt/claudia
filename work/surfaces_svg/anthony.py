@@ -2,6 +2,9 @@
 
 python anthony.py             10（素）、11（刮目）、19（ドラッグ中）を surfaces/ に描く
 python anthony.py 11          指定した番号だけを描く
+python anthony.py --outfit haori --tray bonsai 10    着せ替えた姿を描く（出力はコミットしない）
+
+着せ替えの服は butler.py、お盆の上の物は trays.py。import すると、ここの OUTFITS と TRAYS に加わる。
 
 デザインの方針: クローディアと違い、原画（work/surfaces/surface10.png など）になるべく近づける。
 特に目、眉、口は、原画を測った位置と太さのまま置く。何を考えているか分からない顔が持ち味なので、
@@ -10,6 +13,7 @@ python anthony.py 11          指定した番号だけを描く
 import math
 import os
 import sys
+from contextlib import contextmanager
 from pen import *
 import claudia as c
 import surfaces
@@ -17,7 +21,9 @@ import surfaces
 LN = '#08080D'  # 輪郭線
 SK, SKS, SKD, SKH = '#A6C0F9', '#8EA6E4', '#7690D2', '#C6D8FF'
 CT, CTS, CTH = '#2D2B36', '#1F1E26', '#413F4D'
+CT1, CT2, CT3, CTI = '#302E39', '#292832', '#26252E', '#1C1B22'  # 上着のぼかしの両端、右袖の下端、燕尾の裏
 SH, SHS, SHL = '#F6EFE6', '#DDD0C5', '#5A5250'
+SHE, SHH = '#F0E6DB', '#FFFFFF'  # シャツのぼかしの下端、襟の照り
 AX = 511.5  # 体の中心線
 W = 4.9  # 輪郭線の太さ（pen.LINE が掛かる前）
 
@@ -48,6 +54,45 @@ def sides(col, op, k):
 # ---------------------------------------------------------------- 体
 BELLY = [(182, 1040), (188, 1088), (201, 1145), (234, 1210), (286, 1268), (345, 1307)]
 FOOT = [(345, 1305, 'c'), (355, 1326), (367, 1348, 'c'), (359, 1359), (358, 1371), (367, 1378.5), (384, 1381.5), (401, 1379.5, 'c'), (407, 1383), (420, 1384), (444, 1381), (464, 1372), (477, 1355), (491, 1325, 'c')]
+
+
+@contextmanager
+def dyed(**colors):
+    """with の中だけ、布の色（CT、SH など）を替える。"""
+    g = globals()
+    keep = {k: g[k] for k in colors}
+    g.update(colors)
+    yield
+    g.update(keep)
+
+
+def bare():
+    """服の下の体。首から腹まで続く、つるりとした洋梨形。どの服の輪郭からもはみ出さない。"""
+    top = [(270, 600), (242, 690), (222, 780), (212, 880), (204, 960)]
+    side = top + BELLY
+    other = m(side, 513)
+    with shape([side[0] + ('c',)] + side[1:] + [(410, 1321), (491, 1326), (533, 1326), (614, 1321)] + other[:0:-1] + [other[0] + ('c',)], grad([(0, '#9DB7F3'), (.3, '#A2BCF7'), (.7, '#95AEEC'), (1, '#8099DB')])):
+        fill(poly([(150, 560), (880, 560), (880, 1340), (150, 1340)]), sides('#7189CC', .5, .17))
+        ell(500, 1040, 230, 180, rgrad([(0, '#B3CAFF', .5), (1, '#B3CAFF', 0)]))
+    for e in (side, other):
+        line(e)
+    line([(491, 1326), (533, 1326)])
+    for q in (lambda p: p, lambda p: m(p, 512.5)):
+        ink(q([(495, 1326), (462, 1323), (430, 1317)]), '#3A4A80', 4, .02, .85, .8)
+
+
+def bare_arms():
+    """服の無い腕。左は手のひらでトレイを支え、右は後ろへ回す。"""
+    out_ = [(784, 660), (822, 706), (858, 762), (884, 822), (896, 876), (888, 924), (868, 956)]
+    with shape(corner(out_) + [(848, 928), (828, 876), (806, 826, 'c'), (790, 720)], grad([(0, SK), (1, SKS)])):
+        ink([(806, 740), (846, 840), (862, 930)], SKD, 26, .3, .2, .4)
+    line(out_)
+    ink([(806, 828), (806, 796), (812, 760)], LN, 5, .02, .85)
+    out_ = [(244, 656), (206, 698), (164, 754), (130, 820), (116, 864), (122, 902), (150, 926), (190, 929), (230, 910), (260, 876), (280, 828)]
+    with shape(corner(out_) + [(262, 760), (262, 700)], grad([(0, SK), (1, SKS)])):
+        fill(sp([(130, 826), (286, 826), (276, 850), (220, 846), (160, 852)]), '#647DBE', .55)
+        ink([(126, 880), (150, 912), (196, 914)], SKH, 8, .4, .4, .6)
+    line(out_)
 
 
 def feet():
@@ -162,7 +207,7 @@ IN_R = [(838, 1090), (860, 1120), (868.5, 1156), (858, 1210), (827, 1264)]
 def tails():
     """燕尾の裏側。腹の後ろに見える。"""
     for a, tip in ((IN_L, [(212, 1240), (234, 1208), (260, 1130)]), (IN_R, [(810, 1240), (791, 1210), (765, 1130)])):
-        with shape([a[0] + ('c',)] + a[1:-1] + [a[-1] + ('c',)] + tip, '#1C1B22', LN, W):
+        with shape([a[0] + ('c',)] + a[1:-1] + [a[-1] + ('c',)] + tip, CTI, LN, W):
             pass
 
 
@@ -173,7 +218,7 @@ def corner(p):
 def coat():
     body = (corner(VL) + corner(VR[::-1])[1:] + [(761, 602), (772, 622), (790, 650), (830, 760)] + corner(TAIL_R) + corner(IN_R)[::-1][1:] + corner(FRONT_R)[::-1][1:]
             + [(521, 1002, 'c'), (446, 970, 'c'), (444, 951, 'c')] + corner(FRONT_L)[::-1][1:] + corner(IN_L)[1:] + corner(TAIL_L)[::-1][1:] + [(180, 800), (228, 690), (254, 630), (263, 602)])
-    with shape(body, grad([(0, '#302E39'), (.5, CT), (1, '#292832')])):
+    with shape(body, grad([(0, CT1), (.5, CT), (1, CT2)])):
         # トレイと左腕の落ち影
         fill(sp([(180, 830, 'c'), (400, 824), (470, 850), (420, 880), (330, 910), (262, 955), (220, 1010), (176, 1040), (160, 940)]), CTS, .32)
         # 右腕の陰と、布のひだ
@@ -223,13 +268,13 @@ def lapels():
 def shirt():
     top_l = [(268, 586), (284, 603), (325, 623), (390, 637.5), (455, 649), (487, 658), (508, 672)]
     top_r = [(516, 672), (536, 658), (568, 649), (634, 637.5), (698, 622), (738, 603), (755, 586)]
-    with shape(corner(top_l) + corner(top_r) + VR[1:-1] + [(AX, 832, 'c')] + VL[-2:0:-1], grad([(0, SH), (1, '#F0E6DB')])):
+    with shape(corner(top_l) + corner(top_r) + VR[1:-1] + [(AX, 832, 'c')] + VL[-2:0:-1], grad([(0, SH), (1, SHE)])):
         # 襟の下の陰と、上着の落ち影
         fill(sp([(330, 676), (392, 716), (434, 741), (AX, 726), (590, 741), (640, 714), (696, 676), (640, 730), (AX, 756), (400, 735)]), SHS, .8)
         for v, s in ((VL, 1), (VR, -1)):
             fill(sp([(x + 9 * s, y - 5) for x, y in v[:-1]] + [(AX, 812, 'c'), (AX, 850, 'c')] + [(x - 10 * s, y + 6) for x, y in v[::-1]]), SHS, .5)
-        ink([(290, 612), (345, 633), (410, 645), (470, 657)], '#FFFFFF', 7, .3, .3, .9)
-        ink([(732, 612), (680, 633), (615, 645), (556, 656)], '#FFFFFF', 7, .3, .3, .9)
+        ink([(290, 612), (345, 633), (410, 645), (470, 657)], SHH, 7, .3, .3, .9)
+        ink([(732, 612), (680, 633), (615, 645), (556, 656)], SHH, 7, .3, .3, .9)
         ink([(AX, 712), (AX, 832)], '#A2968D', 3, 0, 0)
     for e in (top_l, top_r):
         line(e, 3.6, SHL)
@@ -273,7 +318,7 @@ def arm_right():
         fill(sp([(860, 960), (872, 966), (872, 996), (860, 1000)]), SHS, .8)
     out_ = [(776, 634), (815, 672), (858, 730), (893, 796), (913, 850), (915, 890), (902, 932), (880, 969)]
     inn = [(806, 826), (828, 876), (848, 928), (862, 971)]
-    with shape(corner(out_) + corner(inn)[::-1] + [(808, 780), (790, 700)], grad([(0, '#302E39'), (.6, CT), (1, '#26252E')])):
+    with shape(corner(out_) + corner(inn)[::-1] + [(808, 780), (790, 700)], grad([(0, CT1), (.6, CT), (1, CT3)])):
         fill(sp([(812, 760), (850, 830), (878, 900), (878, 975), (850, 960), (804, 830)]), CTS, .4)
         ink([(836, 706), (880, 780), (902, 860), (896, 910)], CTH, 12, .5, .5, .5)
     line(out_)
@@ -380,26 +425,69 @@ SURFACES = {
 }
 
 
-def draw(n):
+# 着せ替え「執事服」。名前: (頭より下に描くもの, 頭に重ねて描くもの)。体の見える服は、下に描くものに BODY を使う
+BODY = [feet, bare, bare_arms]
+OUTFITS = {'tailcoat': ([tails, feet, belly], [coat, shirt, arm_right, arm_left, lapels, flap, bow_tie, brooch])}
+# 着せ替え「お盆」。名前: トレイの上に描くもの
+TRAYS = {'tea': [saucer, cup, cookie]}
+
+
+def draw(n, outfit='tailcoat', item='tea', layer=None):
+    """layer は着せ替えのパーツの別。body は素体、wear は服だけ、tray はトレイと上の物だけ。None なら全部を描く。"""
     face, lift, under = SURFACES[n]
-    if under:
+    behind, front = OUTFITS[outfit]
+    if layer is None and outfit != 'tailcoat':
+        # シェルでの重なり方と同じに、素体の上へ服を着せる
+        behind, front = BODY, (behind if behind is not BODY else []) + front
+    elif layer == 'body':
+        behind, front = BODY, []
+    elif layer == 'wear' and behind is BODY:
+        behind = []
+    if under and layer in (None, 'body'):
         under()
     emit(f'<g transform="{lift}">' if lift else '<g>')
-    for part in (tails, feet, belly, head, horn, coat, shirt, arm_right, arm_left, lapels, flap, bow_tie, brooch, tray, saucer, cup, cookie):
-        part()
+    for f_ in behind if layer != 'tray' else ():
+        f_()
+    if layer in (None, 'body'):
+        head()
+        horn()
+    for f_ in front if layer != 'tray' else ():
+        f_()
+    if layer in (None, 'tray') and item:
+        tray()
+        for f_ in TRAYS[item]:
+            f_()
     emit('</g>')
-    face()
+    if layer in (None, 'body'):
+        face()
 
 
-if __name__ == '__main__':
-    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces')
+def main():
+    import argparse
+    p = argparse.ArgumentParser()
+    p.add_argument('n', nargs='*', type=int)
+    p.add_argument('--outfit', default='tailcoat', choices=OUTFITS)
+    p.add_argument('--tray', default='tea', choices=TRAYS)
+    o = p.parse_args()
+    plain = (o.outfit, o.tray) == ('tailcoat', 'tea')
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surfaces' if plain else f'surfaces_{o.outfit}_{o.tray}')
+    os.makedirs(here, exist_ok=True)
     done = []
-    for n in map(int, sys.argv[1:] or SURFACES):
+    for n in o.n or SURFACES:
         c.start()
-        draw(n)
+        draw(n, o.outfit, o.tray)
         s = os.path.join(here, f'surface{n}.svg')
         with open(s, 'w', encoding='utf-8', newline='\n') as fp:
             fp.write(svg())
         done.append(s)
     c.render(done)
-    surfaces.sheet(here)
+    if plain:
+        surfaces.sheet(here)
+
+
+if __name__ == '__main__':
+    # 服とお盆の上の物は、import した側の anthony に足される。描くのもそちらに任せる
+    import butler  # noqa: F401
+    import trays  # noqa: F401
+    import anthony
+    anthony.main()

@@ -62,6 +62,23 @@ function Get-Bounds($b) {
     return New-Object System.Drawing.Rectangle $x0, $y0, ($x1 - $x0 + 1), ($y1 - $y0 + 1)
 }
 
+# a shell with dress-up parts keeps only the bare body in the surface; put the default parts on
+function Get-Dressed($dir, $files) {
+    $c = New-Object System.Drawing.Bitmap (Join-Path $dir $files[0])
+    foreach ($part in $files[1..($files.Count - 1)]) {
+        $file = Join-Path $dir $part
+        if (Test-Path -LiteralPath $file) {
+            $layer = New-Object System.Drawing.Bitmap $file
+            $full = New-Object System.Drawing.Bitmap $c.Width, $c.Height, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+            $fg = [System.Drawing.Graphics]::FromImage($full)
+            foreach ($src in @($c, $layer)) { $fg.DrawImage($src, (New-Object System.Drawing.Rectangle 0, 0, $src.Width, $src.Height)) }
+            $fg.Dispose(); $layer.Dispose(); $c.Dispose()
+            $c = $full
+        }
+    }
+    return $c
+}
+
 function Draw-Figure($g, $img, $r, [int]$cx, [double]$scale) {
     $dw = [int][Math]::Round($r.Width * $scale)
     $dh = [int][Math]::Round($r.Height * $scale)
@@ -180,20 +197,8 @@ foreach ($name in $Shell) {
     $og.DrawImage($bmp, (New-Object System.Drawing.Rectangle 0, 0, $W, $H), 0, 0, $bmp.Width, $bmp.Height, 'Pixel', $attr)
     $attr.Dispose(); $bmp.Dispose()
 
-    $c = New-Object System.Drawing.Bitmap (Join-Path $dir 'surface0.png')
-    # a shell with dress-up parts keeps only the common pixels in surface0; put the default parts on
-    foreach ($part in @('dress_0.png', 'dress_front_0.png', 'tiara_0.png', 'fan_western_0.png', 'dress_hand_0.png')) {
-        $file = Join-Path $dir $part
-        if (Test-Path -LiteralPath $file) {
-            $layer = New-Object System.Drawing.Bitmap $file
-            $full = New-Object System.Drawing.Bitmap $c.Width, $c.Height, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
-            $fg = [System.Drawing.Graphics]::FromImage($full)
-            foreach ($src in @($c, $layer)) { $fg.DrawImage($src, (New-Object System.Drawing.Rectangle 0, 0, $src.Width, $src.Height)) }
-            $fg.Dispose(); $layer.Dispose(); $c.Dispose()
-            $c = $full
-        }
-    }
-    $a = New-Object System.Drawing.Bitmap (Join-Path $dir 'surface10.png')
+    $c = Get-Dressed $dir @('surface0.png', 'dress_0.png', 'dress_front_0.png', 'tiara_0.png', 'fan_western_0.png', 'dress_hand_0.png')
+    $a = Get-Dressed $dir @('surface10.png', 'butler_tailcoat_10.png', 'tray_tea_10.png')
     $cr = Get-Bounds $c
     $ar = Get-Bounds $a
     # one scale for both, so that they keep the proportion of the shell

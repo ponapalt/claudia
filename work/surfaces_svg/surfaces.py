@@ -22,6 +22,7 @@ import sys
 from pen import *
 import claudia as c
 import gerbera  # 衣装を OUTFITS に足す
+import furisode  # 同じく、振袖
 import fans  # 扇の種類を FANS に足す
 from claudia import BR, BRH, BRL, BRS, DRD, DRS, GO, GOH, GOL, Skin, turn, wearing
 
@@ -234,7 +235,9 @@ def hanging_hand():
     i = nid('c')
     defs.append(f'<clipPath id="{i}"><path d="M560 900H760V1040H560Z"/></clipPath>')
     emit(f'<g clip-path="url(#{i})">')
+    c.now['hand only'] = True  # 長い袂は、扇より手前に描き直さない
     moved(hang_right, left_down)()
+    c.now['hand only'] = False
     emit('</g>')
     pose[0] = keep
 
@@ -335,7 +338,7 @@ def curtsy(sink, grab, hem, feet):
         return x + grab[0] * k - hem * .22 * h, y + grab[1] * k - hem * h
 
     def body(x, y):
-        if y > 790 and wearing('skirt'):
+        if y > 790 and wearing('skirt') and not wearing('slim'):
             x, y = skirt(x, y)
         return x, y - sink * ease((y - 820) / 560)
 
