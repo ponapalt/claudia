@@ -81,8 +81,8 @@ pair('maid', claudia(26, 'maid', 'hat_brim'), anthony())
 pair('witch', claudia(26, 'witch', 'hat_witch'), anthony(suit='ghost', tray='pumpkin'))
 pair('santa', claudia(5, 'santa', 'hat'), anthony(suit='reindeer', tray='cake'))
 pair('juni', claudia(0, 'juni', fan='sensu'), anthony(suit='hina'))
-pair('saint', claudia(6, 'saint', 'hat_wimple'), anthony(tray='cake'))
-pair('military', claudia(26, 'military', 'hat_peaked'), anthony(monocle=True))
+pair('saint', claudia(6, 'saint', 'hat_wimple'), anthony(suit='monk', tray='cake'))
+pair('military', claudia(26, 'military', 'hat_peaked'), anthony(suit='battle'))
 
 # ちびシェル。高笑い、にっこり、アンソニー。足元（クローディアは y=204、アンソニーは y=124）をそろえる
 small = Image.new('RGBA', (496, 208))

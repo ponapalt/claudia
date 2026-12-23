@@ -1,6 +1,6 @@
 """アンソニーの着せ替え「執事服」。燕尾服（anthony.py）のほかの服。
 
-白燕尾、白衣、羽織袴、クリスマスの「トナカイ」、ハロウィンの「おばけ」と、なぜか混ざっている「白鳥」と「お嬢様ドレス」。どれを着ても、顔は 1 画素も変えない。
+白燕尾、白衣、羽織袴、お内裏様、修道士服、バトルジャケット、クリスマスの「トナカイ」、ハロウィンの「おばけ」と、なぜか混ざっている「白鳥」と「お嬢様ドレス」。どれを着ても、顔は 1 画素も変えない。
 シェルでは幅 200px ほどに縮むので、5 より細い模様は描かない。
 
 import すると anthony.py の OUTFITS に加わる。足すときは、build_shell.py の BUTLER、シェルの descript.txt と surfacetable.txt にも足す。
@@ -616,6 +616,202 @@ def kanmuri():
             line(q([(376, 306), (338, 362), (306, 430), (289, 510), (284, 606)]), w, col)
 
 
+# ---------------------------------------------------------------- 修道士服: 「聖女」と対。焦げ茶の修道衣に、背へ下ろした頭巾と縄の帯。宗教の実在の印は使わず、首から提げた木の札は公爵家の薔薇
+MO, MOS, MOH, MOD = '#76583F', '#553C2A', '#957557', '#38271B'
+RO, ROS, ROL = '#E6D3A6', '#B4986A', '#5A4326'  # 縄
+
+
+def rose5(x, y, r, col, core):
+    """公爵家の薔薇を、五枚の花びらにした印。"""
+    for i in range(5):
+        t = math.radians(72 * i - 90)
+        ell(f'{x + r * .56 * math.cos(t):.1f}', f'{y + r * .56 * math.sin(t):.1f}', f'{r * .44:.1f}', f'{r * .44:.1f}', col)
+    ell(x, y, f'{r * .27:.1f}', f'{r * .27:.1f}', core)
+
+
+def rope(p, w=17):
+    """撚りの見える縄。"""
+    line(p, w + 9, LN)
+    line(p, w, RO)
+    s = sample(p)
+    n = max(2, round(sum(math.hypot(b[0] - a_[0], b[1] - a_[1]) for a_, b in zip(s, s[1:])) / 19))
+    q = resample(s, n)
+    for (x, y), (u, v) in zip(q, q[1:]):
+        d = math.hypot(u - x, v - y) or 1
+        dx, dy = (u - x) / d, (v - y) / d
+        h = w * .42
+        line([(x - dy * h, y + dx * h), (x + dx * 8 + dy * h, y + dy * 8 - dx * h)], 4.6, ROS)
+
+
+def sandals():
+    for q in (lambda p: p, lambda p: m(p, 512.5)):
+        with shape(q([(350, 1372, 'c'), (366, 1388), (420, 1394), (470, 1384), (488, 1360, 'c'), (464, 1372), (420, 1384), (380, 1381)]), '#6B4526', LN, W * .8):
+            pass
+        for e in ([(362, 1350), (404, 1346), (452, 1376)], [(448, 1340), (410, 1352), (384, 1382)]):
+            line(q(e), 17, LN)
+            line(q(e), 10, '#94633A')
+
+
+def habit():
+    side = [(262, 598), (232, 690), (200, 800), (184, 900), (178, 965), (160, 1060), (146, 1180), (140, 1284)]
+    hem = [(140, 1284), (240, 1316), (370, 1332), (AX, 1336)]
+    with shape(corner(side) + hem[1:] + m(hem)[-2:0:-1] + corner(m(side))[::-1] + [(660, 664), (AX, 690), (364, 664)], grad([(0, MO), (.7, MO), (1, MOS)]), LN, W):
+        for q in both:
+            fill(sp(q([(160, 960, 'c'), (226, 980), (206, 1130), (210, 1350), (110, 1350), (120, 1100)])), MOS, .8)
+            # 帯から落ちるひだ
+            for x0, x1 in ((292, 252), (388, 356), (470, 456)):
+                fill(sp(q([(x0, 985, 'c'), (x1 - 9, 1180), (x1 - 20, 1350, 'c'), (x1 + 20, 1350, 'c'), (x1 + 15, 1180)])), MOS, .8)
+            ink(q([(336, 1030), (310, 1170), (300, 1290)]), MOH, 11, .4, .4, .7)
+            ink(q([(250, 1040), (222, 1160), (212, 1270)]), MOH, 10, .4, .4, .7)
+        # 帯の上の、布のたるみ
+        for e in ([(300, 900), (336, 935), (392, 952)], [(723, 900), (687, 935), (631, 952)], [(470, 905), (AX, 930), (553, 905)]):
+            ink(e, MOS, 12, .5, .5)
+    # 継ぎ当て
+    with shape([(642, 1150, 'c'), (728, 1138, 'c'), (738, 1222, 'c'), (652, 1234, 'c')], '#A3825F', LN, 4):
+        pass
+    for p in ([(634, 1176), (658, 1173)], [(640, 1208), (664, 1205)], [(720, 1162), (744, 1159)], [(724, 1196), (748, 1193)], [(670, 1136), (673, 1158)], [(702, 1132), (705, 1154)], [(680, 1218), (683, 1240)], [(710, 1214), (713, 1236)]):
+        line(p, 5.5)
+
+
+def rope_belt():
+    rope([(180, 956), (300, 986), (AX, 998), (723, 986), (843, 956)], 20)
+    # 結び目から垂れる二本。三つずつ瘤がある
+    for p in ([(424, 1004), (414, 1090), (420, 1196)], [(446, 1004), (458, 1070), (454, 1144)]):
+        rope(p, 14)
+        s = sample(p)
+        for k in (.42, .68, .97):
+            x, y = s[round((len(s) - 1) * k)]
+            ell(f'{x:.1f}', f'{y:.1f}', 15.5, 13.5, LN)
+            ell(f'{x:.1f}', f'{y:.1f}', 12, 10, RO)
+            ink([(x - 8, y + 4), (x, y - 1), (x + 8, y - 5)], ROS, 4.6, 0, 0)
+    ell(434, 996, 27, 22, LN)
+    ell(434, 996, 23, 18, RO)
+    for d in (-9, 0, 9):
+        ink([(420 + d, 1006), (434 + d, 996), (446 + d, 984)], ROS, 4.6, .1, .1)
+
+
+def habit_sleeves():
+    """広い袖。"""
+    out_ = [(776, 634), (828, 700), (876, 800), (910, 900), (926, 1000), (922, 1066)]
+    inn = [(806, 826), (820, 930), (824, 1076)]
+    with shape(corner(out_) + [(872, 1082)] + corner(inn)[::-1] + [(790, 720)], grad([(0, MO), (1, MOS)])):
+        ink([(842, 790), (874, 910), (880, 1050)], MOS, 20, .5, .1)
+        ink([(862, 800), (896, 910), (908, 1000)], MOH, 10, .5, .5, .7)
+    for e in (out_, inn, [(922, 1066), (872, 1082), (824, 1076)]):
+        line(e)
+    out_ = [(250, 634), (206, 676), (156, 740), (110, 820), (78, 910), (66, 1000), (74, 1044)]
+    with shape(corner(out_)[:-1] + [out_[-1], (150, 1062), (238, 1042), (262, 950), (292, 830, 'c'), (290, 740)], grad([(0, MO), (1, MOS)])):
+        ink([(142, 960), (134, 1010), (138, 1058)], MOS, 18, .5, .1)
+        ink([(150, 780), (112, 860), (92, 940)], MOH, 10, .5, .5, .7)
+    line(out_ + [(150, 1062), (238, 1042), (258, 960), (272, 890)])
+    # 袖口の内側と手
+    with shape([(146, 826, 'c'), (138, 878), (162, 926), (206, 942), (252, 922), (286, 866), (296, 826, 'c')], MOD, LN, W * .8):
+        pass
+    with shape([(168, 826, 'c'), (166, 858), (178, 884), (200, 898), (226, 896), (252, 876), (270, 826, 'c')], '#7D96D8', LN, W * .8):
+        fill(sp([(160, 826), (284, 826), (276, 846), (220, 842), (176, 850)]), '#647DBE', .55)
+
+
+def cowl():
+    """肩に掛かる短い肩衣と、首のまわりにたるませた頭巾。"""
+    edge = [(262, 600), (212, 648), (166, 714), (150, 776)]
+    low = [(150, 776), (260, 826), (390, 862), (AX, 874)]
+    with shape(corner(edge) + low[1:] + m(low)[-2:0:-1] + corner(m(edge))[::-1] + [(660, 664), (AX, 690), (364, 664)], grad([(0, MO), (1, '#6B4F38')]), LN, W):
+        for q in both:
+            ink(q([(318, 740), (286, 790), (276, 850)]), MOS, 15, .5, .1)
+            ink(q([(420, 780), (404, 820), (400, 880)]), MOS, 13, .5, .1)
+            ink(q([(236, 690), (206, 736), (194, 780)]), MOH, 11, .4, .4, .7)
+    roll_ = [(268, 584), (326, 632), (420, 660), (AX, 668)]
+    fall = [(268, 584), (232, 596), (228, 648), (288, 712), (400, 762), (AX, 786)]
+    with shape(corner(roll_) + m(roll_)[-2:0:-1] + [m(roll_)[0] + ('c',)] + m(fall)[1:-1] + fall[:0:-1], MO, LN, W):
+        # 顔のまわりの、頭巾の内側
+        inner = [(268, 584), (322, 648), (418, 684), (AX, 694)]
+        fill(sp(corner(roll_) + m(roll_)[-2:0:-1] + [m(roll_)[0] + ('c',)] + m(inner)[1:-1] + inner[:0:-1]), MOD)
+        for q in both:
+            ink(q([(262, 640), (330, 704), (440, 742)]), MOH, 12, .4, .5, .8)
+            ink(q([(290, 660), (370, 706), (AX, 730)]), MOS, 13, .4, .3)
+    line(roll_ + m(roll_)[-2::-1], W * .8)
+
+
+def wooden_rose():
+    for q in both:
+        line(q([(452, 768), (478, 810), (500, 838)]), 6, MOD)
+    ell(AX, 862, 33, 33, LN)
+    ell(AX, 862, 29, 29, '#C89A62')
+    rose5(AX, 862, 23, '#7A4E2B', '#C89A62')
+
+
+# ---------------------------------------------------------------- バトルジャケット: 「軍服」と対。カーキの短い上着で、腰帯の下から腹が丸ごと出る。実在の軍の印は使わず、徽章はどれも公爵家の薔薇
+KH, KHS, KHH = '#A8955F', '#7D6C3F', '#C9B982'
+KHAKI = dict(CT=KH, CTS=KHS, CTH=KHH, CT1='#AE9B65', CT2='#A08D58', CT3='#98864F', CF='#DDD0A6', CFR='#DDD0A6',
+             SH='#DDD0A6', SHS='#B9A97A', SHL='#5E5230', SHE='#D3C598', SHH='#F1E8C8')
+
+
+def brass(x, y, r=11):
+    ell(x, y, r + 2.6, r + 2.6, LN)
+    ell(x, y, r, r, '#E3AE4C')
+    ell(x - r * .25, y - r * .3, r * .4, r * .34, '#FFF0C0')
+
+
+def blouson():
+    # 腹に落ちる影。体の幅の中に収める
+    fill(sp([(196, 990, 'c'), (AX, 1030), (827, 990, 'c'), (824, 1026), (700, 1062), (AX, 1080), (323, 1062), (199, 1026)]), '#7189CC', .6)
+    side = [(262, 598), (232, 690), (200, 800), (178, 890), (176, 940), (188, 966)]
+    low = [(188, 966), (320, 1000), (AX, 1012)]
+    with shape(corner(side) + low[1:] + m(low)[-2:0:-1] + corner(m(side))[::-1] + [(660, 664), (AX, 690), (364, 664)], grad([(0, '#AE9B65'), (.6, KH), (1, '#96834C')]), LN, W):
+        for q in both:
+            fill(sp(q([(160, 860), (232, 850), (246, 930), (290, 1010), (160, 1010)])), KHS, .7)
+            # 腰帯に寄せたひだ
+            for x, t in ((286, 30), (344, 36), (404, 30), (456, 24)):
+                ink(q([(x + 6, 960 - t), (x + 2, 975), (x, 1012)]), KHS, 11, .6, 0)
+        fill(sp([(180, 830, 'c'), (420, 830), (440, 872), (330, 900), (250, 940), (170, 930)]), KHS, .55)
+    # 前の合わせ。ボタンは隠れている
+    line([(AX, 832), (516, 910), (514, 1012)])
+    ink([(536, 860), (541, 930), (538, 1004)], KHS, 5, .1, .1)
+    # 腰帯
+    band = [(184, 956), (320, 990), (AX, 1002), (703, 990), (839, 956)]
+    base = [(839, 1010), (703, 1048), (AX, 1060), (320, 1048), (184, 1010)]
+    with shape(corner(band) + corner(base), KH, LN, W):
+        fill(sp([(170, 1000), (320, 1032), (AX, 1044), (703, 1032), (853, 1000), (853, 1080), (170, 1080)]), KHS, .7)
+    with shape([(524, 988, 'c'), (596, 984, 'c'), (598, 1066, 'c'), (526, 1070, 'c')], '#E3AE4C', LN, W):
+        with shape([(543, 1006, 'c'), (579, 1004, 'c'), (580, 1048, 'c'), (544, 1050, 'c')], KHS, LN, 4):
+            pass
+    line([(534, 1029), (578, 1027)], 10, LN)
+    line([(534, 1029), (578, 1027)], 5, '#FFF0C0')
+
+
+def khaki_tie():
+    TI, TIS, TIH = '#4C4A30', '#34331F', '#6F6C49'
+    with shape([(486, 716, 'c'), (537, 716, 'c'), (546, 800), (AX, 850, 'c'), (477, 800)], TI, LN, W * .9):
+        fill(poly([(522, 716), (560, 716), (560, 860), (514, 860)]), TIS)
+        ink([(498, 730), (492, 780), (500, 820)], TIH, 7, .3, .5)
+    with shape([(482, 664, 'c'), (541, 664, 'c'), (532, 716, 'c'), (491, 716, 'c')], TI, LN, W * .9):
+        fill(poly([(524, 660), (545, 660), (538, 720), (516, 720)]), TIS)
+
+
+def shoulder():
+    """肩章と、画面右の袖の徽章。"""
+    for q in both:
+        with shape(q([(262, 640, 'c'), (246, 626), (196, 672), (156, 730, 'c'), (184, 752, 'c'), (226, 700)]), KHH, LN, W):
+            ink(q([(236, 648), (204, 684), (178, 726)]), KHS, 5, .1, .1)
+        brass(*q([(244, 652)])[0], 8)
+    with shape([(836, 772, 'c'), (884, 762, 'c'), (898, 804), (878, 836, 'c'), (846, 816)], '#573B78', LN, 4.4):
+        rose5(866, 796, 18, '#FFFDF9', '#EDBE66')
+
+
+def pockets():
+    """胸の物入れと、略綬。"""
+    for q in both:
+        with shape(q([(318, 866, 'c'), (424, 872, 'c'), (420, 956, 'c'), (316, 944, 'c')]), KH, LN, 4.4):
+            fill(poly(q([(360, 860), (380, 860), (378, 970), (358, 970)])), KHS)
+        with shape(q([(310, 856, 'c'), (430, 862, 'c'), (430, 890, 'c'), (370, 908, 'c'), (310, 884, 'c')]), KHH, LN, 4.4):
+            pass
+        brass(*q([(370, 885)])[0], 8.5)
+    fill(poly([(608, 814), (712, 808), (714, 842), (610, 848)]), LN)
+    for i, col in enumerate(('#A81D34', '#F4EFE4', '#6B5A94', '#EDBE66', '#1F7F80')):
+        x = 612 + i * 19.6
+        fill(poly([(x, 818.5 - i * 1.1), (x + 19, 817.5 - i * 1.1), (x + 20, 843 - i * 1.1), (x + 1, 844 - i * 1.1)]), col)
+
+
 # ---------------------------------------------------------------- 片眼鏡。服とは別に着け外しする
 def monocle(n):
     """画面右の目に掛ける。鎖は服の胸へ落ちる。n はサーフェス番号（19 は顔が持ち上がり、目が丸い）。"""
@@ -640,6 +836,7 @@ def monocle(n):
 
 
 a.MONOCLE[0] = monocle
+battle_right, battle_left = recolor(a.arm_right, KHAKI), recolor(a.arm_left, KHAKI)
 a.OUTFITS['white'] = ([recolor(a.tails, WHITE), a.feet, a.belly], [recolor(f_, WHITE) for f_ in (a.coat, a.shirt, a.arm_right, a.arm_left, a.lapels, a.flap)] + [recolor(a.bow_tie, LILAC), a.brooch])
 a.OUTFITS['lab'] = ([a.feet, a.belly], [lab_coat, recolor(a.shirt, LAB), necktie, recolor(a.arm_right, LAB), recolor(a.arm_left, LAB), recolor(a.lapels, LAB), lab_pocket])
 a.OUTFITS['haori'] = ([a.feet, hakama], [kimono, haori, haori_cord, sleeves])
@@ -647,8 +844,10 @@ a.OUTFITS['swan'] = (a.BODY, [toe_shoes, leotard, swan, tutu, plume])
 a.OUTFITS['reindeer'] = ([suit, hooves], [suit_arms, antlers, hood, red_nose, harness])
 a.OUTFITS['gown'] = (a.BODY, [gown_skirt, gown_bodice, gown_sleeves, recolor(a.bow_tie, VIOLET), lambda: c.gem(AX, 693, 13, 16), gown_tiara])
 a.OUTFITS['hina'] = ([a.feet], [hina_robe, hina_sleeves, hina_front, kanmuri])
+a.OUTFITS['monk'] = ([a.feet, sandals], [habit, rope_belt, habit_sleeves, cowl, wooden_rose])
+a.OUTFITS['battle'] = (a.BODY, [blouson, recolor(a.shirt, KHAKI), khaki_tie, battle_right, battle_left, shoulder, recolor(a.lapels, KHAKI), pockets])
 a.OUTFITS['ghost'] = ([], [sheet, sheet_hand, sheet_head, sheet_tie])
 # 当たり判定の塗り分けで、胴（Body）にしないもの。None はどこにもしない（下の部品を隠すだけ）
-a.KINDS = {a.feet: 'foot', toe_shoes: 'foot', plume: 'horn', hooves: 'foot', antlers: 'horn', hood: 'head', red_nose: 'head', suit_arms: None, sheet_hand: None, sheet_head: 'head', a.tails: None, a.arm_right: None, a.arm_left: None, a.bare_arms: None, sleeves: None, tutu: None, gown_sleeves: None, gown_tiara: 'horn', hina_sleeves: None, kanmuri: 'horn'}
+a.KINDS = {a.feet: 'foot', toe_shoes: 'foot', plume: 'horn', hooves: 'foot', antlers: 'horn', hood: 'head', red_nose: 'head', suit_arms: None, sheet_hand: None, sheet_head: 'head', a.tails: None, a.arm_right: None, a.arm_left: None, a.bare_arms: None, sleeves: None, tutu: None, gown_sleeves: None, gown_tiara: 'horn', hina_sleeves: None, kanmuri: 'horn', sandals: 'foot', habit_sleeves: None, battle_right: None, battle_left: None, shoulder: None}
 for f_, g_ in ((a.OUTFITS['white'][0][0], None), (a.OUTFITS['white'][1][2], None), (a.OUTFITS['white'][1][3], None), (a.OUTFITS['lab'][1][3], None), (a.OUTFITS['lab'][1][4], None)):
     a.KINDS[f_] = g_
