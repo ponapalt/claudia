@@ -14,7 +14,7 @@ sys.path.insert(0, HERE)
 import tools as t  # noqa: E402
 
 ROOT = HERE.rsplit('/work/', 1)[0]
-OUT = ROOT + '/shell/small'
+OUT = HERE + '/old'  # the shell itself is drawn by work/surfaces_small_svg now
 info = json.load(open(HERE + '/build-info.json'))
 
 

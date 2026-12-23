@@ -14,7 +14,7 @@
 //部位は、当たり判定のどの部位かを表します。当たり判定の無い場所でのイベントの場合
 //部位はありません。
 //
-//クローディアの当たり判定: Head, Face, Bust, Hair, Fan, Skirt, Foot, Rose（髪の白薔薇。Premiere だけ）
+//クローディアの当たり判定: Head, Face, Bust, Hair, Fan, Skirt, Foot, Rose（髪の白薔薇。Premiere と Small）
 //アンソニーの当たり判定: Head, Face, Body, Tray, Foot
 //******************************************************************************
 

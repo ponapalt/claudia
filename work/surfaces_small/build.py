@@ -1,4 +1,4 @@
-"""Builds shell/small/*.png from the generated sources in work/surfaces_small/src.
+"""Builds the former (generated) images of the small shell, old/*.png, from the generated sources in work/surfaces_small/src.
 
   python work/surfaces_small/build.py                  (from the ghost root; needs Pillow, numpy, scipy)
   python work/surfaces_small/build.py --import-picks   (copy the PICKS out of draft/ into src/ first)
@@ -25,7 +25,7 @@ sys.path.insert(0, HERE)
 import tools as t  # noqa: E402
 
 ROOT = HERE.rsplit('/work/', 1)[0]
-OUT = ROOT + '/shell/small'
+OUT = HERE + '/old'  # the shell itself is drawn by work/surfaces_small_svg now
 DRAFT = HERE + '/draft'
 SRC = HERE + '/src'
 

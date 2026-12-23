@@ -292,7 +292,11 @@ def close(m, k):
 
 def polygons(m, how, eps=.9):
     """形を、シェルの座標の多角形にする。穴は、外周から細い切れ込みを入れてつなぐ。"""
-    m = place(Image.fromarray((m * 255).astype(np.uint8)), how) > 127
+    return trace(place(Image.fromarray((m * 255).astype(np.uint8)), how) > 127, eps)
+
+
+def trace(m, eps=.9, least=40):
+    """縮小済みの形を多角形にする。least より小さい切れ端と穴は捨てる（ちびシェルの build.py も使う）。"""
     m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     K = 4  # 画素の中心ではなく境目を通るように、拡大してから輪郭を取る
     cs, tree = cv2.findContours(np.kron(m, np.ones((K, K), np.uint8)), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
@@ -301,12 +305,12 @@ def polygons(m, how, eps=.9):
         return out
     slim = lambda z: [tuple(int(v) for v in p[0]) for p in np.round((cv2.approxPolyDP(z, eps * K, True) + .5) / K)]
     for i, z in enumerate(cs):
-        if tree[0][i][3] >= 0 or cv2.contourArea(z) < 40 * K * K:
+        if tree[0][i][3] >= 0 or cv2.contourArea(z) < least * K * K:
             continue
         ring = slim(z)
         j = tree[0][i][2]
         while j >= 0:
-            if cv2.contourArea(cs[j]) >= 40 * K * K:
+            if cv2.contourArea(cs[j]) >= least * K * K:
                 hole = slim(cs[j])
                 _, p, q = min(((x - u) ** 2 + (y - v) ** 2, p, q) for p, (x, y) in enumerate(ring) for q, (u, v) in enumerate(hole))
                 ring = ring[:p + 1] + hole[q:] + hole[:q + 1] + ring[p:]

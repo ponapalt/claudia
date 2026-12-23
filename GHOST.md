@@ -26,7 +26,7 @@
 
 - ゴースト全体（辞書、シェル画像を含む）を Unlicense（パブリックドメイン）とする。ルートの `LICENSE` を参照。
 - 辞書などは紺野ややめ（Public Domain / Unlicense）がもと。
-- シェル `shell/master/`（`Premiere`）の画像は、Claude が書いた Python（`work/surfaces_svg/`）が座標から描く SVG で、画像生成は使っていない。`shell/master_old/`（`Classic`）の画像は、作者が Claude と相談しながら gpt-image-2.5-flare で生成したもの（元素材は `work/surfaces/`）。`shell/small/`（`Small`）も画像生成（「ちびシェル」の節）。どれも Unlicense なので編集してよい。
+- シェル `shell/master/`（`Premiere`）の画像は、Claude が書いた Python（`work/surfaces_svg/`）が座標から描く SVG で、画像生成は使っていない。`shell/master_old/`（`Classic`）の画像は、作者が Claude と相談しながら gpt-image-2.5-flare で生成したもの（元素材は `work/surfaces/`）。`shell/small/`（`Small`）も、2026-12 から座標で描く SVG（`work/surfaces_small_svg/`。それまでは画像生成。「ちびシェル」の節）。どれも Unlicense なので編集してよい。
 
 ## 辞書の構成
 
@@ -93,7 +93,7 @@
 - 表情のパーツ（1000、1001、1700、1701、1900、1901、1910、`claudia_eyes_*.png`、`anthony_eyes11.png`）は、土台の絵と違う画素を 3px 広げた範囲（`build_shell.py` の `GROW`）を不透明で持ち（アルファは 0 か 255 だけ）、立ち絵の左上からその範囲までを切り出した大きさで、どれも `0,0` に重ねる。
 - アンソニーの 11 番は画像を持たず、`surfaces.txt` の `element` で 10 番の上に目と眉のパーツ `anthony_eyes11.png` を重ねて作っている。
 - 当たり判定（`surfaces.txt` の `collisionex` の `polygon`）は、部品の見えている形そのままの多角形。手前の部品に隠れた所は、手前の判定になる。
-  - クローディア: `Head`（眉より上の髪とティアラ）、`Rose`（髪の白薔薇と葉。`Premiere` だけにあり、反応は `MouseMove0Rose` と `MouseDoubleClick0Rose`）、`Face`（顔。目のあいだに垂れる前髪も含む）、`Bust`（胴着の上のほう）、`Hair`（眉より下の髪。巻き髪も含む）、`Fan`、`Skirt`（裾。y=400 より下だけ）、`Foot`（左右の靴）
+  - クローディア: `Head`（眉より上の髪とティアラ）、`Rose`（髪の白薔薇と葉。`Premiere` と `Small` にあり、反応は `MouseMove0Rose` と `MouseDoubleClick0Rose`）、`Face`（顔。目のあいだに垂れる前髪も含む）、`Bust`（胴着の上のほう）、`Hair`（眉より下の髪。巻き髪も含む）、`Fan`、`Skirt`（裾。y=400 より下だけ）、`Foot`（左右の靴）
   - アンソニー: `Tray`（カップとクッキーも含む）、`Head`（頭のひれと、眉より上）、`Face`、`Body`（胴。腕と燕尾は含めない）、`Foot`
   - スカートの上のほうと腕に判定を置かないのは、メニューが「反応の無い所のダブルクリック」で開くため。広げるときは、メニューを開ける余白が残るかを考える。
 - シェルは `seriko.use_self_alpha,1` で PNG のアルファを使う。
@@ -124,21 +124,25 @@
 
 ## ちびシェル（`shell/small/`）
 
-- 名前は `Small`。2.5 頭身のちびキャラのシェルで、Codex Pets の 1 セル（192x208）に合わせて作った。サーフェス番号（0〜9、25〜29、10・11・19）と、当たり判定の名前（`Head` `Face` `Bust` `Hair` `Fan` `Skirt` `Foot`、`Tray` `Body`）は master と同じ（master だけの `Rose` は無い）なので、辞書はそのまま使える。
+- 名前は `Small`。2.5 頭身のちびキャラのシェルで、Codex Pets の 1 セル（192x208）に合わせて作った。サーフェス番号（0〜9、25〜29、10・11・19）と、当たり判定の名前（`Head` `Face` `Bust` `Hair` `Fan` `Skirt` `Foot`、`Tray` `Body`）と `Rose` は master と同じなので、辞書はそのまま使える。
 - 大きさ: クローディアは 192x208 のキャンバスに高さ約 200px（足元 y=204、中心 x=96。元画像 1024x1536 の倍率 148/1024）、アンソニーは 112x128 に高さ約 120px（足元 y=124、中心 x=56。倍率 104/1024）。高さの比は master_old と同じ 5:3。
-- 元素材と作り方（master_old の `work/surfaces/` とは別）:
-  - 画像は gpt-image-2.6-flare で作った。まず `work/surfaces/` の master_old の絵を参照にちびの基準（クローディアは `src/claudia_0.png`、アンソニーは `src/anthony_10.png`）を作り、表情と姿は基準を編集して派生させた。Unlicense。
-  - 表情の差分は、顔の矩形だけを編集させて基準に貼り、色味を合わせてから縮小した小さなパーツ（`claudia_eyes_*.png`、`anthony_eyes11.png`。クローディアは (67,56) に重ねる。顔全体は 59x32、まばたきの 1000・1001・1700・1701 は目と眉だけの 59x26）。貼る矩形（`tools.py` の `FACE_RECT` / `EYE_RECT`）は、基準（0 番）の睫毛や眉の端まで覆う広さにする。狭いと、閉じた目で基準の睫毛・眉が矩形の外に残る。ただし 7 番は、生成した絵があごや頬の髪の形まで描き直していて、顔だけ貼ると継ぎ目が出るので、パーツにせず立ち絵まるごと（`surface7.png`）にした。まばたきの 1700・1701 は、7 の絵（`src/e07.png`）を入力にして目だけ作り直した絵（候補 `e1700c`、`e1701c`）を、7 の絵の上に貼って作る（0 番ではなく）。広げたら、顔のパーツの位置（`build-info.json`）に合わせて `surfaces.txt` の重ね位置を直す。26 と 1001 は、目つきが鋭いと「怖い」ので、睫毛を短く細く、目を丸く残した絵（候補 `e26c`、`e1001c`）を使う。
-  - `work/surfaces_small/src/` に採用した生成画像だけを置く（顔の編集は顔まわりの切り抜き）。候補を全部入れた `draft/` は約 120MB（72 枚）あるのでコミットしない（`.gitignore`）。
-  - `python work/surfaces_small/build.py` が `src/` から `shell/small/*.png` を作る（Pillow・numpy・scipy が要る）。縮小、足元の位置そろえ、アルファ 240〜254 の 255 化、アルファ 15 以下（SSP が描く 9〜15 の縮小のすそを含む）の透明化、小さな島の除去までを行う。`--import-picks` を付けると、先に `draft/` の採用分を `src/` に取り込む（`PICKS` に候補の名前がある）。`python work/surfaces_small/review.py` で、合成した全サーフェスの見本を作れる。
-  - `surfaces.txt`（座標と当たり判定）と `descript.txt` は手で書いている。画像を作り直して位置が動いたら、`build-info.json`（`build.py` が書く）の座標と見比べて直す。
+- 作り方（Python に numpy、opencv-python、Pillow、playwright と、Chrome が要る）:
+  - `python work/surfaces_small_svg/build.py` が、座標から描いた SVG と大きい PNG（`surfaces/`）、シェルと同じ画像（`preview/`）、見本（`review.png`、`review_dark.png`）、当たり判定の塗り分け図（`hits.png`）を作る。`--install` を付けると、`shell/small/` の画像と `surfaces.txt` も書く。どちらも手で直さない（`descript.txt` と `surfacetable.txt` は手で書く）。
+  - `chibi.py` がクローディア、`chibi_anthony.py` がアンソニー。体、髪、服、姿勢は、画像生成だった以前のちびの原画（`work/surfaces_small/src/`）を測って座標に起こし、なるべく似せてある。着せ替えは無い。
+  - 髪飾りとリボンは `Premiere` に合わせてある（編み込みと耳飾りは無し、白薔薇の葉は深緑の 2 枚、リボンは暗い紫）。
+  - 目、眉、口、頬は `work/surfaces_svg/` の表情の指定（`surfaces.py` の `FACES` と `POSES`）をそのまま使う。**`Premiere` の表情を変えると、ちびも作り直したときに変わる。** 形はちび用に直してある。目は丸く縦に高くし（`c.LASH_TOP`、`WHITE`、`IRIS`）、目尻を少し上げ（`SLANT`。細めた目は `SLANT_NARROW`）、眉の動きは縮めても読めるように強め（`BROW_GAIN`、`STRAIGHT`）、閉じた口は弧を深くした（`LIPS`）。
+  - 縮めると潰れる細い線（下まつげ、毛の流れ、扇の金模様など）は描かない。
+  - アンソニーの 11 番の見開いた目は、19 番と同じ大きさ（`stare`）。
+  - 表情のパーツは、どれも同じ矩形で切り出し、同じ位置に重ねる。
+  - 当たり判定は `Premiere` と同じ作り（部品ごとに 1 色で塗った絵から、見えている形の多角形を起こす）。部品を足したら `area` で囲む。輪郭を起こす処理は `work/surfaces_svg/build_shell.py` の `trace` を共用する。
+  - 以前の画像生成の版（`work/surfaces_small/`）は、測った元の絵の控えとして残してある。その `build.py` は、今のシェルを上書きしないように `work/surfaces_small/old/`（コミットしない）へ出す。
 - 確かめ方: **`scripts/check-shell.ps1` は master しか見ない**（master_old も同じ。small の `surfaces.txt` を壊しても通る。実験で確かめた）。small は `scripts/dump-surface.ps1 -Shell small -Surface 0-9,25-29,1000,1001,1010,1011,1700,1701`（アンソニーは `-Scope 1 -Surface 10,11,19`。`-Collision` で当たり判定、`-Animation 100 -Sheet` でお辞儀のコマ）で、SSP に合成させて見る。試験用 SSP が動いていると、数回に 1 回 `no frame ... was written` で失敗することがある（繰り返せば通る）。
 - master_old との違い:
-  - 7 番は 0 番に表情のパーツを重ねず、立ち絵の画像（`surface7.png`）を持つ。顔の形が 0 番と少し違う（あごが数 px 下がる）。
-  - 9 番は頬紅のアニメ（1910）を使わず、頬紅つきの顔のパーツ（`claudia_eyes_9.png`）を重ねる。まばたきは付けていない（目の差分で頬紅が消えてしまうため）。
-  - 28 番（お辞儀）の 1010 は頭が 9px、1011 は 25px ほど沈む。足元はそろえてある。1010・1011 と、ドラッグ中の 19・29 には当たり判定を置いていない。
-  - `Skirt` の当たり判定は、裾の外形よりずっと狭い（スカートの中央、幅 72px まで。裾の左右の張り出しは含めない）。メニューは「当たり判定のない所のダブルクリック」で開くので、ちびは体の下半分がスカートで、外形いっぱいに判定を取るとメニューを出そうとして誤爆する（指摘を受けて絞った）。広げるときは、メニューを開ける余白が体に残るかを考える。
-  - 5 番（高笑い）は頭を反らして高いので、上端が欠けないよう足元が 3px 下がる。29 番（ドラッグ中）は足が 13px 浮く。
+  - 7 番は 0 番に表情のパーツを重ねず、立ち絵の画像（`surface7.png`）を持つ（顔のほかは 0 番と同じ絵）。
+  - 9 番は頬紅のアニメ（1910）を使わず、頬紅つきの顔のパーツ（`claudia_eyes_9.png`）を重ねる。まばたきは付けていない。
+  - 28 番（お辞儀）の 1010 は頭が 9px、1011 は 28px ほど沈む。足元はそろえてある。1010・1011 と、ドラッグ中の 19・29 には当たり判定を置いていない。
+  - `Skirt` の当たり判定は、裾だけ（`build.py` の `SKIRT_TOP` より下）。メニューは「当たり判定のない所のダブルクリック」で開くので、スカートの上のほうと腕には判定を置かない（以前、広く取って誤爆すると指摘を受けた）。広げるときは、メニューを開ける余白が体に残るかを考える。
+  - 29 番（ドラッグ中）は足が 14px 浮く。
 - バルーン: `descript.txt` に、頭の上に出る縦長バルーン `claudia_vertical`（名前は `クローディア（頭上）`）の `balloon`、`default.balloon.path`、`recommended.balloon`、`recommended.balloon.path` を書いた（シェル側の指定が、ゴーストの `descript.txt` より優先される）。SSP の試験用インスタンスでは、シェルを切り替えただけではバルーンは変わらなかった（原因は調査中）。切り替えるには `\![change,balloon,クローディア（頭上）]`。このバルーンでは、吹き出しの下端がキャラクターの窓の上端に、中央をそろえて付く（クローディアもアンソニーも確かめた）。吹き出しの位置は、`descript.txt` のオフセットを 0 にして、バルーン側の `windowposition` に任せている。
 
 ## 見た目の決まり（デザインシステム）
