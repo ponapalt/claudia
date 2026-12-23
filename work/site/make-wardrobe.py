@@ -3,6 +3,7 @@
 python work/site/make-wardrobe.py
 
 - site/img/w-<名前>.png: 二人の組み合わせ。どれも同じ大きさで、足元をそろえてある
+- site/img/small.png: ちびシェル（shell/small/）の二人。等倍
 - site/img/x<番号>.png: 見てのお楽しみの品。着せ替えたパーツの所に、モザイクをかけてから書き出す
   （CSS で隠すだけだと、もとの画像を開けば見えてしまう。ファイル名にも中身を書かない）
 大きさが変わったら、index.html の width と height も合わせる。
@@ -76,6 +77,13 @@ pair('furisode', claudia(1, 'furisode', None, 'sensu'), anthony(suit='haori', tr
 pair('maid', claudia(26, 'maid', 'hat_brim'), anthony())
 pair('witch', claudia(26, 'witch', 'hat_witch'), anthony(suit='ghost', tray='pumpkin'))
 pair('santa', claudia(5, 'santa', 'hat'), anthony(suit='reindeer', tray='cake'))
+
+# ちびシェル。高笑い、にっこり、アンソニー。足元（クローディアは y=204、アンソニーは y=124）をそろえる
+small = Image.new('RGBA', (496, 208))
+for names, at in (((('surface5', (0, 0)),), (0, 0)), ((('surface0', (0, 0)), ('claudia_eyes_25', (70, 41))), (192, 0)), ((('surface10', (0, 0)),), (384, 80))):
+    for n, (dx, dy) in names:
+        small.alpha_composite(Image.open(os.path.join(ROOT, 'shell', 'small', n + '.png')).convert('RGBA'), (at[0] + dx, at[1] + dy))
+save(small, 'small')
 
 FACE = (110, 270, 230, 310)  # アンソニーの顔。何を着ても変わらないので、隠さない
 BODY = (62, 200, 210)
