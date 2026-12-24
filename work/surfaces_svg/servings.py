@@ -1,6 +1,6 @@
 """お盆の上の物の続き（trays.py の TRAYS に足す。trays.py が最後に読み込む）。
 
-ボウリングのピン、金の延べ棒、雪だるま、鳥の巣、富士山、ピラミッド、観覧車、扇風機、樽の海賊、見覚えのあるカニ、シュールストレミング。
+ボウリングのピン、金の延べ棒、雪だるま、鳥の巣、富士山、ピラミッド、観覧車、扇風機、樽の海賊、見覚えのあるカニ、シュールストレミング、別邸（建設中）。
 トレイの面の位置と、描いてよい範囲（x が 270 より右で y が 600 より上は顔に掛かる）は trays.py と同じ。
 """
 import os
@@ -430,4 +430,113 @@ def surstromming():
         reek(x, y, h)
 
 
-a.TRAYS.update(pins=[pins], gold=[gold], snowman=[snowman], nest=[nest], fuji=[fuji], pyramid=[pyramid], wheel=[wheel], electric_fan=[electric_fan], pirate=[pirate], crab=[crab], surstromming=[surstromming])
+# ---------------------------------------------------------------- 別邸（建設中）。顔の形をした一階半の建物の、頭のてっぺんからタワークレーンが生えている
+WL, WLH, WLS, WLD = '#E3D6B2', '#F4EBD0', '#BFB08A', '#94865F'
+CR, CRS = '#FFC928', '#D08A12'
+JIB = 528  # 腕の高さ
+EYE = 158  # まつげを据え付ける、向かって左の窓の中央
+
+
+def girder(p, q, w, n):
+    """組んだ鉄骨。p から q へ、幅 w、筋交い n 本。"""
+    (x0, y0), (x1, y1) = p, q
+    d = math.hypot(x1 - x0, y1 - y0)
+    nx, ny = -(y1 - y0) / d * w / 2, (x1 - x0) / d * w / 2
+    fill(poly([(x0 + nx, y0 + ny), (x1 + nx, y1 + ny), (x1 - nx, y1 - ny), (x0 - nx, y0 - ny)]), CR, 1, f'stroke="{LN}" stroke-width="7" stroke-linejoin="round"')
+    for i in range(n):
+        s = 1 if i % 2 else -1
+        a_, b = i / n, (i + 1) / n
+        line([(x0 + (x1 - x0) * a_ + nx * s * .7, y0 + (y1 - y0) * a_ + ny * s * .7), (x0 + (x1 - x0) * b - nx * s * .7, y0 + (y1 - y0) * b - ny * s * .7)], 4, '#7A4A08', 'butt')
+
+
+def drill(x, m):
+    """縦ロール。m は外側の向き。"""
+    for i, (y, r) in enumerate(((786, 11), (764, 18), (738, 24), (710, 27), (682, 25))):
+        with shape([(x - r, y - 10 + 5 * m), (x, y - 17), (x + r, y - 10 - 5 * m), (x + r - 2, y + 10 - 5 * m), (x, y + 17), (x - r + 2, y + 10 + 5 * m)], '#EDBE66', '#80501F', L * .9):
+            fill(sp([(x + 4, y - 22), (x + 34, y - 22), (x + 34, y + 22), (x - 4, y + 22), (x + 10, y + 4)]), '#C98F3C', .8)
+            ink([(x - r * .7, y + 3), (x - r * .3, y - 5), (x + 2, y - 7)], '#FFEFB8', 7, .3, .4)
+
+
+def pane(x, m, lit, shut=False):
+    """目の窓。m は外側の向き。鼻の側の下の角を落とした五角形。"""
+    p = [(x + m * 37, 664), (x - m * 35, 664), (x - m * 35, 692), (x - m * 8, 722), (x + m * 37, 722)]
+    with shape(None, '#A77BEA' if lit else '#3B3550', LN, L, d=poly(p)):
+        if shut:
+            fill(poly([(x - 50, 650), (x + 50, 650), (x + 50, 713), (x - 50, 713)]), WLS)
+            for y in (677, 691, 705):
+                line([(x - 50, y), (x + 50, y)], 3.5, WLD)
+        elif lit:
+            fill(poly([(x - 50, 650), (x + 50, 650), (x + 50, 677), (x - 50, 677)]), '#6E45B8')
+            ell(x + m * 4, 696, 13, 17, '#4B2A8C')
+            ell(x + m * 4 - 7, 687, 7, 7, '#FFFFFF')
+        else:  # まだ空洞。奥に鉄骨が見える
+            line([(x - 40, 726), (x + 40, 672)], 5, '#77708F')
+
+
+def lash(x, y, m, halo=False):
+    """まつげの形の庇。(x, y) は窓の上の縁の中央、m は目尻の向き。目尻に毛先が二本。halo は、吊っているあいだの白い縁。"""
+    p = [(x - m * 42, y + 4, 'c'), (x - m * 22, y - 9), (x + m * 14, y - 11), (x + m * 34, y - 9), (x + m * 47, y - 26, 'c'), (x + m * 46, y - 8, 'c'), (x + m * 64, y - 13, 'c'), (x + m * 54, y + 6), (x + m * 42, y + 16, 'c'), (x + m * 32, y + 6), (x + m * 6, y + 3)]
+    if halo:
+        fill(sp(p), '#FFFDF6', 1, 'stroke="#FFFDF6" stroke-width="9" stroke-linejoin="round"')
+    fill(sp(p), '#3A2530', 1, 'stroke="#3A2530" stroke-width="3" stroke-linejoin="round"')
+
+
+def residence(load=-80, lit=False, lamp=False, shut=False):
+    """load は、吊ったまつげの、据え付ける位置からの高さ（None なら、吊り荷もフックも描かない）。"""
+    shade(168, 812)
+    # クレーン。支柱、腕、釣り合いの錘、てっぺん
+    girder((222, 648), (222, 540), 24, 6)
+    line([(222, 486), (48, JIB - 6)], 4)
+    line([(222, 486), (254, JIB - 6)], 4)
+    girder((222, JIB - 6), (34, JIB), 17, 13)
+    girder((222, JIB), (258, JIB), 15, 3)
+    with shape(None, '#8B92A3', LN, L, d=poly([(242, JIB - 4), (261, JIB - 4), (261, JIB + 26), (242, JIB + 26)])):
+        pass
+    with shape(None, CR, LN, L, d=poly([(217, 484), (227, 484), (236, JIB + 6), (208, JIB + 6)])):
+        pass
+    with shape(None, '#E5343C', LN, L, d=poly([(204, JIB), (240, JIB), (240, JIB + 28), (204, JIB + 28)])):
+        fill(poly([(200, JIB + 5), (222, JIB + 5), (222, JIB + 19), (200, JIB + 19)]), '#CDEBFA')
+    if lamp:
+        ell(222, 482, 17, 17, '#FF5A4A', 'opacity=".45"')
+    ell(222, 482, 8, 8, '#FF3B30' if lamp else '#8E2A2A', f'stroke="{LN}" stroke-width="3.5"')
+    drill(82, -1)
+    drill(374, 1)
+    # 一階。歯の帯のあいだが、入り口と窓
+    with shape(None, '#FFFFFF', LN, W, d=poly([(116, 744), (340, 744), (340, 806), (116, 806)])):
+        fill(poly([(110, 773), (350, 773), (350, 789), (110, 789)]), '#5E8F96')
+        fill(poly([(203, 773), (253, 773), (253, 789), (203, 789)]), '#2A2C3A')
+        for y in (773, 789):
+            line([(110, y), (350, y)], 4.5)
+        for x in (138, 160, 182, 205, 228, 251, 274, 296, 318):
+            line([(x, 740), (x, 773)], 4.5)
+            line([(x, 789), (x, 810)], 4.5)
+    # 頭。上が丸い
+    with shape([(116, 740, 'c'), (116, 660, 'c'), (134, 645), (180, 634), (228, 631), (276, 634), (322, 645), (340, 660, 'c'), (340, 740, 'c')], WL, LN, W):
+        fill(poly([(326, 620), (350, 620), (350, 760), (326, 760)]), WLS)
+        ink([(136, 652), (180, 641), (240, 638)], WLH, 8, .3, .4)
+    # 張り出した頬
+    with shape(None, WL, LN, W, d=poly([(104, 722), (190, 722), (204, 738), (252, 738), (266, 722), (352, 722), (352, 744), (330, 758), (126, 758), (104, 744)])):
+        fill(poly([(100, 744), (356, 744), (356, 764), (100, 764)]), WLS)
+        fill(poly([(330, 715), (356, 715), (356, 764), (330, 764)]), WLS)
+    fill(poly([(192, 716), (264, 716), (258, 741), (198, 741)]), WL)
+    pane(EYE, -1, lit)
+    pane(456 - EYE, 1, True, shut)
+    lash(456 - EYE, 664, 1)
+    # 三角の鼻と、その下の窓
+    fill(poly([(208, 742), (248, 742), (254, 753), (202, 753)]), '#4A4660', 1, f'stroke="{LN}" stroke-width="4"')
+    with shape(None, '#FFFDF6', LN, L * .8, d=poly([(228, 688), (249, 740), (207, 740)])):
+        fill(poly([(230, 680), (260, 745), (234, 745)]), WLS)
+    # 工事の縞
+    with shape(None, CR, LN, L, d=poly([(92, 804), (364, 804), (372, 822), (84, 822)])):
+        for x in range(70, 390, 32):
+            fill(poly([(x, 826), (x + 15, 826), (x + 29, 800), (x + 14, 800)]), '#26242C')
+    if load is not None:
+        y = 664 + load
+        line([(EYE, JIB + 6), (EYE, y - 38)], 4)
+        line([(EYE - 34, y - 8), (EYE, y - 38), (EYE, y - 38), (EYE + 34, y - 6)], 3.5)
+        lash(EYE, y, -1, load < -20)
+        ell(EYE, y - 38, 8, 8, '#E5343C', f'stroke="{LN}" stroke-width="3.5"')
+        fill(poly([(EYE - 13, JIB - 2), (EYE + 13, JIB - 2), (EYE + 9, JIB + 12), (EYE - 9, JIB + 12)]), '#E5343C', 1, f'stroke="{LN}" stroke-width="4"')
+
+
+a.TRAYS.update(pins=[pins], gold=[gold], snowman=[snowman], nest=[nest], fuji=[fuji], pyramid=[pyramid], wheel=[wheel], electric_fan=[electric_fan], pirate=[pirate], crab=[crab], surstromming=[surstromming], residence=[residence])

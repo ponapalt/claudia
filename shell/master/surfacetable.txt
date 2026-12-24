@@ -722,8 +722,19 @@ group,__disabled
 	65555,__parts
 	65556,__parts
 	65557,__parts
+	65600,__parts
+	65601,__parts
+	65602,__parts
+	65603,__parts
+	65604,__parts
+	65605,__parts
+	65606,__parts
+	65607,__parts
+	65608,__parts
 	68010,__parts
 	68019,__parts
+	68110,__parts
+	68119,__parts
 	160000,__parts
 	160002,__parts
 	160004,__parts

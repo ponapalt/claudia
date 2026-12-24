@@ -49,7 +49,7 @@ TRAYS = {'tea': '紅茶とクッキー（いつもの）', 'cake': 'ショート
          'server': 'サーバー', 'kagamimochi': '鏡餅', 'pumpkin': 'かぼちゃ', 'kadomatsu': '門松', 'runway': '滑走路', 'carrier': '現代の飛行甲板',
          'old_carrier': '戦時中の飛行甲板', 'tubes': '試験管', 'yakiimo': '焼き芋', 'bonfire': '焚き火',
          'rocket': 'ロケット', 'spamon': 'スパモン（空飛ぶスパゲティ）', 'object_x': '物体X（料理の失敗作。モザイク付き）',
-         'pins': 'ボウリングのピン', 'gold': '金の延べ棒', 'snowman': '雪だるま', 'nest': '鳥の巣', 'fuji': '富士山', 'pyramid': 'ピラミッド', 'wheel': '観覧車', 'electric_fan': '扇風機', 'pirate': '樽の海賊', 'crab': '見覚えのあるカニ', 'surstromming': 'シュールストレミング（蓋の開いた缶）'}
+         'pins': 'ボウリングのピン', 'gold': '金の延べ棒', 'snowman': '雪だるま', 'nest': '鳥の巣', 'fuji': '富士山', 'pyramid': 'ピラミッド', 'wheel': '観覧車', 'electric_fan': '扇風機', 'pirate': '樽の海賊', 'crab': '見覚えのあるカニ', 'surstromming': 'シュールストレミング（蓋の開いた缶）', 'residence': '建設中の別邸（クローディアの顔をした建物と、頭から生えたタワークレーン）'}
 SCENES = {'day': '昼の茶会（羊皮紙の地）', 'night': '夜会（黒葡萄色の地）', 'snow': '雪の降る窓辺', 'garden': '白薔薇の庭', 'study': '本棚のある書斎',
           'stars': '星空のバルコニー'}
 DARK = {'night', 'snow', 'study', 'stars'}

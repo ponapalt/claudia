@@ -77,6 +77,7 @@
 "tray_pirate_move": {"tray_pirate_move0": [0, 5, 6, 104, 320], "tray_pirate_move1": [5, 8, 9, 102, 317]},
 "tray_pumpkin_move": {"tray_pumpkin_move0": [0, 29, 16, 96, 337], "tray_pumpkin_move1": [29, 29, 16, 96, 337], "tray_pumpkin_move2": [58, 29, 16, 96, 337]},
 "tray_pyramid_move": {"tray_pyramid_move0": [0, 5, 2, 100, 351], "tray_pyramid_move1": [5, 5, 3, 100, 351], "tray_pyramid_move2": [10, 5, 3, 100, 351], "tray_pyramid_move3": [15, 5, 2, 100, 351]},
+"tray_residence_move": {"tray_residence_move0": [0, 23, 18, 83, 301], "tray_residence_move1": [23, 23, 22, 83, 301], "tray_residence_move2": [46, 24, 28, 83, 301], "tray_residence_move3": [70, 23, 34, 84, 301], "tray_residence_move4": [93, 23, 31, 84, 301], "tray_residence_move5": [116, 23, 32, 84, 301], "tray_residence_move6": [139, 23, 41, 84, 301], "tray_residence_move7": [162, 7, 8, 106, 290], "tray_residence_move8": [169, 16, 12, 116, 329]},
 "tray_rocket_move": {"tray_rocket_move0": [0, 71, 9, 75, 347], "tray_rocket_move1": [71, 75, 9, 73, 346], "tray_rocket_move2": [146, 79, 10, 71, 344], "tray_rocket_move3": [225, 81, 11, 70, 343], "tray_rocket_move4": [306, 85, 11, 68, 342]},
 "tray_runway_move": {"tray_runway_move0": [0, 45, 43, 98, 317], "tray_runway_move1": [45, 45, 6, 85, 354], "tray_runway_move2": [90, 44, 6, 73, 354]},
 "tray_server_move": {"tray_server_move0": [0, 16, 28, 85, 328], "tray_server_move1": [16, 10, 17, 85, 339], "tray_server_move2": [26, 11, 27, 90, 328], "tray_server_move3": [37, 11, 16, 90, 329]},

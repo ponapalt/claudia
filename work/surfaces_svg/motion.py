@@ -350,6 +350,11 @@ def ferment(k):
                 dot(250 + 24 * math.cos(u), 706 + 20 * math.sin(u), 4, '#E8D2A6')
 
 
+# ---------------------------------------------------------------- 別邸（建設中）
+def build(*r, **k):
+    return lambda: servings.residence(*r, **k)
+
+
 # ---------------------------------------------------------------- 振り付け
 def each(f, n):
     return [lambda k=k: f(k) for k in range(n)]
@@ -387,6 +392,10 @@ MOTIONS = {
     'crab': dict(frames=[wink(6), wink(6, 12), wink(12), snip(1), snip(17)],
                  play=[('random,5', [(0, 0), (1, 60), (2, 120), (None, 70)]), ('random,9', [(4, 0), (None, 130), (4, 110), (None, 130), (3, 260), (None, 150)])]),
     'surstromming': dict(frames=each(ferment, 8), play=[('random,3', once(8, 170))]),
+    # まつげを下ろし、行き過ぎて、少し戻して、据え付ける。目が灯るが、また吊り上げてやり直す
+    'residence': dict(how='whole', base=build(None), frames=[*(build(y) for y in (-80, -55, -30, 10, -5, 0)), build(0, True), build(None, lamp=True), build(None, shut=True)],
+                      play=[('always', [(0, 0), (1, 1800), (2, 400), (3, 400), (4, 900), (5, 900), (6, 700), (5, 3600), (4, 250), (2, 500), (1, 400), (0, 400)]),
+                            ('random,3', [(7, 0), (None, 600), (7, 600), (None, 600)]), ('random,7', [(8, 0), (None, 160)])]),
 }
 
 

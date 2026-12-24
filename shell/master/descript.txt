@@ -209,6 +209,8 @@ kero.bindgroup58.name,お盆,見覚えのあるカニ
 kero.bindgroup58.addid,158,258
 kero.bindgroup59.name,お盆,シュールストレミング
 kero.bindgroup59.addid,159
+kero.bindgroup60.name,お盆,建設中の別邸
+kero.bindgroup60.addid,160,260,360
 kero.bindoption0.group,執事服,mustselect
 kero.bindoption1.group,お盆,mustselect
 kero.menuitem0,10
@@ -255,3 +257,4 @@ kero.menuitem40,56
 kero.menuitem41,57
 kero.menuitem42,58
 kero.menuitem43,59
+kero.menuitem44,60
