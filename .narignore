@@ -47,6 +47,7 @@ yaya_variable.cfg
 
 # design notes for developing the ghost; only in the repository
 /docs/design-system.md
+/docs/shell.md
 
 # introduction page for GitHub Pages (copied into the site by .github/scripts/build-site.ps1); only in the repository
 /site/

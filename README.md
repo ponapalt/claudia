@@ -24,5 +24,6 @@
 AI エージェント向けのスキル [ukagaka-developer](https://github.com/ukatech/ukagaka-developer) で開発しています（スキルはこのリポジトリに入っていません）。
 
 - [GHOST.md](GHOST.md): このゴーストに固有の情報（キャラクター、サーフェス、辞書の構成）
+- [docs/shell.md](docs/shell.md): シェルの構成と、立ち絵の描き方
 - [AGENTS.md](AGENTS.md): エージェント向けの指示書
 - [site/](site/): 紹介ページ（GitHub Pages。`.github/workflows/auto_deploy.yml` で公開）

@@ -400,6 +400,7 @@ function Get-PaletteColor([string]$Name, [int]$Alpha = 255) {
 ## 関連
 
 - キャラクターとサーフェス、トークの書き方: `GHOST.md`
+- シェルの構成と、立ち絵の描き方: `docs/shell.md`
 - バルーンの画像を作るスクリプト: `work/balloon/make-balloon.ps1`（プレビューは `work/balloon/preview.ps1`）
 - メニューの画像: `work/menu/make-menu.ps1`、アイコン: `work/icon/make-icon.ps1`（両方のアイコン）、サムネイル: `work/thumbnail/make-thumbnail.ps1`、シェルのサムネイル: `work/thumbnail/make-shell-thumbnails.ps1`、AI グラフの背景: `work/aigraph/make-aigraph.ps1`、OGP: `work/ogp/make-ogp.ps1`、紹介ページの立ち絵と顔: `work/site/make-portraits.py`、紹介ページの着せ替えの絵: `work/site/make-wardrobe.py`、紹介ページの「工房の見学」の図: `work/site/make-atelier.py`（描き方）と `work/site/make-sheets.py`（三面図）、紹介ページの吹き出し: `work/site/make-balloons.py`
 - 緞帳の舞台（サムネイル、OGP、紹介ページの表紙の下絵）: `work/stage/make-stage.py`
