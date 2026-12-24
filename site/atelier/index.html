@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工房の見学 | 悪役令嬢クローディア</title>
+<meta name="description" content="「悪役令嬢クローディア」の立ち絵の描き方と設定資料。座標から描く SVG の作り方と、クローディアとアンソニーの三面図（正面、側面、背面）。">
+<meta property="og:title" content="工房の見学 | 悪役令嬢クローディア">
+<meta property="og:description" content="描き方も、背中まで描いた三面図も、お見せしますわ。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ponadocs.shillest.net/claudia/atelier/">
+<meta property="og:image" content="https://ponadocs.shillest.net/claudia/img/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/f27.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic&family=BIZ+UDPMincho&family=Cormorant+Garamond:ital,wght@1,500&family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body id="top">
+<div class="wrap">
+
+  <nav class="top" aria-label="頁の案内（上）">
+    <ul class="programme">
+      <li><a href="../">表紙</a></li>
+      <li><a href="../wardrobe/">お召し替え</a></li>
+      <li><a href="../claude-code/">Claude Code の支援</a></li>
+      <li><span aria-current="page">工房の見学</span></li>
+    </ul>
+  </nav>
+
+  <header class="page-title">
+    <h1>工房の見学</h1>
+    <span class="latin">L'atelier</span>
+    <div class="divider"><i class="s"></i><i class="l"></i><i class="s"></i></div>
+    <p class="lead">わたくしたちの姿は、一本の線まで座標で描いてありますの。<br>その描き方と、背中まで描いた設定資料をお見せしますわ。</p>
+    <p class="more"><a class="btn sub" href="#planches">設定資料へ</a></p>
+  </header>
+
+  <!-- ============ how the shell is made (images: work/site/make-atelier.py) ============ -->
+  <section id="methode">
+    <h2>描き方</h2>
+    <span class="latin">La méthode</span>
+    <div class="divider"><i class="s"></i><i class="l"></i><i class="s"></i></div>
+    <p class="lead">シェル「Premiere」ができるまで。<br>図はどれも、本物の座標と部品から起こしましたわ。</p>
+
+    <div class="feature wide">
+      <div class="text">
+        <h3>一、点と線と色</h3>
+        <p>絵筆も画像生成も使っておりませんの。輪郭の通る点を座標で書けば、Python がそれを滑らかな曲線で結び、面を塗り、影と照りを重ねて、一枚の SVG に仕上げますわ。</p>
+        <p>一枚の立ち絵に、面と線がおよそ千。目尻を少し下げたければ、数字を少し直すだけ。何度引き直しても、線は荒れませんの。</p>
+      </div>
+      <div class="stage sketch three">
+        <figure><img src="../img/a-points.png" width="420" height="420" alt="顔のまわりに打った点と、それを結ぶ薄い線" loading="lazy"><figcaption>点を打つ</figcaption></figure>
+        <figure><img src="../img/a-lines.png" width="420" height="420" alt="塗る前の線だけの顔。髪や薔薇の、隠れて見えない線まで透けている" loading="lazy"><figcaption>線で結ぶ</figcaption></figure>
+        <figure><img src="../img/a-paint.png" width="420" height="420" alt="色を塗り終えた顔" loading="lazy"><figcaption>色を塗る</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="feature wide">
+      <div class="text">
+        <h3>二、部品に分けて、重ねる</h3>
+        <p>大きく描いた絵を三分の一ほどに縮めて、部品に切り分けますわ。下から順に、素体、服、服に掛かる髪、髪飾り、扇と手。舞台の書き割りのように重ねますの。</p>
+        <p>着せ替えの種明かしは、これだけ。服の一組を差し替えれば、振袖にも軍服にもなりますわ。扇を握る手を別にしてあるのは、手袋の有無や袖口が、衣装ごとに違うからですの。</p>
+      </div>
+      <div class="stage sketch six">
+        <figure><img src="../img/a-layer-1.png" width="249" height="457" alt="顔と髪だけに色が付いた図" loading="lazy"><figcaption>素体</figcaption></figure>
+        <figure><img src="../img/a-layer-2.png" width="249" height="457" alt="ドレスと腕だけに色が付いた図" loading="lazy"><figcaption>服</figcaption></figure>
+        <figure><img src="../img/a-layer-3.png" width="249" height="457" alt="胸の前に垂れる巻き髪だけに色が付いた図" loading="lazy"><figcaption>手前の髪</figcaption></figure>
+        <figure><img src="../img/a-layer-4.png" width="249" height="457" alt="ティアラと白薔薇だけに色が付いた図" loading="lazy"><figcaption>髪飾り</figcaption></figure>
+        <figure><img src="../img/a-layer-5.png" width="249" height="457" alt="扇と、それを握る手だけに色が付いた図" loading="lazy"><figcaption>扇と手</figcaption></figure>
+        <figure><img src="../img/a-layer-6.png" width="249" height="457" alt="すべてを重ねたクローディア" loading="lazy"><figcaption>仕上がり</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <h3>三、表情は目元だけ</h3>
+        <p>表情のたびに全身を用意するのは無駄というもの。変わる所だけを切り出して、土台の顔に重ねますわ。まばたきも、お盆の湯気や炎も、同じ仕組みで小さな絵を順に差し替えていますの。</p>
+        <p class="note">首を傾げる高笑いのように、姿勢ごと変わるものだけは、全身を描き分けておりますわ。</p>
+      </div>
+      <div class="stage sketch three">
+        <figure><img src="../img/a-face-1.png" width="240" height="240" alt="微笑むクローディアの顔" loading="lazy"><figcaption>土台の顔</figcaption></figure>
+        <figure><img src="../img/a-face-2.png" width="240" height="240" alt="閉じた目と頬だけの小さなパーツ" loading="lazy"><figcaption>目元のパーツ</figcaption></figure>
+        <figure><img src="../img/a-face-3.png" width="240" height="240" alt="にっこり笑うクローディアの顔" loading="lazy"><figcaption>重ねると</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="text">
+        <h3>四、触れる所も形どおり</h3>
+        <p>部品ごとに一色で塗った絵を描き、見えている形をそのまま多角形にして、触れたときの判定にしますわ。巻き髪の毛先も、薔薇の葉の先も、見たとおりに反応しますの。</p>
+        <p class="note">腕やスカートの上のほうに色が無いのは、わざと。そこをダブルクリックして、メニューを開いていただくためですわ。</p>
+      </div>
+      <div class="stage sketch one">
+        <figure><img src="../img/a-hits.png" width="249" height="457" alt="クローディアの立ち絵に、頭、顔、髪、白薔薇、扇、裾、靴などの当たり判定を色分けして重ねた図" loading="lazy"><figcaption>当たり判定の塗り分け</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ turnaround sheets (images: work/site/make-sheets.py) ============ -->
+  <section id="planches">
+    <h2>設定資料</h2>
+    <span class="latin">Les planches</span>
+    <div class="divider"><i class="s"></i><i class="l"></i><i class="s"></i></div>
+    <p class="lead">正面だけでは、わたくしの半分しかわかりませんもの。<br>横顔も背中も、このために描き起こしましたわ。</p>
+
+    <div class="feature wide">
+      <div class="text">
+        <h3>クローディア</h3>
+        <p>正面は、いつもの立ち絵そのもの。側面と背面は、頭も腰も裾も、同じ高さに揃えてありますわ。</p>
+      </div>
+      <div class="stage sketch one">
+        <figure><a href="https://github.com/ponapalt/claudia/blob/main/work/surfaces_svg/turnaround/claudia_turnaround.svg"><img src="../img/m-claudia.webp" width="1800" height="888" alt="クローディアの三面図。左から、扇を持った正面、左を向いた側面、腰に紫のリボンを結んだ背面" loading="lazy"></a><figcaption>クローディアの正面、側面、背面。絵を選ぶと、もとの SVG を開きます</figcaption></figure>
+      </div>
+      <div class="stage sketch four">
+        <figure><img src="../img/m-claudia-face.png" width="300" height="300" alt="左を向いたクローディアの横顔。髪に白薔薇を挿している" loading="lazy"><figcaption>横顔</figcaption></figure>
+        <figure><img src="../img/m-claudia-hair.png" width="300" height="300" alt="背中へ下ろした髪が、肩のあたりで左右の縦ロールに別れる後ろ姿" loading="lazy"><figcaption>髪の別れ方</figcaption></figure>
+        <figure><img src="../img/m-claudia-bow.png" width="300" height="300" alt="背中の編み上げと、腰の後ろに結んだ紫のリボン" loading="lazy"><figcaption>編み上げとリボン</figcaption></figure>
+        <figure><img src="../img/m-claudia-rose.png" width="300" height="300" alt="後ろから見た白薔薇。葉が花の手前にある" loading="lazy"><figcaption>白薔薇の裏側</figcaption></figure>
+      </div>
+      <div class="text">
+        <p>髪は束ねておりませんの。頭の上では一続きで、肩に乗ったところで縦ロールへ別れますわ。縦ロールが重力に負けないのは、令嬢だからです。</p>
+        <p class="note">SVG: <a href="https://github.com/ponapalt/claudia/blob/main/work/surfaces_svg/turnaround/claudia_front.svg">正面</a>、<a href="https://github.com/ponapalt/claudia/blob/main/work/surfaces_svg/turnaround/claudia_side.svg">側面</a>、<a href="https://github.com/ponapalt/claudia/blob/main/work/surfaces_svg/turnaround/claudia_back.svg">背面</a>、<a href="https://github.com/ponapalt/claudia/blob/main/work/surfaces_svg/turnaround/claudia_turnaround.svg">三面を並べた図</a></p>
+      </div>
+    </div>
+
+    <div class="feature wide">
+      <div class="text">
+        <h3>アンソニー</h3>
+        <p>頭のひれは、三本ありますの。前後に並んでいるので、正面からは一本に見えるだけですわ。</p>
+      </div>
+      <div class="stage sketch one">
+        <figure><a href="https://github.com/ponapalt/claudia/blob/main/work/surfaces_svg/turnaround/anthony_turnaround.svg"><img src="../img/m-anthony.webp" width="1800" height="817" alt="アンソニーの三面図。左から、紅茶のお盆を持った正面、左を向いた側面、片手を腰の後ろに回した背面" loading="lazy"></a><figcaption>アンソニーの正面、側面、背面。絵を選ぶと、もとの SVG を開きます</figcaption></figure>
+      </div>
+      <div class="stage sketch four">
+        <figure><img src="../img/m-anthony-fins.png" width="300" height="300" alt="横から見た頭。丸みのあるひれが、頭頂から後ろへ三本並ぶ" loading="lazy"><figcaption>ひれを横から</figcaption></figure>
+        <figure><img src="../img/m-anthony-back.png" width="300" height="300" alt="後ろから見た頭。三本のひれが縦に重なる" loading="lazy"><figcaption>ひれを後ろから</figcaption></figure>
+        <figure><img src="../img/m-anthony-tray.png" width="300" height="300" alt="横から見たお盆。クッキーの奥に、取っ手の見えない紅茶のカップ" loading="lazy"><figcaption>お盆を横から</figcaption></figure>
+        <figure><img src="../img/m-anthony-tails.png" width="300" height="300" alt="腰の後ろに回した手と、左右に割れた燕尾の裾" loading="lazy"><figcaption>燕尾の後ろ</figcaption></figure>
+      </div>
+      <div class="text">
+        <p class="note">SVG: <a href="https://github.com/ponapalt/claudia/blob/main/work/surfaces_svg/turnaround/anthony_front.svg">正面</a>、<a href="https://github.com/ponapalt/claudia/blob/main/work/surfaces_svg/turnaround/anthony_side.svg">側面</a>、<a href="https://github.com/ponapalt/claudia/blob/main/work/surfaces_svg/turnaround/anthony_back.svg">背面</a>、<a href="https://github.com/ponapalt/claudia/blob/main/work/surfaces_svg/turnaround/anthony_turnaround.svg">三面を並べた図</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="fichiers">
+    <h2>図のありか</h2>
+    <span class="latin">Les fichiers</span>
+    <div class="divider"><i class="s"></i><i class="l"></i><i class="s"></i></div>
+    <p class="lead">スクリプトも絵も、パブリックドメイン。<br>作画の資料にも、二次創作にも、ご自由にどうぞ。</p>
+    <div class="others">
+      <div class="card"><h4>三面図</h4><p><a href="https://github.com/ponapalt/claudia/tree/main/work/surfaces_svg/turnaround">work/surfaces_svg/turnaround/</a><br>三面を並べた図と、背景が透明の一面ずつ。SVG と PNG がありますわ。</p></div>
+      <div class="card"><h4>表情と姿勢</h4><p><a href="https://github.com/ponapalt/claudia/tree/main/work/surfaces_svg/surfaces">work/surfaces_svg/surfaces/</a><br>立ち絵の全表情。シェルに縮める前の、大きい SVG と PNG ですの。</p></div>
+      <div class="card"><h4>描くスクリプト</h4><p><a href="https://github.com/ponapalt/claudia/tree/main/work/surfaces_svg">work/surfaces_svg/</a><br>三面図は <a href="https://github.com/ponapalt/claudia/blob/main/work/surfaces_svg/turnaround.py">turnaround.py</a>、立ち絵は claudia.py と anthony.py が描きますわ。</p></div>
+    </div>
+  </section>
+
+  <nav class="bottom" aria-label="頁の案内（下）">
+    <div class="divider"><i class="s"></i><i class="l"></i><i class="s"></i></div>
+    <ul class="programme">
+      <li><a href="../">表紙</a></li>
+      <li><a href="../wardrobe/">お召し替え</a></li>
+      <li><a href="../claude-code/">Claude Code の支援</a></li>
+      <li><span aria-current="page">工房の見学</span></li>
+      <li><a href="#top">この頁の先頭へ</a></li>
+    </ul>
+  </nav>
+
+</div>
+<footer>
+  辞書・シェル画像を含め、すべて <a href="https://github.com/ponapalt/claudia/blob/main/LICENSE">Unlicense</a>（パブリックドメイン）。<br>
+  伺か ghost ／ SHIORI: YAYA ／ <a href="https://github.com/ponapalt/claudia">github.com/ponapalt/claudia</a>
+</footer>
+</body>
+</html>

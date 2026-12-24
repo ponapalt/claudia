@@ -25,6 +25,7 @@
       <li><a href="../">表紙</a></li>
       <li><span aria-current="page">お召し替え</span></li>
       <li><a href="../claude-code/">Claude Code の支援</a></li>
+      <li><a href="../atelier/">工房の見学</a></li>
     </ul>
   </nav>
 
@@ -136,7 +137,7 @@
     <div class="feature">
       <div class="text">
         <h3>Premiere と Classic</h3>
-        <p>いまの肖像「Premiere」は、線の一本まで座標で描いた SVG ですの。目元も巻き髪も、納得するまで引き直しましたわ（描き方は、<a href="#atelier">工房の見学</a>で）。着せ替えができるのも、この肖像だけ。</p>
+        <p>いまの肖像「Premiere」は、線の一本まで座標で描いた SVG ですの。目元も巻き髪も、納得するまで引き直しましたわ（描き方は、<a href="../atelier/">工房の見学</a>で）。着せ替えができるのも、この肖像だけ。</p>
         <p class="note">第一幕の肖像も「Classic」として飾ってあります。懐かしむくらいは、許して差し上げますわ。</p>
       </div>
       <div class="stage portraits">
@@ -155,68 +156,6 @@
         <img class="small" src="../img/small.png" width="496" height="208" alt="シェル「Small」のちびキャラの姿。扇を広げて高笑いするクローディア、にっこり笑うクローディア、トレイを持つアンソニー">
       </div>
     </div>
-  </section>
-
-  <!-- ============ how the shell is made (images: work/site/make-atelier.py) ============ -->
-  <section id="atelier">
-    <h2>工房の見学</h2>
-    <span class="latin">L'atelier</span>
-    <div class="divider"><i class="s"></i><i class="l"></i><i class="s"></i></div>
-    <p class="lead">「Premiere」の描き方が気になる方へ。<br>図はどれも、本物の座標と部品から起こしましたわ。</p>
-
-    <div class="feature wide">
-      <div class="text">
-        <h3>一、点と線と色</h3>
-        <p>絵筆も画像生成も使っておりませんの。輪郭の通る点を座標で書けば、Python がそれを滑らかな曲線で結び、面を塗り、影と照りを重ねて、一枚の SVG に仕上げますわ。</p>
-        <p>一枚の立ち絵に、面と線がおよそ千。目尻を少し下げたければ、数字を少し直すだけ。何度引き直しても、線は荒れませんの。</p>
-      </div>
-      <div class="stage sketch three">
-        <figure><img src="../img/a-points.png" width="420" height="420" alt="顔のまわりに打った点と、それを結ぶ薄い線" loading="lazy"><figcaption>点を打つ</figcaption></figure>
-        <figure><img src="../img/a-lines.png" width="420" height="420" alt="塗る前の線だけの顔。髪や薔薇の、隠れて見えない線まで透けている" loading="lazy"><figcaption>線で結ぶ</figcaption></figure>
-        <figure><img src="../img/a-paint.png" width="420" height="420" alt="色を塗り終えた顔" loading="lazy"><figcaption>色を塗る</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="feature wide">
-      <div class="text">
-        <h3>二、部品に分けて、重ねる</h3>
-        <p>大きく描いた絵を三分の一ほどに縮めて、部品に切り分けますわ。下から順に、素体、服、服に掛かる髪、髪飾り、扇と手。舞台の書き割りのように重ねますの。</p>
-        <p>着せ替えの種明かしは、これだけ。服の一組を差し替えれば、振袖にも軍服にもなりますわ。扇を握る手を別にしてあるのは、手袋の有無や袖口が、衣装ごとに違うからですの。</p>
-      </div>
-      <div class="stage sketch six">
-        <figure><img src="../img/a-layer-1.png" width="249" height="457" alt="顔と髪だけに色が付いた図" loading="lazy"><figcaption>素体</figcaption></figure>
-        <figure><img src="../img/a-layer-2.png" width="249" height="457" alt="ドレスと腕だけに色が付いた図" loading="lazy"><figcaption>服</figcaption></figure>
-        <figure><img src="../img/a-layer-3.png" width="249" height="457" alt="胸の前に垂れる巻き髪だけに色が付いた図" loading="lazy"><figcaption>手前の髪</figcaption></figure>
-        <figure><img src="../img/a-layer-4.png" width="249" height="457" alt="ティアラと白薔薇だけに色が付いた図" loading="lazy"><figcaption>髪飾り</figcaption></figure>
-        <figure><img src="../img/a-layer-5.png" width="249" height="457" alt="扇と、それを握る手だけに色が付いた図" loading="lazy"><figcaption>扇と手</figcaption></figure>
-        <figure><img src="../img/a-layer-6.png" width="249" height="457" alt="すべてを重ねたクローディア" loading="lazy"><figcaption>仕上がり</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="feature">
-      <div class="text">
-        <h3>三、表情は目元だけ</h3>
-        <p>表情のたびに全身を用意するのは無駄というもの。変わる所だけを切り出して、土台の顔に重ねますわ。まばたきも、お盆の湯気や炎も、同じ仕組みで小さな絵を順に差し替えていますの。</p>
-        <p class="note">首を傾げる高笑いのように、姿勢ごと変わるものだけは、全身を描き分けておりますわ。</p>
-      </div>
-      <div class="stage sketch three">
-        <figure><img src="../img/a-face-1.png" width="240" height="240" alt="微笑むクローディアの顔" loading="lazy"><figcaption>土台の顔</figcaption></figure>
-        <figure><img src="../img/a-face-2.png" width="240" height="240" alt="閉じた目と頬だけの小さなパーツ" loading="lazy"><figcaption>目元のパーツ</figcaption></figure>
-        <figure><img src="../img/a-face-3.png" width="240" height="240" alt="にっこり笑うクローディアの顔" loading="lazy"><figcaption>重ねると</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="feature flip">
-      <div class="text">
-        <h3>四、触れる所も形どおり</h3>
-        <p>部品ごとに一色で塗った絵を描き、見えている形をそのまま多角形にして、触れたときの判定にしますわ。巻き髪の毛先も、薔薇の葉の先も、見たとおりに反応しますの。</p>
-        <p class="note">腕やスカートの上のほうに色が無いのは、わざと。そこをダブルクリックして、メニューを開いていただくためですわ。</p>
-      </div>
-      <div class="stage sketch one">
-        <figure><img src="../img/a-hits.png" width="249" height="457" alt="クローディアの立ち絵に、頭、顔、髪、白薔薇、扇、裾、靴などの当たり判定を色分けして重ねた図" loading="lazy"><figcaption>当たり判定の塗り分け</figcaption></figure>
-      </div>
-    </div>
-    <p class="lead note more">スクリプトも絵も、パブリックドメイン。<br><a href="https://github.com/ponapalt/claudia/tree/main/work/surfaces_svg">work/surfaces_svg/</a> を、ご自由にどうぞ。</p>
   </section>
 
   <section id="personnages">
@@ -334,6 +273,7 @@
       <li><a href="../">表紙</a></li>
       <li><span aria-current="page">お召し替え</span></li>
       <li><a href="../claude-code/">Claude Code の支援</a></li>
+      <li><a href="../atelier/">工房の見学</a></li>
       <li><a href="#top">この頁の先頭へ</a></li>
     </ul>
   </nav>

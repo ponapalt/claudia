@@ -1,4 +1,4 @@
-"""紹介ページ（site/wardrobe/）の「工房の見学」の図を、立ち絵の SVG とシェルの部品から作る。
+"""紹介ページ（site/atelier/「工房の見学」）の「描き方」の図を、立ち絵の SVG とシェルの部品から作る。
 
 python work/site/make-atelier.py
 
@@ -7,7 +7,7 @@ python work/site/make-atelier.py
 - site/img/a-layer-<番号>.png: 部品の重ね順。薄い影絵の上に、その段の部品だけを色つきで置く
 - site/img/a-hits.png: 当たり判定の多角形を立ち絵に重ねた図
 - site/img/a-face-<番号>.png: 土台の顔、表情のパーツ、重ねた顔
-立ち絵を直したら作り直す。大きさが変わったら、wardrobe/index.html の width と height も合わせる。
+立ち絵を直したら作り直す。大きさが変わったら、atelier/index.html の width と height も合わせる。
 """
 import os
 import re
