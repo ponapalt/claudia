@@ -12,7 +12,7 @@
 - 2026年12月24日から、第二幕『お召し替え』（SVG の肖像 `Premiere`、着せ替え、動くお盆）。大きな節目は「シーズン」ではなく「幕」と呼ぶ（`docs/design-system.md` の「幕（シーズン）」）。
 - ネットワーク更新: `https://ponadocs.shillest.net/claudia/`（GitHub Pages。独自ドメインで、`ponapalt.github.io/claudia/` はここへ転送される）。`On_homeurl` は `ghost/master/dic/normal/yaya_homeurl.dic` と `ghost/master/dic/emerg/yaya_homeurl.dic` の 2 か所に書く。
   - 配布物は `.github/workflows/auto_deploy.yml` が作る。辞書チェック（`auto check`）が通った `main` / `master` の push ごとに、`.github/scripts/build-site.ps1` が nar（`.narignore` で除外）と更新ファイル一式（`.updateignore` で除外）を作り、`site/` の紹介ページと一緒に Pages に出す。**`updates2.dau` と `updates.txt` は作らず、コミットもしない**（`.gitignore` で除外してある）。
-  - 紹介ページは、要点だけの `site/index.html` と、詳しい `site/wardrobe/`（着せ替え、二人の紹介）、`site/claude-code/`（Claude Code の支援、タイマーなど）、`site/atelier/`（工房の見学。シェルの作り方と、設定資料の三面図）。機能を足したら詳しい頁に書き、`index.html` は増やさない（`docs/design-system.md`）。「工房の見学」の、描き方の図は `python work/site/make-atelier.py`、三面図と寄り絵は `python work/site/make-sheets.py`（先に `work/surfaces_svg/turnaround.py`）で作る（`Premiere` の絵か当たり判定を変えたら、`build_shell.py` のあとに作り直す）。吹き出しの画像は `python work/site/make-balloons.py [名前...]` で撮る（試験用 SSP が立つ。ゴーストの複製と架空の履歴を使うので、作者の情報は写らない。SSP の `balloon` フォルダに `claudia/` へのショートカットが要る）。メニューや台詞、バルーンを変えたら撮り直す。頁の案内（表紙、お召し替え、Claude Code の支援、工房の見学）は、詳しい頁の上と、どの頁でも下に置く。
+  - 紹介ページは、要点だけの `site/index.html` と、詳しい `site/wardrobe/`（着せ替え、二人の紹介）、`site/claude-code/`（Claude Code の支援、タイマーなど）、`site/atelier/`（工房の見学。シェルの作り方と、設定資料の三面図、人物設定）。機能を足したら詳しい頁に書き、`index.html` は増やさない（`docs/design-system.md`）。「工房の見学」の、描き方の図は `python work/site/make-atelier.py`、三面図と寄り絵は `python work/site/make-sheets.py`（先に `work/surfaces_svg/turnaround.py`）で作る（`Premiere` の絵か当たり判定を変えたら、`build_shell.py` のあとに作り直す）。吹き出しの画像は `python work/site/make-balloons.py [名前...]` で撮る（試験用 SSP が立つ。ゴーストの複製と架空の履歴を使うので、作者の情報は写らない。SSP の `balloon` フォルダに `claudia/` へのショートカットが要る）。メニューや台詞、バルーンを変えたら撮り直す。頁の案内（表紙、お召し替え、Claude Code の支援、工房の見学）は、詳しい頁の上と、どの頁でも下に置く。
   - 手元でも `pwsh ./.github/scripts/build-site.ps1`（`-ListOnly` で一覧だけ）で同じものを `build/site` に作れる。`site/` は紹介ページなので出力先にしない。リポジトリの Settings > Pages > Source は「GitHub Actions」にしておく。
   - nar は GitHub Releases にも置く。タグ `latest` の Release 1 件だけを持ち、デプロイのたびに作り直す。固定の URL は `https://github.com/ponapalt/claudia/releases/latest/download/claudia.nar`（紹介ページのダウンロードボタンが指す）。
   - 同梱バルーン `claudia/` と `claudia_vertical/` は、それぞれの `descript.txt` の `homeurl`（`https://ponadocs.shillest.net/claudia/claudia/`、`https://ponadocs.shillest.net/claudia/claudia_vertical/`）から別に更新される。ゴーストの更新からは `.updateignore` で外し、バルーンごとの更新ファイルは `install.txt` の `balloon*.directory` から `build-site.ps1` が作る。`homeurl` は `work/balloon/text/*/descript.txt`（バルーンの元テキスト）にも書く。
@@ -186,4 +186,7 @@
   - サンク家の別邸は、クローディアのお屋敷と同じ住宅地にあり、ご近所どうし。クローディアは朝、研究所へ向かう途中に、昼過ぎまでカーテンが閉まったままの別邸を見ている（あちらの寝室は東向きで、カーテンは二重）。
   - あちらから呼び出されるとき、あと5分ちゃんは寝ぼけていて、誰を呼んだのか気づいていない。クローディアは事情を察して、何も聞かず何も見なかったことにする（`OnGhostCalled_あと5分ちゃん`）。
   - あと5分ちゃんは、クローディアに会う前にたまに（1/4）慌てて身支度し、正装の姿（あちらの surface30）で出てくる。こちらからは見分けられないので、クローディアの台詞はナイトキャップ姿を前提にしたままでよい（食い違いも、気づかないふりの味になる）。
+- 紹介ページの「人物設定」（`site/atelier/` の `#dossier`）は、台詞でもう語っていることだけを短くまとめたもの。クローディアの項はアンソニーが、アンソニーの項はクローディアが書いた体裁なので、口調もそれに合わせる。設定を変えたら、こちらも直す。
+  - 次のことは載せない: ミニュエットと「あと5分ちゃん」の関係（ミニュエットの名前も出さない）、うにゅう属の疑惑、クローディアの誕生日、お召し替えの頁でモザイクをかけた品の中身。昔話（渋い紅茶など）や掛け合いの落ちも、ゴーストで聞いてもらうために書かない。
+  - アンソニーの年齢と種族は、決めずに「伏せてあること」としておく。
 - クローディアが丁寧語の「ございます」で話す、アンソニーが「ですわ」で話す、のように口調を混ぜない。

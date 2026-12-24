@@ -326,7 +326,7 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font-voic
 ```
 
 - 表紙（紹介ページのいちばん上）は、昼の設定でも夜会の色にし、緞帳の舞台（`site/img/stage.webp`）に文字を HTML で載せる。文字が載りきらない幅では、舞台の下に文字を置く。
-- 紹介ページの `index.html` は要点だけにする。流れは、表紙（第二幕）、新しい肖像と着せ替え、Claude Code の支援、おわりに、の四つ。一つの節は、短い前置き、絵、詳しい頁へのボタンまで。詳しい話は `site/wardrobe/`（お召し替え）と `site/claude-code/`（Claude Code の支援）、`site/atelier/`（工房の見学。描き方と設定資料）に書く。スタイルは四つの頁で `site/style.css` を共用する。
+- 紹介ページの `index.html` は要点だけにする。流れは、表紙（第二幕）、新しい肖像と着せ替え、Claude Code の支援、おわりに、の四つ。一つの節は、短い前置き、絵、詳しい頁へのボタンまで。詳しい話は `site/wardrobe/`（お召し替え）と `site/claude-code/`（Claude Code の支援）、`site/atelier/`（工房の見学。描き方、三面図、人物設定）に書く。スタイルは四つの頁で `site/style.css` を共用する。
 - 折り返しは文節で行う（`word-break: auto-phrase`、`line-break: strict`、`text-wrap: pretty`。見出しと中央寄せの文は `balance`）。`<html lang="ja">` が要る。
 - 動く絵には、`prefers-reduced-motion` の人に見せる止まった絵を用意する。
 - 見出しは `--font-title`。大見出しの下に区切りの菱を置く。

@@ -259,6 +259,9 @@ section.first { padding-top: 0; }
 .credits.roll { max-width: 36em; margin: 24px auto 0; }
 .credits dt { font-weight: bold; color: var(--ink-soft); }
 .credits dd { margin: 0 0 8px; }
+.card.butler .credits dt { color: inherit; }
+.card .credits { margin-top: 16px; }
+.nb { white-space: nowrap; }
 
 footer { text-align: center; padding: 48px 16px 64px; font-size: 13px; color: var(--ink-soft); font-family: var(--font-ledger); }
 
