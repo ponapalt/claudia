@@ -431,7 +431,7 @@ FACES = {
     7: dict(lid='cross', brow='cross', mouth='pout'),
     9: dict(lid='cross', brow='cross', mouth='pout', blush=2.1),
     25: dict(lid='smile', brow='raised', blush=1.3),
-    26: dict(lid='proud', brow=('flat', 'arched'), mouth='smug'),
+    26: dict(lid='proud', gaze=(-4, 0), brow=('flat', 'arched'), mouth='smug'),
     1000: dict(lid='closed'),
     1001: dict(lid='drowsy'),
     1700: dict(lid='closed', brow='cross', mouth='pout'),
