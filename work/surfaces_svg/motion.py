@@ -332,6 +332,24 @@ def snip(x):
     return f
 
 
+# ---------------------------------------------------------------- シュールストレミング
+def ferment(k):
+    """汁から泡が膨らんで弾け、臭気が一筋ずつ立つ。"""
+    n = 8
+    t = (k + 1) / (n + 1) * 1.5
+    for x, y, h, d in ((112, 664, 130, 0), (196, 640, 120, .25), (338, 690, 84, .5)):
+        wisp(x, y, h, t - d, col='#C6D84A', w=11, edge='#4F5A1E')
+    if k < 5:
+        r = (5, 9, 13, 16, 18)[k]
+        if k < 4:
+            ell(250, 712 - r * .5, r, r * .85, '#E8D2A6', 'stroke="#6E4F2E" stroke-width="3.5"')
+            ell(250 - r * .35, 712 - r * .85, r * .25, r * .2, '#FFFFFF')
+        else:
+            for a_ in (200, 235, 270, 305, 340):
+                u = math.radians(a_)
+                dot(250 + 24 * math.cos(u), 706 + 20 * math.sin(u), 4, '#E8D2A6')
+
+
 # ---------------------------------------------------------------- 振り付け
 def each(f, n):
     return [lambda k=k: f(k) for k in range(n)]
@@ -368,6 +386,7 @@ MOTIONS = {
     'pirate': dict(frames=[bulge(False), bulge(True)], play=[('random,8', [(0, 0), (1, 60), (0, 420), (None, 70)])]),
     'crab': dict(frames=[wink(6), wink(6, 12), wink(12), snip(1), snip(17)],
                  play=[('random,5', [(0, 0), (1, 60), (2, 120), (None, 70)]), ('random,9', [(4, 0), (None, 130), (4, 110), (None, 130), (3, 260), (None, 150)])]),
+    'surstromming': dict(frames=each(ferment, 8), play=[('random,3', once(8, 170))]),
 }
 
 
