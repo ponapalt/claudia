@@ -8,6 +8,7 @@ python build_shell.py --hits   当たり判定の塗り分け図（surfaces/hits
 - 着せ替え: 素体の上に、服と腕、服より手前の髪の先と腕、ティアラ、白薔薇、眼鏡、扇、扇を握る手の順に重ねる。
   握る手は衣装で違う（手袋か素手か、袖口）ので、衣装の addid（descript.txt）で一緒に出す。
   アンソニーは、素体の上に、執事服、お盆（トレイと上の物）の順に重ねる
+- お盆の動くコマ: お盆ごとに横一列の 1 枚（tray_<種類>_move.png）にまとめ、surfaces.txt の element の --clipping で切り出す
 - 当たり判定: 部品ごとに 1 色で塗った絵を SVG から描かせ、見えている形を多角形（collisionex の polygon）に起こす。
   手前の部品に隠れた所は、手前の判定になる。どの部品がどの判定かは TAGS と regions にある
 - surfaces.txt はこのスクリプトが書く。手で直さないこと（descript.txt と surfacetable.txt は手で書く）
@@ -40,7 +41,7 @@ SRC = os.path.join(HERE, 'surfaces')
 OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'shell', 'master'))
 W, H = 333, 500
 CLAUDIA = (H / 1536, 0, 0)  # 倍率、置く位置
-ANTHONY = (300 / 1536, 66, 200)
+ANTHONY = (a.SHRINK, 66, 200)
 FACE = (115, 90, 205, 165)  # 表情だけの差分で、絵が変わってよい範囲
 GROW = 3  # 表情のパーツの切り抜きを、違う画素から広げる幅（px）。たまたま土台と同じ色の画素が穴にならず、切り抜きを目で確かめやすい
 # 着せ替え。アニメーション ID、衣装のパーツのサーフェス番号（+ 姿の番号）、ファイル名の頭。メニューの名前は descript.txt に書く
@@ -57,8 +58,7 @@ FRONT = 5000  # 衣装のパーツの番号に足すと、服より手前のパ�
 CHIN_LINE = {'dress': (4,), 'gerbera': (4, 1010, 1011), 'furisode': (4, 1010, 1011), 'santa': (4, 1010, 1011), 'witch': (4, 1010, 1011), 'maid': (4, 1010, 1011), 'juni': (4, 1010, 1011), 'saint': (4, 1010, 1011), 'military': (4, 1010, 1011)}  # 襟があごに深く重なり、輪郭線が隠れる姿。服のパーツに線を描き足す
 FANS = {'western': (30, 40000), 'sensu': (31, 42000), 'harisen': (32, 44000), 'hotate': (33, 46000), 'icho': (34, 48000), 'pizza': (35, 50000), 'staff': (36, 54000), 'stick': (37, 56000), 'crowbar': (27, 154000), 'spanner': (28, 156000), 'tongs': (29, 158000),
         'cards': (60, 162000), 'shower': (61, 164000), 'peacock': (62, 166000), 'protractor': (63, 168000), 'knife': (64, 170000), 'fountain': (65, 172000), 'plunger': (66, 174000), 'shamoji': (67, 176000), 'roller': (68, 178000), 'paddle': (69, 180000), 'maracas': (70, 182000), 'vane': (71, 184000)}  # 空きは 38、39、72〜89（扇は、眼鏡の 26 より大きく、握る手の 90 より小さい ID にする。40〜48 は、以前の握る手の番号なので使わない）
-# アンソニーの着せ替え。姿は 10 と 19 だけ（11 と 12 は 10 の服をそのまま使う）
-WORN = (10, 19)
+# アンソニーの着せ替え。執事服とお盆の画像は 10 番の姿だけを作る。11 と 12 はそのまま、19（ドラッグ中）は a.LIFT だけずらして使う。片眼鏡は、19 で目の大きさが変わるので別に作る
 BUTLER = {'tailcoat': (10, 60000), 'white': (11, 60100), 'lab': (12, 60200), 'haori': (13, 60300), 'swan': (14, 60400), 'reindeer': (15, 60500), 'ghost': (16, 60600), 'gown': (17, 60700), 'hina': (18, 60800), 'monk': (19, 60900), 'battle': (9, 63100)}
 MONOCLE = (20, 63000)  # 片眼鏡。執事服の手前、お盆の奥
 TRAYS = {'tea': (30, 61000), 'cake': (31, 61100), 'lunch': (32, 61200), 'takoyaki': (33, 61300), 'object_x': (34, 61400), 'bonsai': (35, 61500), 'bomb': (36, 61600), 'server': (37, 61700), 'kagamimochi': (38, 61800), 'pumpkin': (39, 61900), 'kadomatsu': (40, 62000), 'rocket': (41, 62100), 'spamon': (42, 62200), 'runway': (43, 62300), 'carrier': (44, 62400), 'old_carrier': (45, 62500), 'tubes': (46, 62600), 'yakiimo': (47, 62700), 'bonfire': (48, 62800),
@@ -181,11 +181,11 @@ def face_pictures(ns, tmp):
     return {n: tidy(place(Image.open(f[:-3] + 'png').convert('RGBA'), CLAUDIA)) for n, f in files.items()}
 
 
-def butler_pictures(ns, tmp):
+def butler_pictures(tmp):
     """アンソニーの着せ替えの絵を描いて、(名前, 番号) → 配列にする。"""
     files = {}
-    for n in ns:
-        for name, look in [('surface', dict(layer='body'))] + [(f'butler_{o}_', dict(outfit=o, layer='wear')) for o in BUTLER] + [(f'tray_{t}_', dict(item=t, layer='tray')) for t in TRAYS] + [('monocle_', dict(layer='glass'))]:
+    for n in (10, 19):
+        for name, look in [('surface', dict(layer='body')), ('monocle_', dict(layer='glass'))] + ([(f'butler_{o}_', dict(outfit=o, layer='wear')) for o in BUTLER] + [(f'tray_{t}_', dict(item=t, layer='tray')) for t in TRAYS] if n == 10 else []):
             c.start()
             a.draw(n, **look)
             files[name, n] = os.path.join(tmp, f'{name}{n}.svg')
@@ -207,6 +207,14 @@ def motion_pictures(tmp):
                 fp.write(pen.svg())
     c.render(files.values())
     return {k: tidy(place(Image.open(f[:-3] + 'png').convert('RGBA'), ANTHONY)) for k, f in files.items()}
+
+
+def strip(frames):
+    """コマ（RGBA の配列の列）を、描いてある範囲の合わさった四角で切って横に並べる。返すのは、並べた絵と、四角の (左, 上, 幅, 高さ)。"""
+    drawn = [np.argwhere(p[..., 3]) for p in frames]
+    y0, x0 = np.min([d.min(0) for d in drawn], 0)
+    y1, x1 = np.max([d.max(0) for d in drawn], 0) + 1
+    return np.concatenate([p[y0:y1, x0:x1] for p in frames], 1), tuple(int(v) for v in (x0, y0, x1 - x0, y1 - y0))
 
 
 # ---------------------------------------------------------------- 当たり判定
@@ -404,18 +412,24 @@ def main():
         im |= face_pictures(s.FACES, tmp)
         for (name, n), p in costume_pictures(whole, tmp).items():
             save(p if name == 'surface' else crop(p), f'{name}{n}')
-        served = butler_pictures(WORN, tmp)
+        served = butler_pictures(tmp)
         moves = motion_pictures(tmp)
+        boxes = {}  # お盆 → コマの四角
         for item, m in motion.MOTIONS.items():
             if 'base' in m:
                 served[f'tray_{item}_', 10] = moves[item, None]
-            for k in range(len(m['frames'])):
-                p = moves[item, k]
-                if m.get('how') == 'whole':
-                    p = tidy(motion.changed(p, served[f'tray_{item}_', 10]))
-                save(crop(p), f'tray_{item}_move{k}')
+            frames = [moves[item, k] for k in range(len(m['frames']))]
+            if m.get('how') == 'whole':
+                frames = [tidy(motion.changed(p, served[f'tray_{item}_', 10])) for p in frames]
+            sheet, boxes[item] = strip(frames)
+            save(sheet, f'tray_{item}_move')
+        size = {}  # 執事服とお盆の画像の (幅, 高さ)
         for (name, n), p in served.items():
-            save(p if name == 'surface' else crop(p), f'{name}{n}')
+            q = p if name == 'surface' else crop(p)
+            save(q, f'{name}{n}')
+            if n == 10:
+                assert not p[:-a.LIFT[1]].any(), f'{name}{n} が、19 番で切り落とす上端に掛かっている'
+                size[name[:-1]] = q.shape[1::-1]
     parts = {'claudia_eyes_1': (0, 1), 'claudia_eyes_3': (0, 3), 'claudia_eyes_7': (0, 7), 'claudia_eyes_25': (0, 25), 'claudia_eyes_26': (0, 26),
              'surface1000': (0, 1000), 'surface1001': (0, 1001), 'surface1700': (7, 1700), 'surface1701': (7, 1701),
              'surface1900': (9, 1900), 'surface1901': (9, 1901), 'surface1910': (7, 9), 'anthony_eyes11': (10, 11), 'anthony_eyes12': (10, 12)}
@@ -481,12 +495,23 @@ def main():
     for name, k in (*((o + f, k + x) for o, (_, k) in OUTFITS.items() for f, x in (('', 0), ('_front', FRONT), ('_hand', HAND[1]))), ('tiara', TIARA[1]), ('rose', ROSE[1]), *((HAT_FILE[h], k) for h, (_, k) in HATS.items()), *((f, k) for _, k, f in BACKS.values()), ('glasses', GLASSES[1]), *((f'fan_{o}', k) for o, (_, k) in FANS.items())):
         for n in whole:
             blocks.append(f'surface{k + n}\n{{\nelement0,base,{name}_{n}.png,0,0\n}}\n')
-    for name, k in (*((f'butler_{o}', k) for o, (_, k) in BUTLER.items()), *((f'tray_{o}', k) for o, (_, k) in TRAYS.items()), ('monocle', MONOCLE[1])):
-        for n in WORN:
-            blocks.append(f'surface{k + n}\n{{\nelement0,base,{name}_{n}.png,0,0\n}}\n')
+    for n in (10, 19):
+        blocks.append(f'surface{MONOCLE[1] + n}\n{{\nelement0,base,monocle_{n}.png,0,0\n}}\n')
+    # 19 番の服とお盆は、10 番の画像を a.LIFT だけずらす。座標を負にすると、SSP がシェルの全部のサーフェスの上に余白を足すので、上端の透明な所を切り落として y=0 に置く
+    dx, dy = a.LIFT
+    for name, k in (*((f'butler_{o}', k) for o, (_, k) in BUTLER.items()), *((f'tray_{o}', k) for o, (_, k) in TRAYS.items())):
+        blocks.append(f'surface{k + 10}\n{{\nelement0,base,{name}_10.png,0,0\n}}\n')
+        w, h = size[name]
+        els = [f'element0,base,{name}_10.png,{dx},0,--clipping,0,{-dy},{w},{h}']
+        item = name[5:]
+        if 'base' in motion.MOTIONS.get(item, ()):  # 動く所を抜いてある本体には、止まったコマを添える
+            x, y, w, h = boxes[item]
+            els.append(f'element1,overlay,tray_{item}_move.png,{x + dx},{y + dy},--clipping,0,0,{w},{h}')
+        blocks.append(f'surface{k + 19}\n{{\n' + '\n'.join(els) + '\n}\n')
     for item, m in motion.MOTIONS.items():
+        x, y, w, h = boxes[item]
         for k in range(len(m['frames'])):
-            blocks.append(f'surface{FRAME(item, k)}\n{{\nelement0,base,tray_{item}_move{k}.png,0,0\n}}\n')
+            blocks.append(f'surface{FRAME(item, k)}\n{{\nelement0,base,tray_{item}_move.png,{x},{y},--clipping,{w * k},0,{w * (k + 1)},{h}\n}}\n')
     head = ('charset,UTF-8\n\n// work/surfaces_svg/build_shell.py が書き出すファイル。手で直さないこと\n'
             '// 当たり判定は、立ち絵の部品の見えている形を多角形にしたもの\n\ndescript\n{\nversion,1\n}\n\n')
     with open(os.path.join(OUT, 'surfaces.txt'), 'w', encoding='utf-8', newline='\n') as fp:

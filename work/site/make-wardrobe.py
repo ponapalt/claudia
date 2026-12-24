@@ -14,6 +14,7 @@ python work/site/make-wardrobe.py
 大きさが変わったら、index.html と wardrobe/index.html の width と height も合わせる。
 """
 import os
+import re
 
 import numpy as np
 from PIL import Image
@@ -116,6 +117,18 @@ TRAYS = {
     'snowman': [(None, 900)] + [(k, 260) for k in range(5)],
     'wheel': [(k, 200) for k in range(24)],
 }
+with open(os.path.join(SHELL, 'surfaces.txt'), encoding='utf-8') as fp:
+    CLIPS = re.findall(r'element0,base,tray_(\w+)_move[.]png,([0-9]+),([0-9]+),--clipping,([0-9]+),([0-9]+),([0-9]+),([0-9]+)', fp.read())
+
+
+def frame(name, k):
+    """お盆の k 番目のコマ。1 枚にまとめた絵から、surfaces.txt の切り抜きの四角で取り出す。"""
+    x, y, *box = map(int, [c[1:] for c in CLIPS if c[0] == name][k])
+    im = Image.new('RGBA', (W, H))
+    im.paste(Image.open(os.path.join(SHELL, f'tray_{name}_move.png')).convert('RGBA').crop(box), (x, y))
+    return im
+
+
 for name, play in TRAYS.items():
     still = anthony(tray=name)
     box = (62, 192, 272, H)
@@ -123,7 +136,7 @@ for name, play in TRAYS.items():
     for k, _ in play:
         im = still.copy()
         if k is not None:
-            im.alpha_composite(stack([f'tray_{name}_move{k}']))
+            im.alpha_composite(frame(name, k))
         ims.append(im.crop(box))
     save(ims[0], 't-' + name)
     ims[0].save(os.path.join(OUT, f't-{name}.webp'), save_all=True, append_images=ims[1:], duration=[ms for _, ms in play], loop=0, lossless=True, method=6)
