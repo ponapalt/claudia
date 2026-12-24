@@ -64,11 +64,32 @@ function Get-Bounds($b) {
 
 # a shell with dress-up parts keeps only the bare body in the surface; put the default parts on
 function Get-Dressed($dir, $files) {
+    # work/surfaces_svg/pack.py joins the parts of shell/master into one sheet per kind; pack.json holds, for each part, [left, width, height, x, y]
+    $cells = @{}
+    if ((Split-Path $dir -Leaf) -eq 'master') {
+        $index = Get-Content -LiteralPath (Join-Path $root 'work\surfaces_svg\pack.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+        foreach ($sheet in $index.PSObject.Properties) {
+            foreach ($cell in $sheet.Value.PSObject.Properties) { $cells[$cell.Name + '.png'] = @($sheet.Name) + @($cell.Value) }
+        }
+    }
     $c = New-Object System.Drawing.Bitmap (Join-Path $dir $files[0])
     foreach ($part in $files[1..($files.Count - 1)]) {
         $file = Join-Path $dir $part
-        if (Test-Path -LiteralPath $file) {
+        $layer = $null
+        if ($cells.ContainsKey($part)) {
+            $name_, $left, $cw, $ch, $x, $y = $cells[$part]
+            $sheetImage = New-Object System.Drawing.Bitmap (Join-Path $dir ($name_ + '.png'))
+            $layer = New-Object System.Drawing.Bitmap $c.Width, $c.Height, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+            $lg = [System.Drawing.Graphics]::FromImage($layer)
+            $lg.CompositingMode = 'SourceCopy'
+            $lg.DrawImage($sheetImage, (New-Object System.Drawing.Rectangle $x, $y, $cw, $ch), $left, 0, $cw, $ch, 'Pixel')
+            $lg.Dispose(); $sheetImage.Dispose()
+        } elseif (Test-Path -LiteralPath $file) {
             $layer = New-Object System.Drawing.Bitmap $file
+        } elseif ($cells.Count) {
+            throw "part not found: $part"
+        }
+        if ($layer) {
             $full = New-Object System.Drawing.Bitmap $c.Width, $c.Height, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
             $fg = [System.Drawing.Graphics]::FromImage($full)
             foreach ($src in @($c, $layer)) { $fg.DrawImage($src, (New-Object System.Drawing.Rectangle 0, 0, $src.Width, $src.Height)) }

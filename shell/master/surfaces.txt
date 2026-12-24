@@ -1,6 +1,6 @@
 charset,UTF-8
 
-// work/surfaces_svg/build_shell.py が書き出すファイル。手で直さないこと
+// work/surfaces_svg/ の build_shell.py が書き、pack.py がまとめたファイル。手で直さないこと
 // 当たり判定は、立ち絵の部品の見えている形を多角形にしたもの
 
 descript
@@ -6116,2892 +6116,2892 @@ animation98.pattern0,add,139011,0,0,0
 
 surface10000
 {
-element0,base,dress_0.png,0,0
+element0,base,dress.png,39,161,--clipping,0,0,246,332
 }
 
 surface10002
 {
-element0,base,dress_2.png,0,0
+element0,base,dress.png,39,161,--clipping,246,0,492,332
 }
 
 surface10004
 {
-element0,base,dress_4.png,0,0
+element0,base,dress.png,39,161,--clipping,492,0,738,332
 }
 
 surface10005
 {
-element0,base,dress_5.png,0,0
+element0,base,dress.png,39,161,--clipping,738,0,984,332
 }
 
 surface10008
 {
-element0,base,dress_8.png,0,0
+element0,base,dress.png,39,161,--clipping,984,0,1230,332
 }
 
 surface10027
 {
-element0,base,dress_27.png,0,0
+element0,base,dress.png,39,161,--clipping,1230,0,1476,332
 }
 
 surface10029
 {
-element0,base,dress_29.png,0,0
+element0,base,dress.png,28,137,--clipping,1476,0,1745,334
 }
 
 surface11010
 {
-element0,base,dress_1010.png,0,0
+element0,base,dress.png,38,163,--clipping,1745,0,1992,330
 }
 
 surface11011
 {
-element0,base,dress_1011.png,0,0
+element0,base,dress.png,33,168,--clipping,1992,0,2244,325
 }
 
 surface15000
 {
-element0,base,dress_front_0.png,0,0
+element0,base,dress_front.png,110,153,--clipping,0,0,103,90
 }
 
 surface15002
 {
-element0,base,dress_front_2.png,0,0
+element0,base,dress_front.png,111,153,--clipping,103,0,227,101
 }
 
 surface15004
 {
-element0,base,dress_front_4.png,0,0
+element0,base,dress_front.png,109,153,--clipping,227,0,332,95
 }
 
 surface15005
 {
-element0,base,dress_front_5.png,0,0
+element0,base,dress_front.png,106,153,--clipping,332,0,452,94
 }
 
 surface15008
 {
-element0,base,dress_front_8.png,0,0
+element0,base,dress_front.png,110,153,--clipping,452,0,555,100
 }
 
 surface15027
 {
-element0,base,dress_front_27.png,0,0
+element0,base,dress_front.png,110,153,--clipping,555,0,666,102
 }
 
 surface15029
 {
-element0,base,dress_front_29.png,0,0
+element0,base,dress_front.png,110,129,--clipping,666,0,769,94
 }
 
 surface16010
 {
-element0,base,dress_front_1010.png,0,0
+element0,base,dress_front.png,110,155,--clipping,769,0,872,91
 }
 
 surface16011
 {
-element0,base,dress_front_1011.png,0,0
+element0,base,dress_front.png,109,159,--clipping,872,0,977,94
 }
 
 surface18000
 {
-element0,base,dress_hand_0.png,0,0
+element0,base,dress_hand.png,200,249,--clipping,0,0,51,20
 }
 
 surface18002
 {
-element0,base,dress_hand_2.png,0,0
+element0,base,dress_hand.png,217,192,--clipping,51,0,71,33
 }
 
 surface18004
 {
-element0,base,dress_hand_4.png,0,0
+element0,base,dress_hand.png,195,292,--clipping,71,0,97,46
 }
 
 surface18005
 {
-element0,base,dress_hand_5.png,0,0
+element0,base,dress_hand.png,200,175,--clipping,97,0,119,32
 }
 
 surface18008
 {
-element0,base,dress_hand_8.png,0,0
+element0,base,dress_hand.png,170,181,--clipping,119,0,142,32
 }
 
 surface18027
 {
-element0,base,dress_hand_27.png,0,0
+element0,base,dress_hand.png,184,184,--clipping,142,0,165,32
 }
 
 surface18029
 {
-element0,base,dress_hand_29.png,0,0
+element0,base,dress_hand.png,200,225,--clipping,165,0,216,20
 }
 
 surface19010
 {
-element0,base,dress_hand_1010.png,0,0
+element0,base,dress_hand.png,200,251,--clipping,216,0,267,20
 }
 
 surface19011
 {
-element0,base,dress_hand_1011.png,0,0
+element0,base,dress_hand.png,200,256,--clipping,267,0,318,20
 }
 
 surface20000
 {
-element0,base,gerbera_0.png,0,0
+element0,base,gerbera.png,39,159,--clipping,0,0,246,334
 }
 
 surface20002
 {
-element0,base,gerbera_2.png,0,0
+element0,base,gerbera.png,39,159,--clipping,246,0,492,334
 }
 
 surface20004
 {
-element0,base,gerbera_4.png,0,0
+element0,base,gerbera.png,39,159,--clipping,492,0,738,334
 }
 
 surface20005
 {
-element0,base,gerbera_5.png,0,0
+element0,base,gerbera.png,39,159,--clipping,738,0,984,334
 }
 
 surface20008
 {
-element0,base,gerbera_8.png,0,0
+element0,base,gerbera.png,39,159,--clipping,984,0,1230,334
 }
 
 surface20027
 {
-element0,base,gerbera_27.png,0,0
+element0,base,gerbera.png,39,159,--clipping,1230,0,1476,334
 }
 
 surface20029
 {
-element0,base,gerbera_29.png,0,0
+element0,base,gerbera.png,28,135,--clipping,1476,0,1745,336
 }
 
 surface21010
 {
-element0,base,gerbera_1010.png,0,0
+element0,base,gerbera.png,38,161,--clipping,1745,0,1992,332
 }
 
 surface21011
 {
-element0,base,gerbera_1011.png,0,0
+element0,base,gerbera.png,33,166,--clipping,1992,0,2244,327
 }
 
 surface25000
 {
-element0,base,gerbera_front_0.png,0,0
+element0,base,gerbera_front.png,110,153,--clipping,0,0,103,90
 }
 
 surface25002
 {
-element0,base,gerbera_front_2.png,0,0
+element0,base,gerbera_front.png,111,153,--clipping,103,0,231,102
 }
 
 surface25004
 {
-element0,base,gerbera_front_4.png,0,0
+element0,base,gerbera_front.png,109,153,--clipping,231,0,336,95
 }
 
 surface25005
 {
-element0,base,gerbera_front_5.png,0,0
+element0,base,gerbera_front.png,106,153,--clipping,336,0,458,95
 }
 
 surface25008
 {
-element0,base,gerbera_front_8.png,0,0
+element0,base,gerbera_front.png,110,153,--clipping,458,0,563,101
 }
 
 surface25027
 {
-element0,base,gerbera_front_27.png,0,0
+element0,base,gerbera_front.png,110,153,--clipping,563,0,676,103
 }
 
 surface25029
 {
-element0,base,gerbera_front_29.png,0,0
+element0,base,gerbera_front.png,108,129,--clipping,676,0,781,95
 }
 
 surface26010
 {
-element0,base,gerbera_front_1010.png,0,0
+element0,base,gerbera_front.png,110,155,--clipping,781,0,884,91
 }
 
 surface26011
 {
-element0,base,gerbera_front_1011.png,0,0
+element0,base,gerbera_front.png,109,159,--clipping,884,0,989,94
 }
 
 surface28000
 {
-element0,base,gerbera_hand_0.png,0,0
+element0,base,gerbera_hand.png,197,241,--clipping,0,0,54,30
 }
 
 surface28002
 {
-element0,base,gerbera_hand_2.png,0,0
+element0,base,gerbera_hand.png,217,192,--clipping,54,0,74,33
 }
 
 surface28004
 {
-element0,base,gerbera_hand_4.png,0,0
+element0,base,gerbera_hand.png,195,292,--clipping,74,0,100,46
 }
 
 surface28005
 {
-element0,base,gerbera_hand_5.png,0,0
+element0,base,gerbera_hand.png,200,175,--clipping,100,0,122,32
 }
 
 surface28008
 {
-element0,base,gerbera_hand_8.png,0,0
+element0,base,gerbera_hand.png,170,181,--clipping,122,0,145,32
 }
 
 surface28027
 {
-element0,base,gerbera_hand_27.png,0,0
+element0,base,gerbera_hand.png,184,184,--clipping,145,0,168,32
 }
 
 surface28029
 {
-element0,base,gerbera_hand_29.png,0,0
+element0,base,gerbera_hand.png,197,217,--clipping,168,0,222,29
 }
 
 surface29010
 {
-element0,base,gerbera_hand_1010.png,0,0
+element0,base,gerbera_hand.png,197,243,--clipping,222,0,276,30
 }
 
 surface29011
 {
-element0,base,gerbera_hand_1011.png,0,0
+element0,base,gerbera_hand.png,197,247,--clipping,276,0,330,31
 }
 
 surface70000
 {
-element0,base,furisode_0.png,0,0
+element0,base,furisode.png,77,158,--clipping,0,0,165,336
 }
 
 surface70002
 {
-element0,base,furisode_2.png,0,0
+element0,base,furisode.png,110,158,--clipping,165,0,270,336
 }
 
 surface70004
 {
-element0,base,furisode_4.png,0,0
+element0,base,furisode.png,102,158,--clipping,270,0,390,336
 }
 
 surface70005
 {
-element0,base,furisode_5.png,0,0
+element0,base,furisode.png,81,158,--clipping,390,0,524,336
 }
 
 surface70008
 {
-element0,base,furisode_8.png,0,0
+element0,base,furisode.png,77,158,--clipping,524,0,662,336
 }
 
 surface70027
 {
-element0,base,furisode_27.png,0,0
+element0,base,furisode.png,77,158,--clipping,662,0,800,336
 }
 
 surface70029
 {
-element0,base,furisode_29.png,0,0
+element0,base,furisode.png,109,134,--clipping,800,0,933,339
 }
 
 surface71010
 {
-element0,base,furisode_1010.png,0,0
+element0,base,furisode.png,85,160,--clipping,933,0,1090,334
 }
 
 surface71011
 {
-element0,base,furisode_1011.png,0,0
+element0,base,furisode.png,69,165,--clipping,1090,0,1263,330
 }
 
 surface75000
 {
-element0,base,furisode_front_0.png,0,0
+element0,base,furisode_front.png,110,153,--clipping,0,0,103,90
 }
 
 surface75002
 {
-element0,base,furisode_front_2.png,0,0
+element0,base,furisode_front.png,88,153,--clipping,103,0,256,207
 }
 
 surface75004
 {
-element0,base,furisode_front_4.png,0,0
+element0,base,furisode_front.png,109,153,--clipping,256,0,361,95
 }
 
 surface75005
 {
-element0,base,furisode_front_5.png,0,0
+element0,base,furisode_front.png,106,153,--clipping,361,0,501,200
 }
 
 surface75008
 {
-element0,base,furisode_front_8.png,0,0
+element0,base,furisode_front.png,110,153,--clipping,501,0,608,206
 }
 
 surface75027
 {
-element0,base,furisode_front_27.png,0,0
+element0,base,furisode_front.png,110,153,--clipping,608,0,743,209
 }
 
 surface75029
 {
-element0,base,furisode_front_29.png,0,0
+element0,base,furisode_front.png,88,129,--clipping,743,0,868,200
 }
 
 surface76010
 {
-element0,base,furisode_front_1010.png,0,0
+element0,base,furisode_front.png,110,155,--clipping,868,0,971,91
 }
 
 surface76011
 {
-element0,base,furisode_front_1011.png,0,0
+element0,base,furisode_front.png,109,159,--clipping,971,0,1076,94
 }
 
 surface78000
 {
-element0,base,furisode_hand_0.png,0,0
+element0,base,furisode_hand.png,195,241,--clipping,0,0,56,35
 }
 
 surface78002
 {
-element0,base,furisode_hand_2.png,0,0
+element0,base,furisode_hand.png,217,192,--clipping,56,0,76,33
 }
 
 surface78004
 {
-element0,base,furisode_hand_4.png,0,0
+element0,base,furisode_hand.png,190,292,--clipping,76,0,107,46
 }
 
 surface78005
 {
-element0,base,furisode_hand_5.png,0,0
+element0,base,furisode_hand.png,200,175,--clipping,107,0,129,32
 }
 
 surface78008
 {
-element0,base,furisode_hand_8.png,0,0
+element0,base,furisode_hand.png,170,181,--clipping,129,0,152,32
 }
 
 surface78027
 {
-element0,base,furisode_hand_27.png,0,0
+element0,base,furisode_hand.png,184,184,--clipping,152,0,175,32
 }
 
 surface78029
 {
-element0,base,furisode_hand_29.png,0,0
+element0,base,furisode_hand.png,195,217,--clipping,175,0,231,35
 }
 
 surface79010
 {
-element0,base,furisode_hand_1010.png,0,0
+element0,base,furisode_hand.png,195,243,--clipping,231,0,287,35
 }
 
 surface79011
 {
-element0,base,furisode_hand_1011.png,0,0
+element0,base,furisode_hand.png,195,247,--clipping,287,0,343,35
 }
 
 surface80000
 {
-element0,base,santa_0.png,0,0
+element0,base,santa.png,33,159,--clipping,0,0,260,334
 }
 
 surface80002
 {
-element0,base,santa_2.png,0,0
+element0,base,santa.png,33,159,--clipping,260,0,520,334
 }
 
 surface80004
 {
-element0,base,santa_4.png,0,0
+element0,base,santa.png,33,159,--clipping,520,0,780,334
 }
 
 surface80005
 {
-element0,base,santa_5.png,0,0
+element0,base,santa.png,33,159,--clipping,780,0,1040,334
 }
 
 surface80008
 {
-element0,base,santa_8.png,0,0
+element0,base,santa.png,33,159,--clipping,1040,0,1300,334
 }
 
 surface80027
 {
-element0,base,santa_27.png,0,0
+element0,base,santa.png,33,159,--clipping,1300,0,1560,334
 }
 
 surface80029
 {
-element0,base,santa_29.png,0,0
+element0,base,santa.png,21,135,--clipping,1560,0,1843,336
 }
 
 surface81010
 {
-element0,base,santa_1010.png,0,0
+element0,base,santa.png,31,161,--clipping,1843,0,2105,332
 }
 
 surface81011
 {
-element0,base,santa_1011.png,0,0
+element0,base,santa.png,27,165,--clipping,2105,0,2369,328
 }
 
 surface85000
 {
-element0,base,santa_front_0.png,0,0
+element0,base,santa_front.png,110,153,--clipping,0,0,103,90
 }
 
 surface85002
 {
-element0,base,santa_front_2.png,0,0
+element0,base,santa_front.png,111,153,--clipping,103,0,227,101
 }
 
 surface85004
 {
-element0,base,santa_front_4.png,0,0
+element0,base,santa_front.png,109,153,--clipping,227,0,332,95
 }
 
 surface85005
 {
-element0,base,santa_front_5.png,0,0
+element0,base,santa_front.png,106,153,--clipping,332,0,452,94
 }
 
 surface85008
 {
-element0,base,santa_front_8.png,0,0
+element0,base,santa_front.png,110,153,--clipping,452,0,555,100
 }
 
 surface85027
 {
-element0,base,santa_front_27.png,0,0
+element0,base,santa_front.png,110,153,--clipping,555,0,666,102
 }
 
 surface85029
 {
-element0,base,santa_front_29.png,0,0
+element0,base,santa_front.png,110,129,--clipping,666,0,769,94
 }
 
 surface86010
 {
-element0,base,santa_front_1010.png,0,0
+element0,base,santa_front.png,110,155,--clipping,769,0,872,91
 }
 
 surface86011
 {
-element0,base,santa_front_1011.png,0,0
+element0,base,santa_front.png,109,159,--clipping,872,0,977,94
 }
 
 surface88000
 {
-element0,base,santa_hand_0.png,0,0
+element0,base,santa_hand.png,200,249,--clipping,0,0,51,20
 }
 
 surface88002
 {
-element0,base,santa_hand_2.png,0,0
+element0,base,santa_hand.png,217,192,--clipping,51,0,71,33
 }
 
 surface88004
 {
-element0,base,santa_hand_4.png,0,0
+element0,base,santa_hand.png,195,292,--clipping,71,0,97,46
 }
 
 surface88005
 {
-element0,base,santa_hand_5.png,0,0
+element0,base,santa_hand.png,200,175,--clipping,97,0,119,32
 }
 
 surface88008
 {
-element0,base,santa_hand_8.png,0,0
+element0,base,santa_hand.png,170,181,--clipping,119,0,142,32
 }
 
 surface88027
 {
-element0,base,santa_hand_27.png,0,0
+element0,base,santa_hand.png,184,184,--clipping,142,0,165,32
 }
 
 surface88029
 {
-element0,base,santa_hand_29.png,0,0
+element0,base,santa_hand.png,200,225,--clipping,165,0,216,20
 }
 
 surface89010
 {
-element0,base,santa_hand_1010.png,0,0
+element0,base,santa_hand.png,200,251,--clipping,216,0,267,20
 }
 
 surface89011
 {
-element0,base,santa_hand_1011.png,0,0
+element0,base,santa_hand.png,200,256,--clipping,267,0,318,20
 }
 
 surface90000
 {
-element0,base,witch_0.png,0,0
+element0,base,witch.png,40,162,--clipping,0,0,244,331
 }
 
 surface90002
 {
-element0,base,witch_2.png,0,0
+element0,base,witch.png,40,162,--clipping,244,0,488,331
 }
 
 surface90004
 {
-element0,base,witch_4.png,0,0
+element0,base,witch.png,40,162,--clipping,488,0,732,331
 }
 
 surface90005
 {
-element0,base,witch_5.png,0,0
+element0,base,witch.png,40,162,--clipping,732,0,976,331
 }
 
 surface90008
 {
-element0,base,witch_8.png,0,0
+element0,base,witch.png,40,162,--clipping,976,0,1220,331
 }
 
 surface90027
 {
-element0,base,witch_27.png,0,0
+element0,base,witch.png,40,162,--clipping,1220,0,1464,331
 }
 
 surface90029
 {
-element0,base,witch_29.png,0,0
+element0,base,witch.png,29,138,--clipping,1464,0,1731,333
 }
 
 surface91010
 {
-element0,base,witch_1010.png,0,0
+element0,base,witch.png,39,164,--clipping,1731,0,1976,329
 }
 
 surface91011
 {
-element0,base,witch_1011.png,0,0
+element0,base,witch.png,34,168,--clipping,1976,0,2226,325
 }
 
 surface95000
 {
-element0,base,witch_front_0.png,0,0
+element0,base,witch_front.png,110,153,--clipping,0,0,103,90
 }
 
 surface95002
 {
-element0,base,witch_front_2.png,0,0
+element0,base,witch_front.png,111,153,--clipping,103,0,227,101
 }
 
 surface95004
 {
-element0,base,witch_front_4.png,0,0
+element0,base,witch_front.png,109,153,--clipping,227,0,332,95
 }
 
 surface95005
 {
-element0,base,witch_front_5.png,0,0
+element0,base,witch_front.png,106,153,--clipping,332,0,452,94
 }
 
 surface95008
 {
-element0,base,witch_front_8.png,0,0
+element0,base,witch_front.png,110,153,--clipping,452,0,555,100
 }
 
 surface95027
 {
-element0,base,witch_front_27.png,0,0
+element0,base,witch_front.png,110,153,--clipping,555,0,666,102
 }
 
 surface95029
 {
-element0,base,witch_front_29.png,0,0
+element0,base,witch_front.png,110,129,--clipping,666,0,769,94
 }
 
 surface96010
 {
-element0,base,witch_front_1010.png,0,0
+element0,base,witch_front.png,110,155,--clipping,769,0,872,91
 }
 
 surface96011
 {
-element0,base,witch_front_1011.png,0,0
+element0,base,witch_front.png,109,159,--clipping,872,0,977,94
 }
 
 surface98000
 {
-element0,base,witch_hand_0.png,0,0
+element0,base,witch_hand.png,200,249,--clipping,0,0,51,20
 }
 
 surface98002
 {
-element0,base,witch_hand_2.png,0,0
+element0,base,witch_hand.png,217,192,--clipping,51,0,71,33
 }
 
 surface98004
 {
-element0,base,witch_hand_4.png,0,0
+element0,base,witch_hand.png,195,292,--clipping,71,0,97,46
 }
 
 surface98005
 {
-element0,base,witch_hand_5.png,0,0
+element0,base,witch_hand.png,200,175,--clipping,97,0,119,32
 }
 
 surface98008
 {
-element0,base,witch_hand_8.png,0,0
+element0,base,witch_hand.png,170,181,--clipping,119,0,142,32
 }
 
 surface98027
 {
-element0,base,witch_hand_27.png,0,0
+element0,base,witch_hand.png,184,184,--clipping,142,0,165,32
 }
 
 surface98029
 {
-element0,base,witch_hand_29.png,0,0
+element0,base,witch_hand.png,200,225,--clipping,165,0,216,20
 }
 
 surface99010
 {
-element0,base,witch_hand_1010.png,0,0
+element0,base,witch_hand.png,200,251,--clipping,216,0,267,20
 }
 
 surface99011
 {
-element0,base,witch_hand_1011.png,0,0
+element0,base,witch_hand.png,200,256,--clipping,267,0,318,20
 }
 
 surface100000
 {
-element0,base,maid_0.png,0,0
+element0,base,maid.png,41,159,--clipping,0,0,242,334
 }
 
 surface100002
 {
-element0,base,maid_2.png,0,0
+element0,base,maid.png,41,159,--clipping,242,0,484,334
 }
 
 surface100004
 {
-element0,base,maid_4.png,0,0
+element0,base,maid.png,41,159,--clipping,484,0,726,334
 }
 
 surface100005
 {
-element0,base,maid_5.png,0,0
+element0,base,maid.png,41,159,--clipping,726,0,968,334
 }
 
 surface100008
 {
-element0,base,maid_8.png,0,0
+element0,base,maid.png,41,159,--clipping,968,0,1210,334
 }
 
 surface100027
 {
-element0,base,maid_27.png,0,0
+element0,base,maid.png,41,159,--clipping,1210,0,1452,334
 }
 
 surface100029
 {
-element0,base,maid_29.png,0,0
+element0,base,maid.png,29,135,--clipping,1452,0,1718,336
 }
 
 surface101010
 {
-element0,base,maid_1010.png,0,0
+element0,base,maid.png,39,161,--clipping,1718,0,1962,332
 }
 
 surface101011
 {
-element0,base,maid_1011.png,0,0
+element0,base,maid.png,35,166,--clipping,1962,0,2210,327
 }
 
 surface105000
 {
-element0,base,maid_front_0.png,0,0
+element0,base,maid_front.png,110,153,--clipping,0,0,103,90
 }
 
 surface105002
 {
-element0,base,maid_front_2.png,0,0
+element0,base,maid_front.png,111,153,--clipping,103,0,231,102
 }
 
 surface105004
 {
-element0,base,maid_front_4.png,0,0
+element0,base,maid_front.png,109,153,--clipping,231,0,336,95
 }
 
 surface105005
 {
-element0,base,maid_front_5.png,0,0
+element0,base,maid_front.png,106,153,--clipping,336,0,458,95
 }
 
 surface105008
 {
-element0,base,maid_front_8.png,0,0
+element0,base,maid_front.png,110,153,--clipping,458,0,563,101
 }
 
 surface105027
 {
-element0,base,maid_front_27.png,0,0
+element0,base,maid_front.png,110,153,--clipping,563,0,676,103
 }
 
 surface105029
 {
-element0,base,maid_front_29.png,0,0
+element0,base,maid_front.png,108,129,--clipping,676,0,781,95
 }
 
 surface106010
 {
-element0,base,maid_front_1010.png,0,0
+element0,base,maid_front.png,110,155,--clipping,781,0,884,91
 }
 
 surface106011
 {
-element0,base,maid_front_1011.png,0,0
+element0,base,maid_front.png,109,159,--clipping,884,0,989,94
 }
 
 surface108000
 {
-element0,base,maid_hand_0.png,0,0
+element0,base,maid_hand.png,197,241,--clipping,0,0,54,30
 }
 
 surface108002
 {
-element0,base,maid_hand_2.png,0,0
+element0,base,maid_hand.png,217,192,--clipping,54,0,74,33
 }
 
 surface108004
 {
-element0,base,maid_hand_4.png,0,0
+element0,base,maid_hand.png,195,292,--clipping,74,0,100,46
 }
 
 surface108005
 {
-element0,base,maid_hand_5.png,0,0
+element0,base,maid_hand.png,200,175,--clipping,100,0,122,32
 }
 
 surface108008
 {
-element0,base,maid_hand_8.png,0,0
+element0,base,maid_hand.png,170,181,--clipping,122,0,145,32
 }
 
 surface108027
 {
-element0,base,maid_hand_27.png,0,0
+element0,base,maid_hand.png,184,184,--clipping,145,0,168,32
 }
 
 surface108029
 {
-element0,base,maid_hand_29.png,0,0
+element0,base,maid_hand.png,197,217,--clipping,168,0,222,29
 }
 
 surface109010
 {
-element0,base,maid_hand_1010.png,0,0
+element0,base,maid_hand.png,197,243,--clipping,222,0,276,30
 }
 
 surface109011
 {
-element0,base,maid_hand_1011.png,0,0
+element0,base,maid_hand.png,197,247,--clipping,276,0,330,31
 }
 
 surface110000
 {
-element0,base,juni_0.png,0,0
+element0,base,juni.png,13,158,--clipping,0,0,298,339
 }
 
 surface110002
 {
-element0,base,juni_2.png,0,0
+element0,base,juni.png,13,158,--clipping,298,0,596,339
 }
 
 surface110004
 {
-element0,base,juni_4.png,0,0
+element0,base,juni.png,13,158,--clipping,596,0,894,339
 }
 
 surface110005
 {
-element0,base,juni_5.png,0,0
+element0,base,juni.png,13,158,--clipping,894,0,1192,339
 }
 
 surface110008
 {
-element0,base,juni_8.png,0,0
+element0,base,juni.png,13,158,--clipping,1192,0,1490,339
 }
 
 surface110027
 {
-element0,base,juni_27.png,0,0
+element0,base,juni.png,13,158,--clipping,1490,0,1788,339
 }
 
 surface110029
 {
-element0,base,juni_29.png,0,0
+element0,base,juni.png,0,134,--clipping,1788,0,2112,337
 }
 
 surface111010
 {
-element0,base,juni_1010.png,0,0
+element0,base,juni.png,13,160,--clipping,2112,0,2410,337
 }
 
 surface111011
 {
-element0,base,juni_1011.png,0,0
+element0,base,juni.png,13,165,--clipping,2410,0,2708,332
 }
 
 surface115000
 {
-element0,base,juni_front_0.png,0,0
+element0,base,juni_front.png,110,153,--clipping,0,0,103,90
 }
 
 surface115002
 {
-element0,base,juni_front_2.png,0,0
+element0,base,juni_front.png,67,153,--clipping,103,0,291,187
 }
 
 surface115004
 {
-element0,base,juni_front_4.png,0,0
+element0,base,juni_front.png,109,153,--clipping,291,0,396,95
 }
 
 surface115005
 {
-element0,base,juni_front_5.png,0,0
+element0,base,juni_front.png,106,153,--clipping,396,0,557,180
 }
 
 surface115008
 {
-element0,base,juni_front_8.png,0,0
+element0,base,juni_front.png,110,153,--clipping,557,0,664,186
 }
 
 surface115027
 {
-element0,base,juni_front_27.png,0,0
+element0,base,juni_front.png,110,153,--clipping,664,0,820,188
 }
 
 surface115029
 {
-element0,base,juni_front_29.png,0,0
+element0,base,juni_front.png,67,129,--clipping,820,0,966,180
 }
 
 surface116010
 {
-element0,base,juni_front_1010.png,0,0
+element0,base,juni_front.png,110,155,--clipping,966,0,1069,91
 }
 
 surface116011
 {
-element0,base,juni_front_1011.png,0,0
+element0,base,juni_front.png,109,159,--clipping,1069,0,1174,94
 }
 
 surface118000
 {
-element0,base,juni_hand_0.png,0,0
+element0,base,juni_hand.png,195,239,--clipping,0,0,56,38
 }
 
 surface118002
 {
-element0,base,juni_hand_2.png,0,0
+element0,base,juni_hand.png,204,192,--clipping,56,0,102,46
 }
 
 surface118004
 {
-element0,base,juni_hand_4.png,0,0
+element0,base,juni_hand.png,189,292,--clipping,102,0,136,46
 }
 
 surface118005
 {
-element0,base,juni_hand_5.png,0,0
+element0,base,juni_hand.png,200,175,--clipping,136,0,164,45
 }
 
 surface118008
 {
-element0,base,juni_hand_8.png,0,0
+element0,base,juni_hand.png,165,181,--clipping,164,0,208,45
 }
 
 surface118027
 {
-element0,base,juni_hand_27.png,0,0
+element0,base,juni_hand.png,183,184,--clipping,208,0,244,45
 }
 
 surface118029
 {
-element0,base,juni_hand_29.png,0,0
+element0,base,juni_hand.png,195,215,--clipping,244,0,300,38
 }
 
 surface119010
 {
-element0,base,juni_hand_1010.png,0,0
+element0,base,juni_hand.png,195,241,--clipping,300,0,356,38
 }
 
 surface119011
 {
-element0,base,juni_hand_1011.png,0,0
+element0,base,juni_hand.png,195,246,--clipping,356,0,412,38
 }
 
 surface120000
 {
-element0,base,saint_0.png,0,0
+element0,base,saint.png,41,158,--clipping,0,0,242,335
 }
 
 surface120002
 {
-element0,base,saint_2.png,0,0
+element0,base,saint.png,41,158,--clipping,242,0,484,335
 }
 
 surface120004
 {
-element0,base,saint_4.png,0,0
+element0,base,saint.png,41,158,--clipping,484,0,726,335
 }
 
 surface120005
 {
-element0,base,saint_5.png,0,0
+element0,base,saint.png,41,158,--clipping,726,0,968,335
 }
 
 surface120008
 {
-element0,base,saint_8.png,0,0
+element0,base,saint.png,41,158,--clipping,968,0,1210,335
 }
 
 surface120027
 {
-element0,base,saint_27.png,0,0
+element0,base,saint.png,41,158,--clipping,1210,0,1452,335
 }
 
 surface120029
 {
-element0,base,saint_29.png,0,0
+element0,base,saint.png,29,134,--clipping,1452,0,1718,337
 }
 
 surface121010
 {
-element0,base,saint_1010.png,0,0
+element0,base,saint.png,39,160,--clipping,1718,0,1962,333
 }
 
 surface121011
 {
-element0,base,saint_1011.png,0,0
+element0,base,saint.png,35,165,--clipping,1962,0,2210,328
 }
 
 surface125000
 {
-element0,base,saint_front_0.png,0,0
+element0,base,saint_front.png,110,153,--clipping,0,0,103,90
 }
 
 surface125002
 {
-element0,base,saint_front_2.png,0,0
+element0,base,saint_front.png,111,153,--clipping,103,0,231,102
 }
 
 surface125004
 {
-element0,base,saint_front_4.png,0,0
+element0,base,saint_front.png,109,153,--clipping,231,0,336,95
 }
 
 surface125005
 {
-element0,base,saint_front_5.png,0,0
+element0,base,saint_front.png,106,153,--clipping,336,0,458,95
 }
 
 surface125008
 {
-element0,base,saint_front_8.png,0,0
+element0,base,saint_front.png,110,153,--clipping,458,0,563,101
 }
 
 surface125027
 {
-element0,base,saint_front_27.png,0,0
+element0,base,saint_front.png,110,153,--clipping,563,0,676,103
 }
 
 surface125029
 {
-element0,base,saint_front_29.png,0,0
+element0,base,saint_front.png,108,129,--clipping,676,0,781,95
 }
 
 surface126010
 {
-element0,base,saint_front_1010.png,0,0
+element0,base,saint_front.png,110,155,--clipping,781,0,884,91
 }
 
 surface126011
 {
-element0,base,saint_front_1011.png,0,0
+element0,base,saint_front.png,109,159,--clipping,884,0,989,94
 }
 
 surface128000
 {
-element0,base,saint_hand_0.png,0,0
+element0,base,saint_hand.png,197,241,--clipping,0,0,54,30
 }
 
 surface128002
 {
-element0,base,saint_hand_2.png,0,0
+element0,base,saint_hand.png,217,192,--clipping,54,0,74,33
 }
 
 surface128004
 {
-element0,base,saint_hand_4.png,0,0
+element0,base,saint_hand.png,195,292,--clipping,74,0,100,46
 }
 
 surface128005
 {
-element0,base,saint_hand_5.png,0,0
+element0,base,saint_hand.png,200,175,--clipping,100,0,122,32
 }
 
 surface128008
 {
-element0,base,saint_hand_8.png,0,0
+element0,base,saint_hand.png,170,181,--clipping,122,0,145,32
 }
 
 surface128027
 {
-element0,base,saint_hand_27.png,0,0
+element0,base,saint_hand.png,184,184,--clipping,145,0,168,32
 }
 
 surface128029
 {
-element0,base,saint_hand_29.png,0,0
+element0,base,saint_hand.png,197,217,--clipping,168,0,222,29
 }
 
 surface129010
 {
-element0,base,saint_hand_1010.png,0,0
+element0,base,saint_hand.png,197,243,--clipping,222,0,276,30
 }
 
 surface129011
 {
-element0,base,saint_hand_1011.png,0,0
+element0,base,saint_hand.png,197,247,--clipping,276,0,330,31
 }
 
 surface130000
 {
-element0,base,military_0.png,0,0
+element0,base,military.png,74,157,--clipping,0,0,176,337
 }
 
 surface130002
 {
-element0,base,military_2.png,0,0
+element0,base,military.png,74,157,--clipping,176,0,352,337
 }
 
 surface130004
 {
-element0,base,military_4.png,0,0
+element0,base,military.png,74,157,--clipping,352,0,528,337
 }
 
 surface130005
 {
-element0,base,military_5.png,0,0
+element0,base,military.png,74,157,--clipping,528,0,704,337
 }
 
 surface130008
 {
-element0,base,military_8.png,0,0
+element0,base,military.png,74,157,--clipping,704,0,880,337
 }
 
 surface130027
 {
-element0,base,military_27.png,0,0
+element0,base,military.png,74,157,--clipping,880,0,1056,337
 }
 
 surface130029
 {
-element0,base,military_29.png,0,0
+element0,base,military.png,65,133,--clipping,1056,0,1251,335
 }
 
 surface131010
 {
-element0,base,military_1010.png,0,0
+element0,base,military.png,74,159,--clipping,1251,0,1427,335
 }
 
 surface131011
 {
-element0,base,military_1011.png,0,0
+element0,base,military.png,69,164,--clipping,1427,0,1608,330
 }
 
 surface135000
 {
-element0,base,military_front_0.png,0,0
+element0,base,military_front.png,110,153,--clipping,0,0,103,90
 }
 
 surface135002
 {
-element0,base,military_front_2.png,0,0
+element0,base,military_front.png,111,153,--clipping,103,0,231,102
 }
 
 surface135004
 {
-element0,base,military_front_4.png,0,0
+element0,base,military_front.png,109,153,--clipping,231,0,336,95
 }
 
 surface135005
 {
-element0,base,military_front_5.png,0,0
+element0,base,military_front.png,106,153,--clipping,336,0,458,95
 }
 
 surface135008
 {
-element0,base,military_front_8.png,0,0
+element0,base,military_front.png,110,153,--clipping,458,0,563,101
 }
 
 surface135027
 {
-element0,base,military_front_27.png,0,0
+element0,base,military_front.png,110,153,--clipping,563,0,676,103
 }
 
 surface135029
 {
-element0,base,military_front_29.png,0,0
+element0,base,military_front.png,108,129,--clipping,676,0,781,95
 }
 
 surface136010
 {
-element0,base,military_front_1010.png,0,0
+element0,base,military_front.png,110,155,--clipping,781,0,884,91
 }
 
 surface136011
 {
-element0,base,military_front_1011.png,0,0
+element0,base,military_front.png,109,159,--clipping,884,0,989,94
 }
 
 surface138000
 {
-element0,base,military_hand_0.png,0,0
+element0,base,military_hand.png,197,241,--clipping,0,0,54,30
 }
 
 surface138002
 {
-element0,base,military_hand_2.png,0,0
+element0,base,military_hand.png,217,192,--clipping,54,0,74,33
 }
 
 surface138004
 {
-element0,base,military_hand_4.png,0,0
+element0,base,military_hand.png,195,292,--clipping,74,0,100,46
 }
 
 surface138005
 {
-element0,base,military_hand_5.png,0,0
+element0,base,military_hand.png,200,175,--clipping,100,0,122,32
 }
 
 surface138008
 {
-element0,base,military_hand_8.png,0,0
+element0,base,military_hand.png,170,181,--clipping,122,0,145,32
 }
 
 surface138027
 {
-element0,base,military_hand_27.png,0,0
+element0,base,military_hand.png,184,184,--clipping,145,0,168,32
 }
 
 surface138029
 {
-element0,base,military_hand_29.png,0,0
+element0,base,military_hand.png,197,217,--clipping,168,0,222,30
 }
 
 surface139010
 {
-element0,base,military_hand_1010.png,0,0
+element0,base,military_hand.png,197,243,--clipping,222,0,276,30
 }
 
 surface139011
 {
-element0,base,military_hand_1011.png,0,0
+element0,base,military_hand.png,197,247,--clipping,276,0,330,31
 }
 
 surface30000
 {
-element0,base,tiara_0.png,0,0
+element0,base,tiara.png,117,36,--clipping,0,0,83,48
 }
 
 surface30002
 {
-element0,base,tiara_2.png,0,0
+element0,base,tiara.png,117,35,--clipping,83,0,166,48
 }
 
 surface30004
 {
-element0,base,tiara_4.png,0,0
+element0,base,tiara.png,117,41,--clipping,166,0,249,48
 }
 
 surface30005
 {
-element0,base,tiara_5.png,0,0
+element0,base,tiara.png,103,39,--clipping,249,0,330,54
 }
 
 surface30008
 {
-element0,base,tiara_8.png,0,0
+element0,base,tiara.png,117,36,--clipping,330,0,413,48
 }
 
 surface30027
 {
-element0,base,tiara_27.png,0,0
+element0,base,tiara.png,117,36,--clipping,413,0,496,48
 }
 
 surface30029
 {
-element0,base,tiara_29.png,0,0
+element0,base,tiara.png,117,12,--clipping,496,0,579,48
 }
 
 surface31010
 {
-element0,base,tiara_1010.png,0,0
+element0,base,tiara.png,117,39,--clipping,579,0,662,48
 }
 
 surface31011
 {
-element0,base,tiara_1011.png,0,0
+element0,base,tiara.png,117,46,--clipping,662,0,745,48
 }
 
 surface36000
 {
-element0,base,rose_0.png,0,0
+element0,base,rose.png,187,70,--clipping,0,0,44,45
 }
 
 surface36002
 {
-element0,base,rose_2.png,0,0
+element0,base,rose.png,187,68,--clipping,44,0,88,45
 }
 
 surface36004
 {
-element0,base,rose_4.png,0,0
+element0,base,rose.png,187,75,--clipping,88,0,132,45
 }
 
 surface36005
 {
-element0,base,rose_5.png,0,0
+element0,base,rose.png,175,59,--clipping,132,0,178,47
 }
 
 surface36008
 {
-element0,base,rose_8.png,0,0
+element0,base,rose.png,187,70,--clipping,178,0,222,45
 }
 
 surface36027
 {
-element0,base,rose_27.png,0,0
+element0,base,rose.png,187,70,--clipping,222,0,266,45
 }
 
 surface36029
 {
-element0,base,rose_29.png,0,0
+element0,base,rose.png,187,46,--clipping,266,0,310,45
 }
 
 surface37010
 {
-element0,base,rose_1010.png,0,0
+element0,base,rose.png,187,73,--clipping,310,0,354,45
 }
 
 surface37011
 {
-element0,base,rose_1011.png,0,0
+element0,base,rose.png,187,79,--clipping,354,0,398,45
 }
 
 surface32000
 {
-element0,base,hat_0.png,0,0
+element0,base,hat.png,89,32,--clipping,0,0,123,63
 }
 
 surface32002
 {
-element0,base,hat_2.png,0,0
+element0,base,hat.png,89,30,--clipping,123,0,246,64
 }
 
 surface32004
 {
-element0,base,hat_4.png,0,0
+element0,base,hat.png,89,37,--clipping,246,0,369,63
 }
 
 surface32005
 {
-element0,base,hat_5.png,0,0
+element0,base,hat.png,76,34,--clipping,369,0,490,74
 }
 
 surface32008
 {
-element0,base,hat_8.png,0,0
+element0,base,hat.png,89,32,--clipping,490,0,613,63
 }
 
 surface32027
 {
-element0,base,hat_27.png,0,0
+element0,base,hat.png,89,32,--clipping,613,0,736,63
 }
 
 surface32029
 {
-element0,base,hat_29.png,0,0
+element0,base,hat.png,89,8,--clipping,736,0,859,63
 }
 
 surface33010
 {
-element0,base,hat_1010.png,0,0
+element0,base,hat.png,89,35,--clipping,859,0,982,63
 }
 
 surface33011
 {
-element0,base,hat_1011.png,0,0
+element0,base,hat.png,89,41,--clipping,982,0,1105,64
 }
 
 surface34000
 {
-element0,base,hat_witch_0.png,0,0
+element0,base,hat_witch.png,71,26,--clipping,0,0,177,69
 }
 
 surface34002
 {
-element0,base,hat_witch_2.png,0,0
+element0,base,hat_witch.png,71,24,--clipping,177,0,354,69
 }
 
 surface34004
 {
-element0,base,hat_witch_4.png,0,0
+element0,base,hat_witch.png,71,31,--clipping,354,0,531,69
 }
 
 surface34005
 {
-element0,base,hat_witch_5.png,0,0
+element0,base,hat_witch.png,60,26,--clipping,531,0,702,84
 }
 
 surface34008
 {
-element0,base,hat_witch_8.png,0,0
+element0,base,hat_witch.png,71,26,--clipping,702,0,879,69
 }
 
 surface34027
 {
-element0,base,hat_witch_27.png,0,0
+element0,base,hat_witch.png,71,26,--clipping,879,0,1056,69
 }
 
 surface34029
 {
-element0,base,hat_witch_29.png,0,0
+element0,base,hat_witch.png,71,2,--clipping,1056,0,1233,69
 }
 
 surface35010
 {
-element0,base,hat_witch_1010.png,0,0
+element0,base,hat_witch.png,71,29,--clipping,1233,0,1410,69
 }
 
 surface35011
 {
-element0,base,hat_witch_1011.png,0,0
+element0,base,hat_witch.png,71,35,--clipping,1410,0,1587,69
 }
 
 surface38000
 {
-element0,base,hat_brim_0.png,0,0
+element0,base,hat_brim.png,105,40,--clipping,0,0,106,47
 }
 
 surface38002
 {
-element0,base,hat_brim_2.png,0,0
+element0,base,hat_brim.png,105,38,--clipping,106,0,212,47
 }
 
 surface38004
 {
-element0,base,hat_brim_4.png,0,0
+element0,base,hat_brim.png,105,45,--clipping,212,0,318,46
 }
 
 surface38005
 {
-element0,base,hat_brim_5.png,0,0
+element0,base,hat_brim.png,90,40,--clipping,318,0,421,55
 }
 
 surface38008
 {
-element0,base,hat_brim_8.png,0,0
+element0,base,hat_brim.png,105,40,--clipping,421,0,527,47
 }
 
 surface38027
 {
-element0,base,hat_brim_27.png,0,0
+element0,base,hat_brim.png,105,40,--clipping,527,0,633,47
 }
 
 surface38029
 {
-element0,base,hat_brim_29.png,0,0
+element0,base,hat_brim.png,105,16,--clipping,633,0,739,46
 }
 
 surface39010
 {
-element0,base,hat_brim_1010.png,0,0
+element0,base,hat_brim.png,105,43,--clipping,739,0,845,46
 }
 
 surface39011
 {
-element0,base,hat_brim_1011.png,0,0
+element0,base,hat_brim.png,105,49,--clipping,845,0,951,47
 }
 
 surface52000
 {
-element0,base,hat_mobcap_0.png,0,0
+element0,base,hat_mobcap.png,107,28,--clipping,0,0,105,74
 }
 
 surface52002
 {
-element0,base,hat_mobcap_2.png,0,0
+element0,base,hat_mobcap.png,107,27,--clipping,105,0,210,74
 }
 
 surface52004
 {
-element0,base,hat_mobcap_4.png,0,0
+element0,base,hat_mobcap.png,107,33,--clipping,210,0,315,74
 }
 
 surface52005
 {
-element0,base,hat_mobcap_5.png,0,0
+element0,base,hat_mobcap.png,90,28,--clipping,315,0,424,84
 }
 
 surface52008
 {
-element0,base,hat_mobcap_8.png,0,0
+element0,base,hat_mobcap.png,107,28,--clipping,424,0,529,74
 }
 
 surface52027
 {
-element0,base,hat_mobcap_27.png,0,0
+element0,base,hat_mobcap.png,107,28,--clipping,529,0,634,74
 }
 
 surface52029
 {
-element0,base,hat_mobcap_29.png,0,0
+element0,base,hat_mobcap.png,107,4,--clipping,634,0,739,74
 }
 
 surface53010
 {
-element0,base,hat_mobcap_1010.png,0,0
+element0,base,hat_mobcap.png,107,31,--clipping,739,0,844,74
 }
 
 surface53011
 {
-element0,base,hat_mobcap_1011.png,0,0
+element0,base,hat_mobcap.png,107,38,--clipping,844,0,949,74
 }
 
 surface140000
 {
-element0,base,hat_cat_0.png,0,0
+element0,base,hat_cat.png,105,27,--clipping,0,0,104,65
 }
 
 surface140002
 {
-element0,base,hat_cat_2.png,0,0
+element0,base,hat_cat.png,105,25,--clipping,104,0,208,66
 }
 
 surface140004
 {
-element0,base,hat_cat_4.png,0,0
+element0,base,hat_cat.png,105,32,--clipping,208,0,312,65
 }
 
 surface140005
 {
-element0,base,hat_cat_5.png,0,0
+element0,base,hat_cat.png,84,20,--clipping,312,0,419,80
 }
 
 surface140008
 {
-element0,base,hat_cat_8.png,0,0
+element0,base,hat_cat.png,105,27,--clipping,419,0,523,65
 }
 
 surface140027
 {
-element0,base,hat_cat_27.png,0,0
+element0,base,hat_cat.png,105,27,--clipping,523,0,627,65
 }
 
 surface140029
 {
-element0,base,hat_cat_29.png,0,0
+element0,base,hat_cat.png,105,3,--clipping,627,0,731,65
 }
 
 surface141010
 {
-element0,base,hat_cat_1010.png,0,0
+element0,base,hat_cat.png,105,30,--clipping,731,0,835,65
 }
 
 surface141011
 {
-element0,base,hat_cat_1011.png,0,0
+element0,base,hat_cat.png,105,36,--clipping,835,0,939,66
 }
 
 surface142000
 {
-element0,base,hat_dog_0.png,0,0
+element0,base,hat_dog.png,93,31,--clipping,0,0,128,63
 }
 
 surface142002
 {
-element0,base,hat_dog_2.png,0,0
+element0,base,hat_dog.png,93,29,--clipping,128,0,256,64
 }
 
 surface142004
 {
-element0,base,hat_dog_4.png,0,0
+element0,base,hat_dog.png,93,36,--clipping,256,0,384,63
 }
 
 surface142005
 {
-element0,base,hat_dog_5.png,0,0
+element0,base,hat_dog.png,73,23,--clipping,384,0,511,81
 }
 
 surface142008
 {
-element0,base,hat_dog_8.png,0,0
+element0,base,hat_dog.png,93,31,--clipping,511,0,639,63
 }
 
 surface142027
 {
-element0,base,hat_dog_27.png,0,0
+element0,base,hat_dog.png,93,31,--clipping,639,0,767,63
 }
 
 surface142029
 {
-element0,base,hat_dog_29.png,0,0
+element0,base,hat_dog.png,93,7,--clipping,767,0,895,63
 }
 
 surface143010
 {
-element0,base,hat_dog_1010.png,0,0
+element0,base,hat_dog.png,93,34,--clipping,895,0,1023,63
 }
 
 surface143011
 {
-element0,base,hat_dog_1011.png,0,0
+element0,base,hat_dog.png,93,41,--clipping,1023,0,1151,63
 }
 
 surface144000
 {
-element0,base,hat_straw_0.png,0,0
+element0,base,hat_straw.png,62,24,--clipping,0,0,193,81
 }
 
 surface144002
 {
-element0,base,hat_straw_2.png,0,0
+element0,base,hat_straw.png,62,22,--clipping,193,0,386,81
 }
 
 surface144004
 {
-element0,base,hat_straw_4.png,0,0
+element0,base,hat_straw.png,62,29,--clipping,386,0,579,81
 }
 
 surface144005
 {
-element0,base,hat_straw_5.png,0,0
+element0,base,hat_straw.png,51,23,--clipping,579,0,766,91
 }
 
 surface144008
 {
-element0,base,hat_straw_8.png,0,0
+element0,base,hat_straw.png,62,24,--clipping,766,0,959,81
 }
 
 surface144027
 {
-element0,base,hat_straw_27.png,0,0
+element0,base,hat_straw.png,62,24,--clipping,959,0,1152,81
 }
 
 surface144029
 {
-element0,base,hat_straw_29.png,0,0
+element0,base,hat_straw.png,62,0,--clipping,1152,0,1345,81
 }
 
 surface145010
 {
-element0,base,hat_straw_1010.png,0,0
+element0,base,hat_straw.png,62,27,--clipping,1345,0,1538,81
 }
 
 surface145011
 {
-element0,base,hat_straw_1011.png,0,0
+element0,base,hat_straw.png,62,33,--clipping,1538,0,1731,82
 }
 
 surface146000
 {
-element0,base,hat_wimple_0.png,0,0
+element0,base,hat_wimple.png,97,37,--clipping,0,0,131,143
 }
 
 surface146002
 {
-element0,base,hat_wimple_2.png,0,0
+element0,base,hat_wimple.png,97,35,--clipping,131,0,262,143
 }
 
 surface146004
 {
-element0,base,hat_wimple_4.png,0,0
+element0,base,hat_wimple.png,97,42,--clipping,262,0,393,143
 }
 
 surface146005
 {
-element0,base,hat_wimple_5.png,0,0
+element0,base,hat_wimple.png,90,37,--clipping,393,0,533,153
 }
 
 surface146008
 {
-element0,base,hat_wimple_8.png,0,0
+element0,base,hat_wimple.png,97,37,--clipping,533,0,664,143
 }
 
 surface146027
 {
-element0,base,hat_wimple_27.png,0,0
+element0,base,hat_wimple.png,97,37,--clipping,664,0,795,143
 }
 
 surface146029
 {
-element0,base,hat_wimple_29.png,0,0
+element0,base,hat_wimple.png,97,13,--clipping,795,0,926,143
 }
 
 surface147010
 {
-element0,base,hat_wimple_1010.png,0,0
+element0,base,hat_wimple.png,97,40,--clipping,926,0,1057,143
 }
 
 surface147011
 {
-element0,base,hat_wimple_1011.png,0,0
+element0,base,hat_wimple.png,97,46,--clipping,1057,0,1188,144
 }
 
 surface148000
 {
-element0,base,hat_peaked_0.png,0,0
+element0,base,hat_peaked.png,104,31,--clipping,0,0,76,53
 }
 
 surface148002
 {
-element0,base,hat_peaked_2.png,0,0
+element0,base,hat_peaked.png,104,29,--clipping,76,0,152,53
 }
 
 surface148004
 {
-element0,base,hat_peaked_4.png,0,0
+element0,base,hat_peaked.png,104,35,--clipping,152,0,228,54
 }
 
 surface148005
 {
-element0,base,hat_peaked_5.png,0,0
+element0,base,hat_peaked.png,85,32,--clipping,228,0,304,59
 }
 
 surface148008
 {
-element0,base,hat_peaked_8.png,0,0
+element0,base,hat_peaked.png,104,31,--clipping,304,0,380,53
 }
 
 surface148027
 {
-element0,base,hat_peaked_27.png,0,0
+element0,base,hat_peaked.png,104,31,--clipping,380,0,456,53
 }
 
 surface148029
 {
-element0,base,hat_peaked_29.png,0,0
+element0,base,hat_peaked.png,104,7,--clipping,456,0,532,53
 }
 
 surface149010
 {
-element0,base,hat_peaked_1010.png,0,0
+element0,base,hat_peaked.png,104,34,--clipping,532,0,608,53
 }
 
 surface149011
 {
-element0,base,hat_peaked_1011.png,0,0
+element0,base,hat_peaked.png,104,40,--clipping,608,0,684,53
 }
 
 surface150000
 {
-element0,base,hat_wimple_back_0.png,0,0
+element0,base,hat_wimple_back.png,63,94,--clipping,0,0,213,226
 }
 
 surface150002
 {
-element0,base,hat_wimple_back_2.png,0,0
+element0,base,hat_wimple_back.png,63,92,--clipping,213,0,426,226
 }
 
 surface150004
 {
-element0,base,hat_wimple_back_4.png,0,0
+element0,base,hat_wimple_back.png,63,99,--clipping,426,0,639,225
 }
 
 surface150005
 {
-element0,base,hat_wimple_back_5.png,0,0
+element0,base,hat_wimple_back.png,87,83,--clipping,639,0,851,242
 }
 
 surface150008
 {
-element0,base,hat_wimple_back_8.png,0,0
+element0,base,hat_wimple_back.png,63,94,--clipping,851,0,1064,226
 }
 
 surface150027
 {
-element0,base,hat_wimple_back_27.png,0,0
+element0,base,hat_wimple_back.png,63,94,--clipping,1064,0,1277,226
 }
 
 surface150029
 {
-element0,base,hat_wimple_back_29.png,0,0
+element0,base,hat_wimple_back.png,63,70,--clipping,1277,0,1490,225
 }
 
 surface151010
 {
-element0,base,hat_wimple_back_1010.png,0,0
+element0,base,hat_wimple_back.png,63,97,--clipping,1490,0,1703,225
 }
 
 surface151011
 {
-element0,base,hat_wimple_back_1011.png,0,0
+element0,base,hat_wimple_back.png,63,103,--clipping,1703,0,1916,226
 }
 
 surface160000
 {
-element0,base,military_back_0.png,0,0
+element0,base,military_back.png,46,171,--clipping,0,0,233,223
 }
 
 surface160002
 {
-element0,base,military_back_2.png,0,0
+element0,base,military_back.png,46,171,--clipping,233,0,466,223
 }
 
 surface160004
 {
-element0,base,military_back_4.png,0,0
+element0,base,military_back.png,46,171,--clipping,466,0,699,223
 }
 
 surface160005
 {
-element0,base,military_back_5.png,0,0
+element0,base,military_back.png,46,171,--clipping,699,0,932,223
 }
 
 surface160008
 {
-element0,base,military_back_8.png,0,0
+element0,base,military_back.png,46,171,--clipping,932,0,1165,223
 }
 
 surface160027
 {
-element0,base,military_back_27.png,0,0
+element0,base,military_back.png,46,171,--clipping,1165,0,1398,223
 }
 
 surface160029
 {
-element0,base,military_back_29.png,0,0
+element0,base,military_back.png,28,147,--clipping,1398,0,1666,199
 }
 
 surface161010
 {
-element0,base,military_back_1010.png,0,0
+element0,base,military_back.png,41,173,--clipping,1666,0,1904,221
 }
 
 surface161011
 {
-element0,base,military_back_1011.png,0,0
+element0,base,military_back.png,31,177,--clipping,1904,0,2151,218
 }
 
 surface152000
 {
-element0,base,glasses_0.png,0,0
+element0,base,glasses.png,125,114,--clipping,0,0,70,25
 }
 
 surface152002
 {
-element0,base,glasses_2.png,0,0
+element0,base,glasses.png,125,112,--clipping,70,0,140,25
 }
 
 surface152004
 {
-element0,base,glasses_4.png,0,0
+element0,base,glasses.png,125,122,--clipping,140,0,210,25
 }
 
 surface152005
 {
-element0,base,glasses_5.png,0,0
+element0,base,glasses.png,118,108,--clipping,210,0,279,33
 }
 
 surface152008
 {
-element0,base,glasses_8.png,0,0
+element0,base,glasses.png,125,114,--clipping,279,0,349,25
 }
 
 surface152027
 {
-element0,base,glasses_27.png,0,0
+element0,base,glasses.png,125,114,--clipping,349,0,419,25
 }
 
 surface152029
 {
-element0,base,glasses_29.png,0,0
+element0,base,glasses.png,125,90,--clipping,419,0,489,25
 }
 
 surface153010
 {
-element0,base,glasses_1010.png,0,0
+element0,base,glasses.png,125,118,--clipping,489,0,559,25
 }
 
 surface153011
 {
-element0,base,glasses_1011.png,0,0
+element0,base,glasses.png,125,125,--clipping,559,0,629,25
 }
 
 surface40000
 {
-element0,base,fan_western_0.png,0,0
+element0,base,fan_western.png,207,205,--clipping,0,0,81,51
 }
 
 surface40002
 {
-element0,base,fan_western_2.png,0,0
+element0,base,fan_western.png,198,148,--clipping,81,0,162,51
 }
 
 surface40004
 {
-element0,base,fan_western_4.png,0,0
+element0,base,fan_western.png,189,312,--clipping,162,0,223,43
 }
 
 surface40005
 {
-element0,base,fan_western_5.png,0,0
+element0,base,fan_western.png,181,134,--clipping,223,0,300,49
 }
 
 surface40008
 {
-element0,base,fan_western_8.png,0,0
+element0,base,fan_western.png,136,147,--clipping,300,0,380,44
 }
 
 surface40027
 {
-element0,base,fan_western_27.png,0,0
+element0,base,fan_western.png,160,150,--clipping,380,0,419,55
 }
 
 surface40029
 {
-element0,base,fan_western_29.png,0,0
+element0,base,fan_western.png,217,181,--clipping,419,0,491,52
 }
 
 surface41010
 {
-element0,base,fan_western_1010.png,0,0
+element0,base,fan_western.png,207,207,--clipping,491,0,572,51
 }
 
 surface41011
 {
-element0,base,fan_western_1011.png,0,0
+element0,base,fan_western.png,207,211,--clipping,572,0,653,51
 }
 
 surface42000
 {
-element0,base,fan_sensu_0.png,0,0
+element0,base,fan_sensu.png,207,205,--clipping,0,0,80,53
 }
 
 surface42002
 {
-element0,base,fan_sensu_2.png,0,0
+element0,base,fan_sensu.png,198,148,--clipping,80,0,161,54
 }
 
 surface42004
 {
-element0,base,fan_sensu_4.png,0,0
+element0,base,fan_sensu.png,189,310,--clipping,161,0,222,45
 }
 
 surface42005
 {
-element0,base,fan_sensu_5.png,0,0
+element0,base,fan_sensu.png,181,134,--clipping,222,0,299,51
 }
 
 surface42008
 {
-element0,base,fan_sensu_8.png,0,0
+element0,base,fan_sensu.png,136,147,--clipping,299,0,379,47
 }
 
 surface42027
 {
-element0,base,fan_sensu_27.png,0,0
+element0,base,fan_sensu.png,161,150,--clipping,379,0,417,55
 }
 
 surface42029
 {
-element0,base,fan_sensu_29.png,0,0
+element0,base,fan_sensu.png,217,181,--clipping,417,0,489,53
 }
 
 surface43010
 {
-element0,base,fan_sensu_1010.png,0,0
+element0,base,fan_sensu.png,207,207,--clipping,489,0,569,53
 }
 
 surface43011
 {
-element0,base,fan_sensu_1011.png,0,0
+element0,base,fan_sensu.png,207,211,--clipping,569,0,649,54
 }
 
 surface44000
 {
-element0,base,fan_harisen_0.png,0,0
+element0,base,fan_harisen.png,221,199,--clipping,0,0,61,75
 }
 
 surface44002
 {
-element0,base,fan_harisen_2.png,0,0
+element0,base,fan_harisen.png,213,143,--clipping,61,0,122,75
 }
 
 surface44004
 {
-element0,base,fan_harisen_4.png,0,0
+element0,base,fan_harisen.png,194,302,--clipping,122,0,175,58
 }
 
 surface44005
 {
-element0,base,fan_harisen_5.png,0,0
+element0,base,fan_harisen.png,195,128,--clipping,175,0,233,73
 }
 
 surface44008
 {
-element0,base,fan_harisen_8.png,0,0
+element0,base,fan_harisen.png,148,142,--clipping,233,0,289,63
 }
 
 surface44027
 {
-element0,base,fan_harisen_27.png,0,0
+element0,base,fan_harisen.png,160,150,--clipping,289,0,329,55
 }
 
 surface44029
 {
-element0,base,fan_harisen_29.png,0,0
+element0,base,fan_harisen.png,224,175,--clipping,329,0,393,74
 }
 
 surface45010
 {
-element0,base,fan_harisen_1010.png,0,0
+element0,base,fan_harisen.png,221,201,--clipping,393,0,454,75
 }
 
 surface45011
 {
-element0,base,fan_harisen_1011.png,0,0
+element0,base,fan_harisen.png,221,206,--clipping,454,0,515,75
 }
 
 surface46000
 {
-element0,base,fan_hotate_0.png,0,0
+element0,base,fan_hotate.png,211,205,--clipping,0,0,70,52
 }
 
 surface46002
 {
-element0,base,fan_hotate_2.png,0,0
+element0,base,fan_hotate.png,202,149,--clipping,70,0,141,51
 }
 
 surface46004
 {
-element0,base,fan_hotate_4.png,0,0
+element0,base,fan_hotate.png,191,312,--clipping,141,0,196,44
 }
 
 surface46005
 {
-element0,base,fan_hotate_5.png,0,0
+element0,base,fan_hotate.png,184,134,--clipping,196,0,264,50
 }
 
 surface46008
 {
-element0,base,fan_hotate_8.png,0,0
+element0,base,fan_hotate.png,143,146,--clipping,264,0,330,44
 }
 
 surface46027
 {
-element0,base,fan_hotate_27.png,0,0
+element0,base,fan_hotate.png,164,153,--clipping,330,0,359,43
 }
 
 surface46029
 {
-element0,base,fan_hotate_29.png,0,0
+element0,base,fan_hotate.png,218,182,--clipping,359,0,425,53
 }
 
 surface47010
 {
-element0,base,fan_hotate_1010.png,0,0
+element0,base,fan_hotate.png,211,207,--clipping,425,0,495,52
 }
 
 surface47011
 {
-element0,base,fan_hotate_1011.png,0,0
+element0,base,fan_hotate.png,211,212,--clipping,495,0,565,51
 }
 
 surface48000
 {
-element0,base,fan_icho_0.png,0,0
+element0,base,fan_icho.png,208,205,--clipping,0,0,76,73
 }
 
 surface48002
 {
-element0,base,fan_icho_2.png,0,0
+element0,base,fan_icho.png,200,149,--clipping,76,0,151,73
 }
 
 surface48004
 {
-element0,base,fan_icho_4.png,0,0
+element0,base,fan_icho.png,189,292,--clipping,151,0,209,64
 }
 
 surface48005
 {
-element0,base,fan_icho_5.png,0,0
+element0,base,fan_icho.png,182,134,--clipping,209,0,281,71
 }
 
 surface48008
 {
-element0,base,fan_icho_8.png,0,0
+element0,base,fan_icho.png,142,149,--clipping,281,0,351,62
 }
 
 surface48027
 {
-element0,base,fan_icho_27.png,0,0
+element0,base,fan_icho.png,154,148,--clipping,351,0,394,60
 }
 
 surface48029
 {
-element0,base,fan_icho_29.png,0,0
+element0,base,fan_icho.png,217,181,--clipping,394,0,464,70
 }
 
 surface49010
 {
-element0,base,fan_icho_1010.png,0,0
+element0,base,fan_icho.png,208,207,--clipping,464,0,540,73
 }
 
 surface49011
 {
-element0,base,fan_icho_1011.png,0,0
+element0,base,fan_icho.png,208,211,--clipping,540,0,616,74
 }
 
 surface50000
 {
-element0,base,fan_pizza_0.png,0,0
+element0,base,fan_pizza.png,223,202,--clipping,0,0,56,54
 }
 
 surface50002
 {
-element0,base,fan_pizza_2.png,0,0
+element0,base,fan_pizza.png,214,146,--clipping,56,0,112,54
 }
 
 surface50004
 {
-element0,base,fan_pizza_4.png,0,0
+element0,base,fan_pizza.png,196,312,--clipping,112,0,160,45
 }
 
 surface50005
 {
-element0,base,fan_pizza_5.png,0,0
+element0,base,fan_pizza.png,197,131,--clipping,160,0,213,52
 }
 
 surface50008
 {
-element0,base,fan_pizza_8.png,0,0
+element0,base,fan_pizza.png,151,145,--clipping,213,0,264,47
 }
 
 surface50027
 {
-element0,base,fan_pizza_27.png,0,0
+element0,base,fan_pizza.png,165,153,--clipping,264,0,309,55
 }
 
 surface50029
 {
-element0,base,fan_pizza_29.png,0,0
+element0,base,fan_pizza.png,234,178,--clipping,309,0,360,54
 }
 
 surface51010
 {
-element0,base,fan_pizza_1010.png,0,0
+element0,base,fan_pizza.png,223,204,--clipping,360,0,416,54
 }
 
 surface51011
 {
-element0,base,fan_pizza_1011.png,0,0
+element0,base,fan_pizza.png,223,209,--clipping,416,0,472,54
 }
 
 surface54000
 {
-element0,base,fan_staff_0.png,0,0
+element0,base,fan_staff.png,228,200,--clipping,0,0,44,77
 }
 
 surface54002
 {
-element0,base,fan_staff_2.png,0,0
+element0,base,fan_staff.png,220,144,--clipping,44,0,87,77
 }
 
 surface54004
 {
-element0,base,fan_staff_4.png,0,0
+element0,base,fan_staff.png,205,301,--clipping,87,0,117,61
 }
 
 surface54005
 {
-element0,base,fan_staff_5.png,0,0
+element0,base,fan_staff.png,200,129,--clipping,117,0,161,75
 }
 
 surface54008
 {
-element0,base,fan_staff_8.png,0,0
+element0,base,fan_staff.png,162,140,--clipping,161,0,193,69
 }
 
 surface54027
 {
-element0,base,fan_staff_27.png,0,0
+element0,base,fan_staff.png,157,145,--clipping,193,0,238,64
 }
 
 surface54029
 {
-element0,base,fan_staff_29.png,0,0
+element0,base,fan_staff.png,224,180,--clipping,238,0,295,71
 }
 
 surface55010
 {
-element0,base,fan_staff_1010.png,0,0
+element0,base,fan_staff.png,228,202,--clipping,295,0,339,77
 }
 
 surface55011
 {
-element0,base,fan_staff_1011.png,0,0
+element0,base,fan_staff.png,228,206,--clipping,339,0,383,78
 }
 
 surface56000
 {
-element0,base,fan_stick_0.png,0,0
+element0,base,fan_stick.png,227,201,--clipping,0,0,47,79
 }
 
 surface56002
 {
-element0,base,fan_stick_2.png,0,0
+element0,base,fan_stick.png,218,145,--clipping,47,0,94,79
 }
 
 surface56004
 {
-element0,base,fan_stick_4.png,0,0
+element0,base,fan_stick.png,202,298,--clipping,94,0,130,64
 }
 
 surface56005
 {
-element0,base,fan_stick_5.png,0,0
+element0,base,fan_stick.png,199,130,--clipping,130,0,177,77
 }
 
 surface56008
 {
-element0,base,fan_stick_8.png,0,0
+element0,base,fan_stick.png,158,141,--clipping,177,0,215,71
 }
 
 surface56027
 {
-element0,base,fan_stick_27.png,0,0
+element0,base,fan_stick.png,157,144,--clipping,215,0,260,67
 }
 
 surface56029
 {
-element0,base,fan_stick_29.png,0,0
+element0,base,fan_stick.png,223,182,--clipping,260,0,320,72
 }
 
 surface57010
 {
-element0,base,fan_stick_1010.png,0,0
+element0,base,fan_stick.png,227,203,--clipping,320,0,367,79
 }
 
 surface57011
 {
-element0,base,fan_stick_1011.png,0,0
+element0,base,fan_stick.png,227,207,--clipping,367,0,414,80
 }
 
 surface154000
 {
-element0,base,fan_crowbar_0.png,0,0
+element0,base,fan_crowbar.png,223,195,--clipping,0,0,57,95
 }
 
 surface154002
 {
-element0,base,fan_crowbar_2.png,0,0
+element0,base,fan_crowbar.png,214,138,--clipping,57,0,114,96
 }
 
 surface154004
 {
-element0,base,fan_crowbar_4.png,0,0
+element0,base,fan_crowbar.png,194,292,--clipping,114,0,143,65
 }
 
 surface154005
 {
-element0,base,fan_crowbar_5.png,0,0
+element0,base,fan_crowbar.png,195,125,--clipping,143,0,200,92
 }
 
 surface154008
 {
-element0,base,fan_crowbar_8.png,0,0
+element0,base,fan_crowbar.png,172,146,--clipping,200,0,230,74
 }
 
 surface154027
 {
-element0,base,fan_crowbar_27.png,0,0
+element0,base,fan_crowbar.png,171,148,--clipping,230,0,268,71
 }
 
 surface154029
 {
-element0,base,fan_crowbar_29.png,0,0
+element0,base,fan_crowbar.png,216,179,--clipping,268,0,342,85
 }
 
 surface155010
 {
-element0,base,fan_crowbar_1010.png,0,0
+element0,base,fan_crowbar.png,223,197,--clipping,342,0,399,95
 }
 
 surface155011
 {
-element0,base,fan_crowbar_1011.png,0,0
+element0,base,fan_crowbar.png,223,201,--clipping,399,0,456,96
 }
 
 surface156000
 {
-element0,base,fan_spanner_0.png,0,0
+element0,base,fan_spanner.png,223,198,--clipping,0,0,46,86
 }
 
 surface156002
 {
-element0,base,fan_spanner_2.png,0,0
+element0,base,fan_spanner.png,214,142,--clipping,46,0,92,86
 }
 
 surface156004
 {
-element0,base,fan_spanner_4.png,0,0
+element0,base,fan_spanner.png,203,294,--clipping,92,0,124,67
 }
 
 surface156005
 {
-element0,base,fan_spanner_5.png,0,0
+element0,base,fan_spanner.png,195,128,--clipping,124,0,170,83
 }
 
 surface156008
 {
-element0,base,fan_spanner_8.png,0,0
+element0,base,fan_spanner.png,162,139,--clipping,170,0,199,77
 }
 
 surface156027
 {
-element0,base,fan_spanner_27.png,0,0
+element0,base,fan_spanner.png,157,147,--clipping,199,0,249,68
 }
 
 surface156029
 {
-element0,base,fan_spanner_29.png,0,0
+element0,base,fan_spanner.png,218,178,--clipping,249,0,309,80
 }
 
 surface157010
 {
-element0,base,fan_spanner_1010.png,0,0
+element0,base,fan_spanner.png,223,200,--clipping,309,0,355,86
 }
 
 surface157011
 {
-element0,base,fan_spanner_1011.png,0,0
+element0,base,fan_spanner.png,223,205,--clipping,355,0,401,86
 }
 
 surface158000
 {
-element0,base,fan_tongs_0.png,0,0
+element0,base,fan_tongs.png,226,199,--clipping,0,0,46,83
 }
 
 surface158002
 {
-element0,base,fan_tongs_2.png,0,0
+element0,base,fan_tongs.png,217,143,--clipping,46,0,92,83
 }
 
 surface158004
 {
-element0,base,fan_tongs_4.png,0,0
+element0,base,fan_tongs.png,205,296,--clipping,92,0,126,64
 }
 
 surface158005
 {
-element0,base,fan_tongs_5.png,0,0
+element0,base,fan_tongs.png,198,128,--clipping,126,0,172,81
 }
 
 surface158008
 {
-element0,base,fan_tongs_8.png,0,0
+element0,base,fan_tongs.png,159,143,--clipping,172,0,207,71
 }
 
 surface158027
 {
-element0,base,fan_tongs_27.png,0,0
+element0,base,fan_tongs.png,160,150,--clipping,207,0,251,63
 }
 
 surface158029
 {
-element0,base,fan_tongs_29.png,0,0
+element0,base,fan_tongs.png,221,177,--clipping,251,0,311,79
 }
 
 surface159010
 {
-element0,base,fan_tongs_1010.png,0,0
+element0,base,fan_tongs.png,226,201,--clipping,311,0,357,83
 }
 
 surface159011
 {
-element0,base,fan_tongs_1011.png,0,0
+element0,base,fan_tongs.png,226,205,--clipping,357,0,403,84
 }
 
 surface162000
 {
-element0,base,fan_cards_0.png,0,0
+element0,base,fan_cards.png,209,210,--clipping,0,0,72,54
 }
 
 surface162002
 {
-element0,base,fan_cards_2.png,0,0
+element0,base,fan_cards.png,200,154,--clipping,72,0,145,53
 }
 
 surface162004
 {
-element0,base,fan_cards_4.png,0,0
+element0,base,fan_cards.png,185,307,--clipping,145,0,209,50
 }
 
 surface162005
 {
-element0,base,fan_cards_5.png,0,0
+element0,base,fan_cards.png,183,140,--clipping,209,0,278,50
 }
 
 surface162008
 {
-element0,base,fan_cards_8.png,0,0
+element0,base,fan_cards.png,143,146,--clipping,278,0,344,48
 }
 
 surface162027
 {
-element0,base,fan_cards_27.png,0,0
+element0,base,fan_cards.png,154,150,--clipping,344,0,387,40
 }
 
 surface162029
 {
-element0,base,fan_cards_29.png,0,0
+element0,base,fan_cards.png,216,187,--clipping,387,0,458,55
 }
 
 surface163010
 {
-element0,base,fan_cards_1010.png,0,0
+element0,base,fan_cards.png,209,212,--clipping,458,0,530,53
 }
 
 surface163011
 {
-element0,base,fan_cards_1011.png,0,0
+element0,base,fan_cards.png,209,217,--clipping,530,0,602,53
 }
 
 surface164000
 {
-element0,base,fan_shower_0.png,0,0
+element0,base,fan_shower.png,226,194,--clipping,0,0,47,97
 }
 
 surface164002
 {
-element0,base,fan_shower_2.png,0,0
+element0,base,fan_shower.png,217,137,--clipping,47,0,95,98
 }
 
 surface164004
 {
-element0,base,fan_shower_4.png,0,0
+element0,base,fan_shower.png,194,291,--clipping,95,0,142,77
 }
 
 surface164005
 {
-element0,base,fan_shower_5.png,0,0
+element0,base,fan_shower.png,198,123,--clipping,142,0,190,95
 }
 
 surface164008
 {
-element0,base,fan_shower_8.png,0,0
+element0,base,fan_shower.png,156,134,--clipping,190,0,228,87
 }
 
 surface164027
 {
-element0,base,fan_shower_27.png,0,0
+element0,base,fan_shower.png,151,142,--clipping,228,0,278,65
 }
 
 surface164029
 {
-element0,base,fan_shower_29.png,0,0
+element0,base,fan_shower.png,221,174,--clipping,278,0,340,92
 }
 
 surface165010
 {
-element0,base,fan_shower_1010.png,0,0
+element0,base,fan_shower.png,226,195,--clipping,340,0,387,98
 }
 
 surface165011
 {
-element0,base,fan_shower_1011.png,0,0
+element0,base,fan_shower.png,226,200,--clipping,387,0,434,98
 }
 
 surface166000
 {
-element0,base,fan_peacock_0.png,0,0
+element0,base,fan_peacock.png,200,198,--clipping,0,0,91,60
 }
 
 surface166002
 {
-element0,base,fan_peacock_2.png,0,0
+element0,base,fan_peacock.png,192,142,--clipping,91,0,181,60
 }
 
 surface166004
 {
-element0,base,fan_peacock_4.png,0,0
+element0,base,fan_peacock.png,183,310,--clipping,181,0,252,50
 }
 
 surface166005
 {
-element0,base,fan_peacock_5.png,0,0
+element0,base,fan_peacock.png,175,128,--clipping,252,0,338,58
 }
 
 surface166008
 {
-element0,base,fan_peacock_8.png,0,0
+element0,base,fan_peacock.png,135,141,--clipping,338,0,420,52
 }
 
 surface166027
 {
-element0,base,fan_peacock_27.png,0,0
+element0,base,fan_peacock.png,160,150,--clipping,420,0,459,56
 }
 
 surface166029
 {
-element0,base,fan_peacock_29.png,0,0
+element0,base,fan_peacock.png,209,176,--clipping,459,0,542,68
 }
 
 surface167010
 {
-element0,base,fan_peacock_1010.png,0,0
+element0,base,fan_peacock.png,200,200,--clipping,542,0,633,60
 }
 
 surface167011
 {
-element0,base,fan_peacock_1011.png,0,0
+element0,base,fan_peacock.png,200,205,--clipping,633,0,724,60
 }
 
 surface168000
 {
-element0,base,fan_protractor_0.png,0,0
+element0,base,fan_protractor.png,196,213,--clipping,0,0,85,62
 }
 
 surface168002
 {
-element0,base,fan_protractor_2.png,0,0
+element0,base,fan_protractor.png,188,157,--clipping,85,0,169,61
 }
 
 surface168004
 {
-element0,base,fan_protractor_4.png,0,0
+element0,base,fan_protractor.png,177,299,--clipping,169,0,241,49
 }
 
 surface168005
 {
-element0,base,fan_protractor_5.png,0,0
+element0,base,fan_protractor.png,170,142,--clipping,241,0,322,60
 }
 
 surface168008
 {
-element0,base,fan_protractor_8.png,0,0
+element0,base,fan_protractor.png,139,154,--clipping,322,0,396,43
 }
 
 surface168027
 {
-element0,base,fan_protractor_27.png,0,0
+element0,base,fan_protractor.png,161,149,--clipping,396,0,440,50
 }
 
 surface168029
 {
-element0,base,fan_protractor_29.png,0,0
+element0,base,fan_protractor.png,200,189,--clipping,440,0,521,70
 }
 
 surface169010
 {
-element0,base,fan_protractor_1010.png,0,0
+element0,base,fan_protractor.png,196,215,--clipping,521,0,606,62
 }
 
 surface169011
 {
-element0,base,fan_protractor_1011.png,0,0
+element0,base,fan_protractor.png,196,220,--clipping,606,0,691,61
 }
 
 surface170000
 {
-element0,base,fan_knife_0.png,0,0
+element0,base,fan_knife.png,218,201,--clipping,0,0,58,76
 }
 
 surface170002
 {
-element0,base,fan_knife_2.png,0,0
+element0,base,fan_knife.png,209,145,--clipping,58,0,116,76
 }
 
 surface170004
 {
-element0,base,fan_knife_4.png,0,0
+element0,base,fan_knife.png,193,301,--clipping,116,0,167,53
 }
 
 surface170005
 {
-element0,base,fan_knife_5.png,0,0
+element0,base,fan_knife.png,191,131,--clipping,167,0,223,73
 }
 
 surface170008
 {
-element0,base,fan_knife_8.png,0,0
+element0,base,fan_knife.png,149,147,--clipping,223,0,277,62
 }
 
 surface170027
 {
-element0,base,fan_knife_27.png,0,0
+element0,base,fan_knife.png,162,150,--clipping,277,0,316,57
 }
 
 surface170029
 {
-element0,base,fan_knife_29.png,0,0
+element0,base,fan_knife.png,222,178,--clipping,316,0,375,73
 }
 
 surface171010
 {
-element0,base,fan_knife_1010.png,0,0
+element0,base,fan_knife.png,218,203,--clipping,375,0,433,76
 }
 
 surface171011
 {
-element0,base,fan_knife_1011.png,0,0
+element0,base,fan_knife.png,218,208,--clipping,433,0,491,76
 }
 
 surface172000
 {
-element0,base,fan_fountain_0.png,0,0
+element0,base,fan_fountain.png,222,194,--clipping,0,0,46,88
 }
 
 surface172002
 {
-element0,base,fan_fountain_2.png,0,0
+element0,base,fan_fountain.png,213,138,--clipping,46,0,92,88
 }
 
 surface172004
 {
-element0,base,fan_fountain_4.png,0,0
+element0,base,fan_fountain.png,197,297,--clipping,92,0,130,70
 }
 
 surface172005
 {
-element0,base,fan_fountain_5.png,0,0
+element0,base,fan_fountain.png,194,124,--clipping,130,0,176,85
 }
 
 surface172008
 {
-element0,base,fan_fountain_8.png,0,0
+element0,base,fan_fountain.png,156,134,--clipping,176,0,216,77
 }
 
 surface172027
 {
-element0,base,fan_fountain_27.png,0,0
+element0,base,fan_fountain.png,157,145,--clipping,216,0,263,63
 }
 
 surface172029
 {
-element0,base,fan_fountain_29.png,0,0
+element0,base,fan_fountain.png,218,176,--clipping,263,0,322,81
 }
 
 surface173010
 {
-element0,base,fan_fountain_1010.png,0,0
+element0,base,fan_fountain.png,222,196,--clipping,322,0,368,88
 }
 
 surface173011
 {
-element0,base,fan_fountain_1011.png,0,0
+element0,base,fan_fountain.png,222,201,--clipping,368,0,414,87
 }
 
 surface174000
 {
-element0,base,fan_plunger_0.png,0,0
+element0,base,fan_plunger.png,227,199,--clipping,0,0,44,81
 }
 
 surface174002
 {
-element0,base,fan_plunger_2.png,0,0
+element0,base,fan_plunger.png,218,142,--clipping,44,0,89,82
 }
 
 surface174004
 {
-element0,base,fan_plunger_4.png,0,0
+element0,base,fan_plunger.png,206,298,--clipping,89,0,122,63
 }
 
 surface174005
 {
-element0,base,fan_plunger_5.png,0,0
+element0,base,fan_plunger.png,199,128,--clipping,122,0,167,79
 }
 
 surface174008
 {
-element0,base,fan_plunger_8.png,0,0
+element0,base,fan_plunger.png,159,141,--clipping,167,0,201,70
 }
 
 surface174027
 {
-element0,base,fan_plunger_27.png,0,0
+element0,base,fan_plunger.png,153,146,--clipping,201,0,252,66
 }
 
 surface174029
 {
-element0,base,fan_plunger_29.png,0,0
+element0,base,fan_plunger.png,222,177,--clipping,252,0,311,77
 }
 
 surface175010
 {
-element0,base,fan_plunger_1010.png,0,0
+element0,base,fan_plunger.png,227,201,--clipping,311,0,355,81
 }
 
 surface175011
 {
-element0,base,fan_plunger_1011.png,0,0
+element0,base,fan_plunger.png,227,205,--clipping,355,0,399,82
 }
 
 surface176000
 {
-element0,base,fan_shamoji_0.png,0,0
+element0,base,fan_shamoji.png,227,199,--clipping,0,0,39,80
 }
 
 surface176002
 {
-element0,base,fan_shamoji_2.png,0,0
+element0,base,fan_shamoji.png,218,142,--clipping,39,0,79,81
 }
 
 surface176004
 {
-element0,base,fan_shamoji_4.png,0,0
+element0,base,fan_shamoji.png,205,299,--clipping,79,0,109,64
 }
 
 surface176005
 {
-element0,base,fan_shamoji_5.png,0,0
+element0,base,fan_shamoji.png,199,128,--clipping,109,0,149,78
 }
 
 surface176008
 {
-element0,base,fan_shamoji_8.png,0,0
+element0,base,fan_shamoji.png,162,138,--clipping,149,0,177,73
 }
 
 surface176027
 {
-element0,base,fan_shamoji_27.png,0,0
+element0,base,fan_shamoji.png,158,148,--clipping,177,0,222,62
 }
 
 surface176029
 {
-element0,base,fan_shamoji_29.png,0,0
+element0,base,fan_shamoji.png,223,180,--clipping,222,0,275,73
 }
 
 surface177010
 {
-element0,base,fan_shamoji_1010.png,0,0
+element0,base,fan_shamoji.png,227,201,--clipping,275,0,314,80
 }
 
 surface177011
 {
-element0,base,fan_shamoji_1011.png,0,0
+element0,base,fan_shamoji.png,227,205,--clipping,314,0,353,81
 }
 
 surface178000
 {
-element0,base,fan_roller_0.png,0,0
+element0,base,fan_roller.png,227,198,--clipping,0,0,50,82
 }
 
 surface178002
 {
-element0,base,fan_roller_2.png,0,0
+element0,base,fan_roller.png,218,142,--clipping,50,0,100,81
 }
 
 surface178004
 {
-element0,base,fan_roller_4.png,0,0
+element0,base,fan_roller.png,195,299,--clipping,100,0,148,61
 }
 
 surface178005
 {
-element0,base,fan_roller_5.png,0,0
+element0,base,fan_roller.png,199,127,--clipping,148,0,198,80
 }
 
 surface178008
 {
-element0,base,fan_roller_8.png,0,0
+element0,base,fan_roller.png,155,144,--clipping,198,0,243,67
 }
 
 surface178027
 {
-element0,base,fan_roller_27.png,0,0
+element0,base,fan_roller.png,150,145,--clipping,243,0,296,66
 }
 
 surface178029
 {
-element0,base,fan_roller_29.png,0,0
+element0,base,fan_roller.png,222,175,--clipping,296,0,358,79
 }
 
 surface179010
 {
-element0,base,fan_roller_1010.png,0,0
+element0,base,fan_roller.png,227,200,--clipping,358,0,408,82
 }
 
 surface179011
 {
-element0,base,fan_roller_1011.png,0,0
+element0,base,fan_roller.png,227,205,--clipping,408,0,458,81
 }
 
 surface180000
 {
-element0,base,fan_paddle_0.png,0,0
+element0,base,fan_paddle.png,226,201,--clipping,0,0,49,77
 }
 
 surface180002
 {
-element0,base,fan_paddle_2.png,0,0
+element0,base,fan_paddle.png,217,145,--clipping,49,0,98,77
 }
 
 surface180004
 {
-element0,base,fan_paddle_4.png,0,0
+element0,base,fan_paddle.png,203,301,--clipping,98,0,132,66
 }
 
 surface180005
 {
-element0,base,fan_paddle_5.png,0,0
+element0,base,fan_paddle.png,198,131,--clipping,132,0,181,74
 }
 
 surface180008
 {
-element0,base,fan_paddle_8.png,0,0
+element0,base,fan_paddle.png,159,136,--clipping,181,0,217,73
 }
 
 surface180027
 {
-element0,base,fan_paddle_27.png,0,0
+element0,base,fan_paddle.png,157,140,--clipping,217,0,264,70
 }
 
 surface180029
 {
-element0,base,fan_paddle_29.png,0,0
+element0,base,fan_paddle.png,222,181,--clipping,264,0,327,72
 }
 
 surface181010
 {
-element0,base,fan_paddle_1010.png,0,0
+element0,base,fan_paddle.png,226,203,--clipping,327,0,376,77
 }
 
 surface181011
 {
-element0,base,fan_paddle_1011.png,0,0
+element0,base,fan_paddle.png,226,208,--clipping,376,0,425,77
 }
 
 surface182000
 {
-element0,base,fan_maracas_0.png,0,0
+element0,base,fan_maracas.png,223,201,--clipping,0,0,55,75
 }
 
 surface182002
 {
-element0,base,fan_maracas_2.png,0,0
+element0,base,fan_maracas.png,215,145,--clipping,55,0,109,75
 }
 
 surface182004
 {
-element0,base,fan_maracas_4.png,0,0
+element0,base,fan_maracas.png,196,299,--clipping,109,0,155,59
 }
 
 surface182005
 {
-element0,base,fan_maracas_5.png,0,0
+element0,base,fan_maracas.png,196,130,--clipping,155,0,209,73
 }
 
 surface182008
 {
-element0,base,fan_maracas_8.png,0,0
+element0,base,fan_maracas.png,153,145,--clipping,209,0,257,63
 }
 
 surface182027
 {
-element0,base,fan_maracas_27.png,0,0
+element0,base,fan_maracas.png,159,150,--clipping,257,0,301,60
 }
 
 surface182029
 {
-element0,base,fan_maracas_29.png,0,0
+element0,base,fan_maracas.png,221,178,--clipping,301,0,365,73
 }
 
 surface183010
 {
-element0,base,fan_maracas_1010.png,0,0
+element0,base,fan_maracas.png,223,203,--clipping,365,0,420,75
 }
 
 surface183011
 {
-element0,base,fan_maracas_1011.png,0,0
+element0,base,fan_maracas.png,223,208,--clipping,420,0,475,75
 }
 
 surface184000
 {
-element0,base,fan_vane_0.png,0,0
+element0,base,fan_vane.png,220,197,--clipping,0,0,56,83
 }
 
 surface184002
 {
-element0,base,fan_vane_2.png,0,0
+element0,base,fan_vane.png,212,140,--clipping,56,0,111,83
 }
 
 surface184004
 {
-element0,base,fan_vane_4.png,0,0
+element0,base,fan_vane.png,196,299,--clipping,111,0,156,60
 }
 
 surface184005
 {
-element0,base,fan_vane_5.png,0,0
+element0,base,fan_vane.png,194,126,--clipping,156,0,209,81
 }
 
 surface184008
 {
-element0,base,fan_vane_8.png,0,0
+element0,base,fan_vane.png,152,140,--clipping,209,0,256,71
 }
 
 surface184027
 {
-element0,base,fan_vane_27.png,0,0
+element0,base,fan_vane.png,155,148,--clipping,256,0,304,63
 }
 
 surface184029
 {
-element0,base,fan_vane_29.png,0,0
+element0,base,fan_vane.png,223,176,--clipping,304,0,364,77
 }
 
 surface185010
 {
-element0,base,fan_vane_1010.png,0,0
+element0,base,fan_vane.png,220,198,--clipping,364,0,420,84
 }
 
 surface185011
 {
-element0,base,fan_vane_1011.png,0,0
+element0,base,fan_vane.png,220,203,--clipping,420,0,476,83
 }
 
 surface63010
 {
-element0,base,monocle_10.png,0,0
+element0,base,monocle.png,174,285,--clipping,0,0,32,75
 }
 
 surface63019
 {
-element0,base,monocle_19.png,0,0
+element0,base,monocle.png,175,268,--clipping,32,0,63,76
 }
 
 surface60010
@@ -9417,52 +9417,52 @@ element0,base,tray_surstromming_10.png,2,0,--clipping,0,14,148,364
 
 surface64100
 {
-element0,base,tray_tea_move.png,96,313,--clipping,0,0,16,22
+element0,base,tray_tea_move.png,96,319,--clipping,0,0,8,16
 }
 
 surface64101
 {
-element0,base,tray_tea_move.png,96,313,--clipping,16,0,32,22
+element0,base,tray_tea_move.png,96,318,--clipping,8,0,16,16
 }
 
 surface64102
 {
-element0,base,tray_tea_move.png,96,313,--clipping,32,0,48,22
+element0,base,tray_tea_move.png,96,316,--clipping,16,0,32,19
 }
 
 surface64103
 {
-element0,base,tray_tea_move.png,96,313,--clipping,48,0,64,22
+element0,base,tray_tea_move.png,96,314,--clipping,32,0,47,20
 }
 
 surface64104
 {
-element0,base,tray_tea_move.png,96,313,--clipping,64,0,80,22
+element0,base,tray_tea_move.png,97,313,--clipping,47,0,62,19
 }
 
 surface64105
 {
-element0,base,tray_tea_move.png,96,313,--clipping,80,0,96,22
+element0,base,tray_tea_move.png,104,314,--clipping,62,0,70,16
 }
 
 surface64106
 {
-element0,base,tray_tea_move.png,96,313,--clipping,96,0,112,22
+element0,base,tray_tea_move.png,105,313,--clipping,70,0,77,15
 }
 
 surface64150
 {
-element0,base,tray_cake_move.png,99,326,--clipping,0,0,10,10
+element0,base,tray_cake_move.png,101,328,--clipping,0,0,6,6
 }
 
 surface64151
 {
-element0,base,tray_cake_move.png,99,326,--clipping,10,0,20,10
+element0,base,tray_cake_move.png,99,326,--clipping,6,0,16,10
 }
 
 surface64152
 {
-element0,base,tray_cake_move.png,99,326,--clipping,20,0,30,10
+element0,base,tray_cake_move.png,101,328,--clipping,16,0,22,6
 }
 
 surface64200
@@ -9487,107 +9487,107 @@ element0,base,tray_lunch_move.png,106,307,--clipping,63,0,84,17
 
 surface64250
 {
-element0,base,tray_takoyaki_move.png,93,311,--clipping,0,0,24,22
+element0,base,tray_takoyaki_move.png,93,319,--clipping,0,0,8,14
 }
 
 surface64251
 {
-element0,base,tray_takoyaki_move.png,93,311,--clipping,24,0,48,22
+element0,base,tray_takoyaki_move.png,93,317,--clipping,8,0,15,15
 }
 
 surface64252
 {
-element0,base,tray_takoyaki_move.png,93,311,--clipping,48,0,72,22
+element0,base,tray_takoyaki_move.png,93,315,--clipping,15,0,39,17
 }
 
 surface64253
 {
-element0,base,tray_takoyaki_move.png,93,311,--clipping,72,0,96,22
+element0,base,tray_takoyaki_move.png,93,314,--clipping,39,0,62,17
 }
 
 surface64254
 {
-element0,base,tray_takoyaki_move.png,93,311,--clipping,96,0,120,22
+element0,base,tray_takoyaki_move.png,93,312,--clipping,62,0,85,17
 }
 
 surface64255
 {
-element0,base,tray_takoyaki_move.png,93,311,--clipping,120,0,144,22
+element0,base,tray_takoyaki_move.png,109,313,--clipping,85,0,93,15
 }
 
 surface64256
 {
-element0,base,tray_takoyaki_move.png,93,311,--clipping,144,0,168,22
+element0,base,tray_takoyaki_move.png,109,311,--clipping,93,0,101,15
 }
 
 surface64300
 {
-element0,base,tray_object_x_move.png,93,331,--clipping,0,0,43,26
+element0,base,tray_object_x_move.png,97,331,--clipping,0,0,30,26
 }
 
 surface64301
 {
-element0,base,tray_object_x_move.png,93,331,--clipping,43,0,86,26
+element0,base,tray_object_x_move.png,93,331,--clipping,30,0,60,26
 }
 
 surface64302
 {
-element0,base,tray_object_x_move.png,93,331,--clipping,86,0,129,26
+element0,base,tray_object_x_move.png,93,331,--clipping,60,0,94,26
 }
 
 surface64303
 {
-element0,base,tray_object_x_move.png,93,331,--clipping,129,0,172,26
+element0,base,tray_object_x_move.png,125,339,--clipping,94,0,105,10
 }
 
 surface64304
 {
-element0,base,tray_object_x_move.png,93,331,--clipping,172,0,215,26
+element0,base,tray_object_x_move.png,125,339,--clipping,105,0,116,10
 }
 
 surface64305
 {
-element0,base,tray_object_x_move.png,93,331,--clipping,215,0,258,26
+element0,base,tray_object_x_move.png,125,339,--clipping,116,0,127,10
 }
 
 surface64350
 {
-element0,base,tray_bonsai_move.png,88,335,--clipping,0,0,16,22
+element0,base,tray_bonsai_move.png,98,335,--clipping,0,0,6,5
 }
 
 surface64351
 {
-element0,base,tray_bonsai_move.png,88,335,--clipping,16,0,32,22
+element0,base,tray_bonsai_move.png,94,340,--clipping,6,0,10,6
 }
 
 surface64352
 {
-element0,base,tray_bonsai_move.png,88,335,--clipping,32,0,48,22
+element0,base,tray_bonsai_move.png,92,344,--clipping,10,0,16,5
 }
 
 surface64353
 {
-element0,base,tray_bonsai_move.png,88,335,--clipping,48,0,64,22
+element0,base,tray_bonsai_move.png,88,347,--clipping,16,0,22,4
 }
 
 surface64354
 {
-element0,base,tray_bonsai_move.png,88,335,--clipping,64,0,80,22
+element0,base,tray_bonsai_move.png,90,352,--clipping,22,0,28,5
 }
 
 surface64400
 {
-element0,base,tray_bomb_move.png,90,294,--clipping,0,0,27,28
+element0,base,tray_bomb_move.png,93,296,--clipping,0,0,24,24
 }
 
 surface64401
 {
-element0,base,tray_bomb_move.png,90,294,--clipping,27,0,54,28
+element0,base,tray_bomb_move.png,90,294,--clipping,24,0,51,27
 }
 
 surface64402
 {
-element0,base,tray_bomb_move.png,90,294,--clipping,54,0,81,28
+element0,base,tray_bomb_move.png,91,300,--clipping,51,0,74,22
 }
 
 surface64450
@@ -9597,17 +9597,17 @@ element0,base,tray_server_move.png,85,328,--clipping,0,0,16,28
 
 surface64451
 {
-element0,base,tray_server_move.png,85,328,--clipping,16,0,32,28
+element0,base,tray_server_move.png,85,339,--clipping,16,0,26,17
 }
 
 surface64452
 {
-element0,base,tray_server_move.png,85,328,--clipping,32,0,48,28
+element0,base,tray_server_move.png,90,328,--clipping,26,0,37,27
 }
 
 surface64453
 {
-element0,base,tray_server_move.png,85,328,--clipping,48,0,64,28
+element0,base,tray_server_move.png,90,329,--clipping,37,0,48,16
 }
 
 surface64550
@@ -9627,27 +9627,27 @@ element0,base,tray_pumpkin_move.png,96,337,--clipping,58,0,87,16
 
 surface64650
 {
-element0,base,tray_rocket_move.png,68,342,--clipping,0,0,85,14
+element0,base,tray_rocket_move.png,75,347,--clipping,0,0,71,9
 }
 
 surface64651
 {
-element0,base,tray_rocket_move.png,68,342,--clipping,85,0,170,14
+element0,base,tray_rocket_move.png,73,346,--clipping,71,0,146,9
 }
 
 surface64652
 {
-element0,base,tray_rocket_move.png,68,342,--clipping,170,0,255,14
+element0,base,tray_rocket_move.png,71,344,--clipping,146,0,225,10
 }
 
 surface64653
 {
-element0,base,tray_rocket_move.png,68,342,--clipping,255,0,340,14
+element0,base,tray_rocket_move.png,70,343,--clipping,225,0,306,11
 }
 
 surface64654
 {
-element0,base,tray_rocket_move.png,68,342,--clipping,340,0,425,14
+element0,base,tray_rocket_move.png,68,342,--clipping,306,0,391,11
 }
 
 surface64700
@@ -9662,32 +9662,32 @@ element0,base,tray_spamon_move.png,98,310,--clipping,24,0,48,14
 
 surface64750
 {
-element0,base,tray_runway_move.png,73,317,--clipping,0,0,70,43
+element0,base,tray_runway_move.png,98,317,--clipping,0,0,45,43
 }
 
 surface64751
 {
-element0,base,tray_runway_move.png,73,317,--clipping,70,0,140,43
+element0,base,tray_runway_move.png,85,354,--clipping,45,0,90,6
 }
 
 surface64752
 {
-element0,base,tray_runway_move.png,73,317,--clipping,140,0,210,43
+element0,base,tray_runway_move.png,73,354,--clipping,90,0,134,6
 }
 
 surface64800
 {
-element0,base,tray_carrier_move.png,66,338,--clipping,0,0,79,16
+element0,base,tray_carrier_move.png,73,338,--clipping,0,0,71,16
 }
 
 surface64801
 {
-element0,base,tray_carrier_move.png,66,338,--clipping,79,0,158,16
+element0,base,tray_carrier_move.png,69,338,--clipping,71,0,144,15
 }
 
 surface64802
 {
-element0,base,tray_carrier_move.png,66,338,--clipping,158,0,237,16
+element0,base,tray_carrier_move.png,66,338,--clipping,144,0,223,14
 }
 
 surface64850
@@ -9712,172 +9712,172 @@ element0,base,tray_tubes_move.png,81,335,--clipping,0,0,57,22
 
 surface64901
 {
-element0,base,tray_tubes_move.png,81,335,--clipping,57,0,114,22
+element0,base,tray_tubes_move.png,81,343,--clipping,57,0,114,11
 }
 
 surface64902
 {
-element0,base,tray_tubes_move.png,81,335,--clipping,114,0,171,22
+element0,base,tray_tubes_move.png,82,335,--clipping,114,0,170,20
 }
 
 surface64903
 {
-element0,base,tray_tubes_move.png,81,335,--clipping,171,0,228,22
+element0,base,tray_tubes_move.png,82,344,--clipping,170,0,226,12
 }
 
 surface64950
 {
-element0,base,tray_yakiimo_move.png,92,306,--clipping,0,0,21,18
+element0,base,tray_yakiimo_move.png,92,311,--clipping,0,0,8,13
 }
 
 surface64951
 {
-element0,base,tray_yakiimo_move.png,92,306,--clipping,21,0,42,18
+element0,base,tray_yakiimo_move.png,92,310,--clipping,8,0,16,13
 }
 
 surface64952
 {
-element0,base,tray_yakiimo_move.png,92,306,--clipping,42,0,63,18
+element0,base,tray_yakiimo_move.png,92,309,--clipping,16,0,37,15
 }
 
 surface64953
 {
-element0,base,tray_yakiimo_move.png,92,306,--clipping,63,0,84,18
+element0,base,tray_yakiimo_move.png,92,307,--clipping,37,0,58,15
 }
 
 surface64954
 {
-element0,base,tray_yakiimo_move.png,92,306,--clipping,84,0,105,18
+element0,base,tray_yakiimo_move.png,93,306,--clipping,58,0,78,15
 }
 
 surface64955
 {
-element0,base,tray_yakiimo_move.png,92,306,--clipping,105,0,126,18
+element0,base,tray_yakiimo_move.png,105,307,--clipping,78,0,86,13
 }
 
 surface64956
 {
-element0,base,tray_yakiimo_move.png,92,306,--clipping,126,0,147,18
+element0,base,tray_yakiimo_move.png,106,306,--clipping,86,0,93,12
 }
 
 surface65000
 {
-element0,base,tray_bonfire_move.png,93,317,--clipping,0,0,36,36
+element0,base,tray_bonfire_move.png,95,317,--clipping,0,0,34,35
 }
 
 surface65001
 {
-element0,base,tray_bonfire_move.png,93,317,--clipping,36,0,72,36
+element0,base,tray_bonfire_move.png,93,319,--clipping,34,0,68,34
 }
 
 surface65002
 {
-element0,base,tray_bonfire_move.png,93,317,--clipping,72,0,108,36
+element0,base,tray_bonfire_move.png,95,317,--clipping,68,0,101,35
 }
 
 surface65003
 {
-element0,base,tray_bonfire_move.png,93,317,--clipping,108,0,144,36
+element0,base,tray_bonfire_move.png,93,318,--clipping,101,0,135,35
 }
 
 surface65100
 {
-element0,base,tray_gold_move.png,89,323,--clipping,0,0,45,28
+element0,base,tray_gold_move.png,91,336,--clipping,0,0,7,7
 }
 
 surface65101
 {
-element0,base,tray_gold_move.png,89,323,--clipping,45,0,90,28
+element0,base,tray_gold_move.png,89,334,--clipping,7,0,49,14
 }
 
 surface65102
 {
-element0,base,tray_gold_move.png,89,323,--clipping,90,0,135,28
+element0,base,tray_gold_move.png,92,337,--clipping,49,0,91,14
 }
 
 surface65103
 {
-element0,base,tray_gold_move.png,89,323,--clipping,135,0,180,28
+element0,base,tray_gold_move.png,105,323,--clipping,91,0,117,25
 }
 
 surface65150
 {
-element0,base,tray_snowman_move.png,80,309,--clipping,0,0,59,50
+element0,base,tray_snowman_move.png,80,309,--clipping,0,0,56,32
 }
 
 surface65151
 {
-element0,base,tray_snowman_move.png,80,309,--clipping,59,0,118,50
+element0,base,tray_snowman_move.png,80,314,--clipping,56,0,113,31
 }
 
 surface65152
 {
-element0,base,tray_snowman_move.png,80,309,--clipping,118,0,177,50
+element0,base,tray_snowman_move.png,83,318,--clipping,113,0,169,32
 }
 
 surface65153
 {
-element0,base,tray_snowman_move.png,80,309,--clipping,177,0,236,50
+element0,base,tray_snowman_move.png,83,323,--clipping,169,0,225,32
 }
 
 surface65154
 {
-element0,base,tray_snowman_move.png,80,309,--clipping,236,0,295,50
+element0,base,tray_snowman_move.png,81,328,--clipping,225,0,281,31
 }
 
 surface65200
 {
-element0,base,tray_nest_move.png,90,328,--clipping,0,0,34,13
+element0,base,tray_nest_move.png,93,330,--clipping,0,0,10,11
 }
 
 surface65201
 {
-element0,base,tray_nest_move.png,90,328,--clipping,34,0,68,13
+element0,base,tray_nest_move.png,111,329,--clipping,10,0,20,11
 }
 
 surface65202
 {
-element0,base,tray_nest_move.png,90,328,--clipping,68,0,102,13
+element0,base,tray_nest_move.png,93,329,--clipping,20,0,48,12
 }
 
 surface65203
 {
-element0,base,tray_nest_move.png,90,328,--clipping,102,0,136,13
+element0,base,tray_nest_move.png,90,328,--clipping,48,0,82,8
 }
 
 surface65250
 {
-element0,base,tray_fuji_move.png,105,303,--clipping,0,0,9,15
+element0,base,tray_fuji_move.png,106,308,--clipping,0,0,8,10
 }
 
 surface65251
 {
-element0,base,tray_fuji_move.png,105,303,--clipping,9,0,18,15
+element0,base,tray_fuji_move.png,105,307,--clipping,8,0,16,10
 }
 
 surface65252
 {
-element0,base,tray_fuji_move.png,105,303,--clipping,18,0,27,15
+element0,base,tray_fuji_move.png,105,306,--clipping,16,0,24,10
 }
 
 surface65253
 {
-element0,base,tray_fuji_move.png,105,303,--clipping,27,0,36,15
+element0,base,tray_fuji_move.png,105,305,--clipping,24,0,32,10
 }
 
 surface65254
 {
-element0,base,tray_fuji_move.png,105,303,--clipping,36,0,45,15
+element0,base,tray_fuji_move.png,106,304,--clipping,32,0,40,11
 }
 
 surface65255
 {
-element0,base,tray_fuji_move.png,105,303,--clipping,45,0,54,15
+element0,base,tray_fuji_move.png,106,303,--clipping,40,0,48,10
 }
 
 surface65300
 {
-element0,base,tray_pyramid_move.png,100,351,--clipping,0,0,5,3
+element0,base,tray_pyramid_move.png,100,351,--clipping,0,0,5,2
 }
 
 surface65301
@@ -9892,7 +9892,7 @@ element0,base,tray_pyramid_move.png,100,351,--clipping,10,0,15,3
 
 surface65303
 {
-element0,base,tray_pyramid_move.png,100,351,--clipping,15,0,20,3
+element0,base,tray_pyramid_move.png,100,351,--clipping,15,0,20,2
 }
 
 surface65350
@@ -9902,205 +9902,205 @@ element0,base,tray_wheel_move.png,88,314,--clipping,0,0,45,43
 
 surface65351
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,45,0,90,43
+element0,base,tray_wheel_move.png,89,314,--clipping,45,0,88,43
 }
 
 surface65352
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,90,0,135,43
+element0,base,tray_wheel_move.png,89,314,--clipping,88,0,131,43
 }
 
 surface65353
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,135,0,180,43
+element0,base,tray_wheel_move.png,88,314,--clipping,131,0,176,43
 }
 
 surface65354
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,180,0,225,43
+element0,base,tray_wheel_move.png,89,314,--clipping,176,0,219,43
 }
 
 surface65355
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,225,0,270,43
+element0,base,tray_wheel_move.png,89,314,--clipping,219,0,262,43
 }
 
 surface65356
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,270,0,315,43
+element0,base,tray_wheel_move.png,88,314,--clipping,262,0,307,43
 }
 
 surface65357
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,315,0,360,43
+element0,base,tray_wheel_move.png,89,314,--clipping,307,0,350,43
 }
 
 surface65358
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,360,0,405,43
+element0,base,tray_wheel_move.png,89,314,--clipping,350,0,393,43
 }
 
 surface65359
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,405,0,450,43
+element0,base,tray_wheel_move.png,88,314,--clipping,393,0,438,43
 }
 
 surface65360
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,450,0,495,43
+element0,base,tray_wheel_move.png,89,314,--clipping,438,0,481,43
 }
 
 surface65361
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,495,0,540,43
+element0,base,tray_wheel_move.png,89,314,--clipping,481,0,524,43
 }
 
 surface65362
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,540,0,585,43
+element0,base,tray_wheel_move.png,88,314,--clipping,524,0,569,43
 }
 
 surface65363
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,585,0,630,43
+element0,base,tray_wheel_move.png,89,314,--clipping,569,0,612,43
 }
 
 surface65364
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,630,0,675,43
+element0,base,tray_wheel_move.png,89,314,--clipping,612,0,655,43
 }
 
 surface65365
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,675,0,720,43
+element0,base,tray_wheel_move.png,88,314,--clipping,655,0,700,43
 }
 
 surface65366
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,720,0,765,43
+element0,base,tray_wheel_move.png,89,314,--clipping,700,0,743,43
 }
 
 surface65367
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,765,0,810,43
+element0,base,tray_wheel_move.png,89,314,--clipping,743,0,786,43
 }
 
 surface65368
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,810,0,855,43
+element0,base,tray_wheel_move.png,88,314,--clipping,786,0,831,43
 }
 
 surface65369
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,855,0,900,43
+element0,base,tray_wheel_move.png,89,314,--clipping,831,0,874,43
 }
 
 surface65370
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,900,0,945,43
+element0,base,tray_wheel_move.png,89,314,--clipping,874,0,917,43
 }
 
 surface65371
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,945,0,990,43
+element0,base,tray_wheel_move.png,88,314,--clipping,917,0,962,43
 }
 
 surface65372
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,990,0,1035,43
+element0,base,tray_wheel_move.png,89,314,--clipping,962,0,1005,43
 }
 
 surface65373
 {
-element0,base,tray_wheel_move.png,88,314,--clipping,1035,0,1080,43
+element0,base,tray_wheel_move.png,89,314,--clipping,1005,0,1048,43
 }
 
 surface65400
 {
-element0,base,tray_electric_fan_move.png,94,314,--clipping,0,0,33,34
+element0,base,tray_electric_fan_move.png,95,315,--clipping,0,0,31,32
 }
 
 surface65401
 {
-element0,base,tray_electric_fan_move.png,94,314,--clipping,33,0,66,34
+element0,base,tray_electric_fan_move.png,94,314,--clipping,31,0,64,34
 }
 
 surface65402
 {
-element0,base,tray_electric_fan_move.png,94,314,--clipping,66,0,99,34
+element0,base,tray_electric_fan_move.png,94,315,--clipping,64,0,97,33
 }
 
 surface65450
 {
-element0,base,tray_pirate_move.png,102,317,--clipping,0,0,8,9
+element0,base,tray_pirate_move.png,104,320,--clipping,0,0,5,6
 }
 
 surface65451
 {
-element0,base,tray_pirate_move.png,102,317,--clipping,8,0,16,9
+element0,base,tray_pirate_move.png,102,317,--clipping,5,0,13,9
 }
 
 surface65500
 {
-element0,base,tray_crab_move.png,82,323,--clipping,0,0,57,21
+element0,base,tray_crab_move.png,98,335,--clipping,0,0,7,6
 }
 
 surface65501
 {
-element0,base,tray_crab_move.png,82,323,--clipping,57,0,114,21
+element0,base,tray_crab_move.png,98,335,--clipping,7,0,32,9
 }
 
 surface65502
 {
-element0,base,tray_crab_move.png,82,323,--clipping,114,0,171,21
+element0,base,tray_crab_move.png,116,339,--clipping,32,0,39,5
 }
 
 surface65503
 {
-element0,base,tray_crab_move.png,82,323,--clipping,171,0,228,21
+element0,base,tray_crab_move.png,82,323,--clipping,39,0,48,6
 }
 
 surface65504
 {
-element0,base,tray_crab_move.png,82,323,--clipping,228,0,285,21
+element0,base,tray_crab_move.png,130,323,--clipping,48,0,57,6
 }
 
 surface65550
 {
-element0,base,tray_surstromming_move.png,84,302,--clipping,0,0,52,39
+element0,base,tray_surstromming_move.png,84,312,--clipping,0,0,33,28
 }
 
 surface65551
 {
-element0,base,tray_surstromming_move.png,84,302,--clipping,52,0,104,39
+element0,base,tray_surstromming_move.png,84,310,--clipping,33,0,66,31
 }
 
 surface65552
 {
-element0,base,tray_surstromming_move.png,84,302,--clipping,104,0,156,39
+element0,base,tray_surstromming_move.png,84,308,--clipping,66,0,100,33
 }
 
 surface65553
 {
-element0,base,tray_surstromming_move.png,84,302,--clipping,156,0,208,39
+element0,base,tray_surstromming_move.png,84,307,--clipping,100,0,152,34
 }
 
 surface65554
 {
-element0,base,tray_surstromming_move.png,84,302,--clipping,208,0,260,39
+element0,base,tray_surstromming_move.png,84,305,--clipping,152,0,203,33
 }
 
 surface65555
 {
-element0,base,tray_surstromming_move.png,84,302,--clipping,260,0,312,39
+element0,base,tray_surstromming_move.png,100,303,--clipping,203,0,238,29
 }
 
 surface65556
 {
-element0,base,tray_surstromming_move.png,84,302,--clipping,312,0,364,39
+element0,base,tray_surstromming_move.png,101,302,--clipping,238,0,273,29
 }
 
 surface65557
 {
-element0,base,tray_surstromming_move.png,84,302,--clipping,364,0,416,39
+element0,base,tray_surstromming_move.png,128,319,--clipping,273,0,281,11
 }

@@ -17,5 +17,8 @@ __pycache__/
 # 着せ替えの確認用に描いた絵（surfaces.py --outfit、--no-tiara）
 /work/surfaces_svg/surfaces_*/
 
+# シェルの、まとめる前の画像（build_shell.py か pack.py --split で作る）
+/work/surfaces_svg/parts/
+
 # 画材（work/picture/）で描いた絵の、既定の置き場
 /work/picture/out/

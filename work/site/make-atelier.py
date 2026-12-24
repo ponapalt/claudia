@@ -11,11 +11,14 @@ python work/site/make-atelier.py
 """
 import os
 import re
+import sys
 
 from PIL import Image, ImageDraw
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 SHELL = os.path.join(ROOT, 'shell', 'master')
+sys.path.insert(0, os.path.join(ROOT, 'work', 'surfaces_svg'))
+import pack  # noqa: E402  種類ごとにまとめた画像から、1 枚ずつ取り出す
 OUT = os.path.join(ROOT, 'site', 'img')
 FACE = (290, 215, 420)  # 顔を切り出す左上と幅（SVG の座標）
 SHADOW = (107, 78, 61, 46)  # 影絵。薄墨を薄く
@@ -54,7 +57,7 @@ def steps():
 
 
 def part(name):
-    return Image.open(os.path.join(SHELL, name + '.png')).convert('RGBA').crop((0, 0, 333, 500))
+    return pack.load(name)
 
 
 def layers():

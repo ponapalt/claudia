@@ -1,20 +1,25 @@
-"""surfaces/ の絵から、シェル shell/master/ の画像と surfaces.txt を作る。
+"""surfaces/ の絵から、シェルの画像を 1 枚ずつと、surfaces.txt を、parts/ に作る。
 
-python build_shell.py          全部を作る（numpy、opencv-python、Pillow、playwright が要る）
-python build_shell.py --hits   当たり判定の塗り分け図（surfaces/hits.png）も作る
+python build_shell.py                  全部を作る（numpy、opencv-python、Pillow、playwright が要る）
+python build_shell.py --hits           当たり判定の塗り分け図（surfaces/hits.png）も作る
+python build_shell.py --only 名前...   その品の画像だけを描く（例: fan_sensu、dress、tray_crab、butler_haori）。--out で置き場を変えられる
+
+シェル shell/master/ には書かない。種類ごとに 1 枚にまとめてシェルにするのは、独立した工程の pack.py。
+--only は画像だけを直す。形が変わって当たり判定も変わるときや、品を足したときは、全部を作り直す。
 
 - 画像: クローディアは 1024x1536 を 333x500 に縮小する。アンソニーは高さ 300 に縮小し、333x500 の下端中央に置く。
   表情だけの差分は、土台の絵と違う画素を GROW だけ広げた範囲で切り出したパーツにする（重ねると、元の絵と 1 画素も違わない）
 - 着せ替え: 素体の上に、服と腕、服より手前の髪の先と腕、ティアラ、白薔薇、眼鏡、扇、扇を握る手の順に重ねる。
   握る手は衣装で違う（手袋か素手か、袖口）ので、衣装の addid（descript.txt）で一緒に出す。
   アンソニーは、素体の上に、執事服、お盆（トレイと上の物）の順に重ねる
-- お盆の動くコマ: お盆ごとに横一列の 1 枚（tray_<種類>_move.png）にまとめ、surfaces.txt の element の --clipping で切り出す
 - 当たり判定: 部品ごとに 1 色で塗った絵を SVG から描かせ、見えている形を多角形（collisionex の polygon）に起こす。
   手前の部品に隠れた所は、手前の判定になる。どの部品がどの判定かは TAGS と regions にある
 - surfaces.txt はこのスクリプトが書く。手で直さないこと（descript.txt と surfacetable.txt は手で書く）
 """
+import argparse
+import glob
 import os
-import sys
+import tempfile
 
 import cv2
 import numpy as np
@@ -34,11 +39,13 @@ import surfaces as s
 import anthony as a
 import butler  # noqa: F401  anthony の OUTFITS に服を足す
 import motion  # お盆の上の物の、動くコマ
+import pack
 import trays  # noqa: F401  anthony の TRAYS に、お盆の上の物を足す
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'surfaces')
-OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'shell', 'master'))
+OUT = pack.PARTS  # まとめる前の画像の置き場
+WHOLE = (0, 2, 4, 5, 8, 27, 29, 1010, 1011)  # 着せ替えの画像を作る、クローディアの姿
 W, H = 333, 500
 CLAUDIA = (H / 1536, 0, 0)  # 倍率、置く位置
 ANTHONY = (a.SHRINK, 66, 200)
@@ -93,8 +100,8 @@ def tidy(p):
     return p
 
 
-def save(p, name):
-    Image.fromarray(p, 'RGBA').save(os.path.join(OUT, name + '.png'), optimize=True)
+def save(p, name, out=None):
+    Image.fromarray(p, 'RGBA').save(os.path.join(out or OUT, name + '.png'))
 
 
 def over(base, part):
@@ -131,13 +138,16 @@ def crop(p):
     return p[:ys.max() + 1, :xs.max() + 1]
 
 
-def costume_pictures(ns, tmp):
+def costume_pictures(ns, tmp, only=None):
     """着せ替えの絵を描いて、(名前, 番号) → 配列にする。
 
     素体の上に、服と腕（cloth）、その手前に来る髪の先と腕（front。顔は含めない）、扇（fan）、扇を握る手（hand）を、そのまま重ねる。
     顔は素体のものを見せるので、服の、顔の肌（face）に隠れる所は抜いておく。輪郭線の所は抜かず、
     CHIN_LINE の姿では、服の上に線を描き足す。ティアラ、帽子、髪の白薔薇は、素体には描かない。"""
     jobs = [('surface', 'body', None), ('face', 'body', 'face'), ('outline', 'body', 'outline'), ('tiara_', 'body', 'ornament'), ('rose_', 'body', 'ornament'), *((f'{f}_', 'body', 'ornament') for f in HAT_FILE.values()), ('hat_wimple_back_', 'body', 'behind'), ('military_back_', 'military', 'back'), ('glasses_', 'body', 'glasses')] + [(name + part, name, look) for name in OUTFITS for part, look in (('_', 'cloth'), ('_front_', 'front'), ('_hand_', 'hand'))] + [(f'fan_{k}_', 'body', 'fan') for k in FANS]
+    keep = [j for j in jobs if pack.wanted(j[0].rstrip('_'), only)]
+    # 服を切り抜くのに、顔の形と輪郭線も要る
+    jobs = [j for j in jobs if j in keep or j[0] in ('face', 'outline') and any(k[2] == 'cloth' for k in keep)]
     hats = {f'{f}_': h for h, f in HAT_FILE.items()} | {'hat_wimple_back_': 'wimple'}
     files = {}
     for n in ns:
@@ -181,11 +191,13 @@ def face_pictures(ns, tmp):
     return {n: tidy(place(Image.open(f[:-3] + 'png').convert('RGBA'), CLAUDIA)) for n, f in files.items()}
 
 
-def butler_pictures(tmp):
+def butler_pictures(tmp, only=None):
     """アンソニーの着せ替えの絵を描いて、(名前, 番号) → 配列にする。"""
     files = {}
     for n in (10, 19):
         for name, look in [('surface', dict(layer='body')), ('monocle_', dict(layer='glass'))] + ([(f'butler_{o}_', dict(outfit=o, layer='wear')) for o in BUTLER] + [(f'tray_{t}_', dict(item=t, layer='tray')) for t in TRAYS] if n == 10 else []):
+            if not pack.wanted(name.rstrip('_'), only):
+                continue
             c.start()
             a.draw(n, **look)
             files[name, n] = os.path.join(tmp, f'{name}{n}.svg')
@@ -195,10 +207,12 @@ def butler_pictures(tmp):
     return {k: tidy(place(Image.open(f[:-3] + 'png').convert('RGBA'), ANTHONY)) for k, f in files.items()}
 
 
-def motion_pictures(tmp):
+def motion_pictures(tmp, only=None):
     """お盆の上の物の動くコマを描いて、(お盆, コマ) → 配列にする。コマの None は、動く所を抜いた本体。"""
     files = {}
     for item, m in motion.MOTIONS.items():
+        if not pack.wanted(f'tray_{item}', only):
+            continue
         for k in (*([None] if 'base' in m else []), *range(len(m['frames']))):
             c.start()
             motion.draw(item, k)
@@ -207,14 +221,6 @@ def motion_pictures(tmp):
                 fp.write(pen.svg())
     c.render(files.values())
     return {k: tidy(place(Image.open(f[:-3] + 'png').convert('RGBA'), ANTHONY)) for k, f in files.items()}
-
-
-def strip(frames):
-    """コマ（RGBA の配列の列）を、描いてある範囲の合わさった四角で切って横に並べる。返すのは、並べた絵と、四角の (左, 上, 幅, 高さ)。"""
-    drawn = [np.argwhere(p[..., 3]) for p in frames]
-    y0, x0 = np.min([d.min(0) for d in drawn], 0)
-    y1, x1 = np.max([d.max(0) for d in drawn], 0) + 1
-    return np.concatenate([p[y0:y1, x0:x1] for p in frames], 1), tuple(int(v) for v in (x0, y0, x1 - x0, y1 - y0))
 
 
 # ---------------------------------------------------------------- 当たり判定
@@ -403,33 +409,58 @@ LAYERS = {
 }
 
 
+def draw_parts(tmp, only=None, out=None):
+    """素体と着せ替えの画像を、1 枚ずつ out に書く。only は pack.wanted の名前。書いた名前の列を返す。"""
+    done = []
+
+    def put(p, name):
+        save(p, name, out)
+        done.append(name)
+    for (name, n), p in costume_pictures(WHOLE, tmp, only).items():
+        put(p if name == 'surface' else crop(p), f'{name}{n}')
+    served = butler_pictures(tmp, only)
+    moves = motion_pictures(tmp, only)
+    for item, m in motion.MOTIONS.items():
+        if (item, 0) not in moves:
+            continue
+        if 'base' in m:
+            served[f'tray_{item}_', 10] = moves[item, None]
+        for k in range(len(m['frames'])):
+            p = moves[item, k]
+            if m.get('how') == 'whole':
+                p = tidy(motion.changed(p, served[f'tray_{item}_', 10]))
+            put(crop(p), f'tray_{item}_move{k}')
+    for (name, n), p in served.items():
+        put(p if name == 'surface' else crop(p), f'{name}{n}')
+    return done
+
+
 def main():
+    ap = argparse.ArgumentParser(description='シェルの画像を 1 枚ずつ描く')
+    ap.add_argument('--hits', action='store_true', help='当たり判定の塗り分け図も作る')
+    ap.add_argument('--only', nargs='+', metavar='名前', help='その品の画像だけを描く')
+    ap.add_argument('--out', help='--only の置き場（既定は parts/）')
+    o = ap.parse_args()
+    if o.only:
+        out = os.path.abspath(o.out or OUT)
+        if out == OUT and not os.path.exists(os.path.join(OUT, 'surfaces.txt')):
+            pack.split()  # ほかの画像は、今のシェルから戻しておく
+        os.makedirs(out, exist_ok=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            done = draw_parts(tmp, o.only, out)
+        if not done:
+            raise SystemExit('その名前の品は無い: ' + ' '.join(o.only))
+        print(*done, f'{len(done)} 枚を {out} に描いた', sep='\n')
+        return
+    if o.out:
+        ap.error('--out は --only と一緒に使う')
     os.makedirs(OUT, exist_ok=True)
-    whole = (0, 2, 4, 5, 8, 27, 29, 1010, 1011)
+    for f in glob.glob(os.path.join(OUT, '*')):  # なくした品の画像を残さない。印も消すと、pack.py は今のシェルに関係なくまとめる
+        os.remove(f)
     im = {n: load(n) for n in s.ANTHONY}
-    import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         im |= face_pictures(s.FACES, tmp)
-        for (name, n), p in costume_pictures(whole, tmp).items():
-            save(p if name == 'surface' else crop(p), f'{name}{n}')
-        served = butler_pictures(tmp)
-        moves = motion_pictures(tmp)
-        boxes = {}  # お盆 → コマの四角
-        for item, m in motion.MOTIONS.items():
-            if 'base' in m:
-                served[f'tray_{item}_', 10] = moves[item, None]
-            frames = [moves[item, k] for k in range(len(m['frames']))]
-            if m.get('how') == 'whole':
-                frames = [tidy(motion.changed(p, served[f'tray_{item}_', 10])) for p in frames]
-            sheet, boxes[item] = strip(frames)
-            save(sheet, f'tray_{item}_move')
-        size = {}  # 執事服とお盆の画像の (幅, 高さ)
-        for (name, n), p in served.items():
-            q = p if name == 'surface' else crop(p)
-            save(q, f'{name}{n}')
-            if n == 10:
-                assert not p[:-a.LIFT[1]].any(), f'{name}{n} が、19 番で切り落とす上端に掛かっている'
-                size[name[:-1]] = q.shape[1::-1]
+        draw_parts(tmp)
     parts = {'claudia_eyes_1': (0, 1), 'claudia_eyes_3': (0, 3), 'claudia_eyes_7': (0, 7), 'claudia_eyes_25': (0, 25), 'claudia_eyes_26': (0, 26),
              'surface1000': (0, 1000), 'surface1001': (0, 1001), 'surface1700': (7, 1700), 'surface1701': (7, 1701),
              'surface1900': (9, 1900), 'surface1901': (9, 1901), 'surface1910': (7, 9), 'anthony_eyes11': (10, 11), 'anthony_eyes12': (10, 12)}
@@ -493,31 +524,27 @@ def main():
     for n in (1010, 1011):  # お辞儀のコマ。コマの側に書いた着せ替えも SSP が重ねる
         blocks.append(f'surface{n}\n{{\n' + '\n\n'.join('\n'.join(k) for k in [[f'element0,base,surface{n}.png,0,0']] + dress(n)) + '\n}\n')
     for name, k in (*((o + f, k + x) for o, (_, k) in OUTFITS.items() for f, x in (('', 0), ('_front', FRONT), ('_hand', HAND[1]))), ('tiara', TIARA[1]), ('rose', ROSE[1]), *((HAT_FILE[h], k) for h, (_, k) in HATS.items()), *((f, k) for _, k, f in BACKS.values()), ('glasses', GLASSES[1]), *((f'fan_{o}', k) for o, (_, k) in FANS.items())):
-        for n in whole:
+        for n in WHOLE:
             blocks.append(f'surface{k + n}\n{{\nelement0,base,{name}_{n}.png,0,0\n}}\n')
     for n in (10, 19):
         blocks.append(f'surface{MONOCLE[1] + n}\n{{\nelement0,base,monocle_{n}.png,0,0\n}}\n')
-    # 19 番の服とお盆は、10 番の画像を a.LIFT だけずらす。座標を負にすると、SSP がシェルの全部のサーフェスの上に余白を足すので、上端の透明な所を切り落として y=0 に置く
+    # 19 番の服とお盆は、10 番の画像を a.LIFT だけずらす。負の座標は、pack.py が切り抜きに直す
     dx, dy = a.LIFT
     for name, k in (*((f'butler_{o}', k) for o, (_, k) in BUTLER.items()), *((f'tray_{o}', k) for o, (_, k) in TRAYS.items())):
         blocks.append(f'surface{k + 10}\n{{\nelement0,base,{name}_10.png,0,0\n}}\n')
-        w, h = size[name]
-        els = [f'element0,base,{name}_10.png,{dx},0,--clipping,0,{-dy},{w},{h}']
-        item = name[5:]
-        if 'base' in motion.MOTIONS.get(item, ()):  # 動く所を抜いてある本体には、止まったコマを添える
-            x, y, w, h = boxes[item]
-            els.append(f'element1,overlay,tray_{item}_move.png,{x + dx},{y + dy},--clipping,0,0,{w},{h}')
+        els = [f'element0,base,{name}_10.png,{dx},{dy}']
+        if 'base' in motion.MOTIONS.get(name[5:], ()):  # 動く所を抜いてある本体には、止まったコマを添える
+            els.append(f'element1,overlay,{name}_move0.png,{dx},{dy}')
         blocks.append(f'surface{k + 19}\n{{\n' + '\n'.join(els) + '\n}\n')
     for item, m in motion.MOTIONS.items():
-        x, y, w, h = boxes[item]
         for k in range(len(m['frames'])):
-            blocks.append(f'surface{FRAME(item, k)}\n{{\nelement0,base,tray_{item}_move.png,{x},{y},--clipping,{w * k},0,{w * (k + 1)},{h}\n}}\n')
-    head = ('charset,UTF-8\n\n// work/surfaces_svg/build_shell.py が書き出すファイル。手で直さないこと\n'
+            blocks.append(f'surface{FRAME(item, k)}\n{{\nelement0,base,tray_{item}_move{k}.png,0,0\n}}\n')
+    head = ('charset,UTF-8\n\n// work/surfaces_svg/ の build_shell.py が書き、pack.py がまとめたファイル。手で直さないこと\n'
             '// 当たり判定は、立ち絵の部品の見えている形を多角形にしたもの\n\ndescript\n{\nversion,1\n}\n\n')
     with open(os.path.join(OUT, 'surfaces.txt'), 'w', encoding='utf-8', newline='\n') as fp:
         fp.write(head + '\n'.join(blocks))
 
-    if '--hits' in sys.argv:
+    if o.hits:
         hue = dict(Fan='#1DB954', Rose='#FF7A00', Tray='#1DB954', Face='#FF4FA3', Head='#8A5BFF', Hair='#2F7BFF', Bust='#00C2D1', Foot='#E53935', Body='#7CB342', Skirt='#FFB300')
         from PIL import ImageDraw
         # 衣装は洋扇と、扇はドレスと組み合わせる。執事服は紅茶と、お盆は燕尾服と
@@ -529,7 +556,7 @@ def main():
             return wear, held, (f'surface{n}', f'{wear}_{n}', f'{wear}_front_{n}', f'tiara_{n}', f'rose_{n}', f'fan_{held}_{n}', f'{wear}_hand_{n}')
         shown = [k for k in hits if k[0] not in ('western', 'tea', 'rose')]
         cols = len(OUTFITS) + len(FANS) - 1  # 姿ごとに 1 段
-        o = Image.new('RGBA', (W * 2 * cols, H * 2 * -(-len(shown) // cols)), '#dde4ea')
+        art = Image.new('RGBA', (W * 2 * cols, H * 2 * -(-len(shown) // cols)), '#dde4ea')
         for i, (name, n) in enumerate(shown):
             at = (i % cols * W * 2, i // cols * H * 2)
             wear, held, files = stack(name, n)
@@ -537,7 +564,7 @@ def main():
             for part_ in files:
                 big.alpha_composite(Image.open(os.path.join(OUT, part_ + '.png')).convert('RGBA'))
             big = big.resize((W * 2, H * 2), Image.LANCZOS)
-            o.alpha_composite(big, at)
+            art.alpha_composite(big, at)
             lay = Image.new('RGBA', big.size)
             d = ImageDraw.Draw(lay)
             for line in (hits[held, n] + hits.get(('rose', n), []) + hits[wear, n])[::-1]:
@@ -545,8 +572,8 @@ def main():
                 pts = [(2 * int(x), 2 * int(y)) for x, y in zip(v[::2], v[1::2])]
                 d.polygon(pts, fill=hue[part_] + '80')
                 d.line(pts + pts[:1], fill=hue[part_], width=1)
-            o.alpha_composite(lay, at)
-        o.convert('RGB').save(os.path.join(SRC, 'hits.png'))
+            art.alpha_composite(lay, at)
+        art.convert('RGB').save(os.path.join(SRC, 'hits.png'))
 
 
 if __name__ == '__main__':
