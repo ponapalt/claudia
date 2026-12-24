@@ -1,3 +1,0 @@
-charset,UTF-8
-file,delete.txtf16db9cccb7073fdbd8190b969d62a68size=28date=2026-09-26T08:38:52charset=UTF-8
-file,descript.txtc68dc68f1a2486e427400e06a09ae1e0size=4482date=2026-11-02T00:12:17
