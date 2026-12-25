@@ -6,6 +6,7 @@ python build_html.py [出力先フォルダ]
 
 article.md の書き方(Markdown に足したもの):
 - `## N. 題` が章。`## 題`(番号なし)は番号を付けない章(クレジットなど)。
+- `## ？？？` は、クレジットのあとのおまけ。目次には載せず、クレジットの前の章と同じ見た目にする。
 - `@顔の名前: 台詞` の行が吹き出し(img/face_顔の名前.png)。続けて書いた行は一続きの掛け合いになる。
 - 引用(`> `)は、ぽなの言葉の札になる。
 - 単独の段落の画像は <figure> になり、alt が説明になる。題（"…"）を付けると、題が説明、alt が絵の中身になる。
@@ -82,9 +83,9 @@ for i, (head, text) in enumerate(sections):
     sid = "s%d" % (i + 1)
     m = re.match(r"(\d+)\.\s*(.+)", head)
     num, name = (int(m.group(1)), m.group(2)) if m else (0, head)
-    credit = name.startswith("クレジット")
-    mark = ROMAN[num] if num else ("Fin" if not credit else "")
-    if not credit:
+    credit, extra = name.startswith("クレジット"), name == "？？？"
+    mark = ROMAN[num] if num else ("" if credit else "P.S." if extra else "Fin")
+    if not credit and not extra:
         toc.append('<li><a href="#%s"><span class="n latin">%s</span>%s</a></li>' % (sid, mark, html.escape(name)))
     label = '<p class="num latin">%s</p>' % mark if mark else ""
     cls = "chapter credit" if credit else "chapter"
