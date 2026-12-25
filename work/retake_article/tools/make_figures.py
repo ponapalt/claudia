@@ -226,12 +226,12 @@ def faces():
         d.ellipse((2, 2, 141, 141), outline=inner, width=4)
         out.save(os.path.join(OUT, f'face_{name}.png'), optimize=True)
     for name, n in dict(normal='00', shy='01', surprised='02', trouble='03', down='04', laugh='05', close='06', angry='07', cold='08', smile='25', smug='26', think='27').items():
-        ring(Image.open(os.path.join(SURF, f'surface{n}.png')).convert('RGBA'), (265, 130, 725, 590), 'claudia_' + name, '#B98D4A', '#8C3B1F', '#FAF5EA')
+        ring(Image.open(os.path.join(SURF, f'surface{n}.png')).convert('RGBA'), (316, 222, 670, 576), 'claudia_' + name, '#B98D4A', '#8C3B1F', '#FAF5EA')
     for name, n in dict(normal='10', wide='11', half='12').items():
         im = Image.open(os.path.join(SURF, f'surface{n}.png')).convert('RGBA')
         x0, y0, x1, _ = im.getbbox()
         w = x1 - x0
-        ring(im, (int(x0 + w * .1), y0 - 20, int(x1 - w * .1), int(y0 - 20 + w * .8)), 'anthony_' + name, '#A9B1C4', '#262A3B', '#EEF2FA')
+        ring(im, (int(x0 + w * .19), int(y0 + w * .09), int(x1 - w * .19), int(y0 + w * .71)), 'anthony_' + name, '#A9B1C4', '#262A3B', '#EEF2FA')
 
 
 def main():

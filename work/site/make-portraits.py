@@ -18,8 +18,9 @@ sys.path.insert(0, os.path.join(ROOT, 'work', 'surfaces_svg'))
 import build_shell as b  # noqa: E402
 
 OUT = os.path.join(ROOT, 'site', 'img')
-# 顔を切り抜く左上と幅（シェルの座標）、書き出す大きさ
-FACE, BUTLER = (111, 76, 100, 140), (116, 233, 102, 120)
+# 顔を切り抜く左上と幅（シェルの座標）、書き出す大きさ。小さく出しても表情が読めるように寄る。
+# アンソニーは、これより寄ると頭の丸みが切れる
+FACE, BUTLER = (123, 96, 77, 140), (126, 246, 82, 120)
 
 
 def save(im, name):
