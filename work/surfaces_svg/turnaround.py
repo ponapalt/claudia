@@ -478,11 +478,10 @@ def side_face():
     with shape(white, '#FFFEFD'):
         iris = [(403 + 9.5 * math.cos(t), 385 + 24 * math.sin(t)) for t in (i * math.pi / 6 for i in range(12))]
         with shape(iris, grad([(0, '#33205C'), (.5, '#5F409B'), (1, '#9A74D2')]), '#2B174C', 2.8):
-            # 明るい帯の高さと弧は、正面の目（claudia.py の IRIS_BANDS）に合わせる
-            for y, color in ((388, '#A985E0'), (398.5, '#DDB8F6')):
-                arc = [(401 + 13 * math.sin(t * math.pi / 24), y - 9 * (1 - math.cos(t * math.pi / 24))) for t in range(-12, 13)]
-                fill(poly(arc + [(420, 414), (386, 414)]), color)
-            fill(sp([(390, 355), (392, 376), (403, 372), (416, 376), (416, 355)]), '#22123F', .5)
+            # 明るい帯の高さと弧は、正面の目（claudia.py の IRIS_BANDS と IRIS_SHADE）に合わせる
+            for y, color in ((380, '#A985E0'), (392, '#DDB8F6')):
+                fill(poly(c.hill(401, y, 13, 27) + [(420, 414), (386, 414)]), color)
+            fill(poly(c.hill(401, 370.5, 13, 15) + [(420, 350), (386, 350)]), '#22123F', .5)
             emit('<ellipse cx="401" cy="386" rx="3" ry="10.5" fill="#26134A"/>')
         fill(sp([(390, 376), (404, 373), (418, 375), (428, 384), (430, 360), (390, 360)]), '#8F7FA8', .36)
         emit('<ellipse cx="401" cy="375" rx="3.6" ry="7" fill="#fff"/><rect x="406.5" y="393" width="8" height="5.9" rx="2.2" fill="#fff"/>')

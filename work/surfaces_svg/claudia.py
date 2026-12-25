@@ -709,8 +709,9 @@ LID_DROP = {'sad': 6.5}
 IRIS = [(0, -27), (11, -23), (17, -11), (18, 0), (15, 11), (8.5, 19.5), (0, 20.5), (-8.5, 19.5), (-15, 11), (-18, 0), (-17, -11), (-11, -23)]
 IRIS_ROUND = IRIS[:5] + [(9, 18.6), (0, 21.5), (-9, 18.6)] + IRIS[8:]
 
-# 瞳の下半分の明るい帯。((境目のいちばん低い所の高さ, 横の半径, 縦の半径), 色)。境目は下へふくらむ楕円の弧で、頂点の横の位置は瞳孔に合わせる
-IRIS_BANDS = [((2.5, 22.5, 9), '#A985E0'), ((12, 22.5, 9), '#DDB8F6')]
+# 瞳の下半分の明るい帯。((境目のいちばん高い所の高さ, 横の半径, 縦の半径), 色)。境目は上へふくらむ山型の楕円の弧で、頂点の横の位置は瞳孔に合わせる
+IRIS_BANDS = [((-4.5, 22.5, 25), '#A985E0'), ((6.5, 22.5, 25), '#DDB8F6')]
+IRIS_SHADE = (-14.5, 22.5, 14)  # 瞳のいちばん上の暗い影の、下の縁。書き方は IRIS_BANDS の境目と同じ
 
 # 瞳孔の位置（負の側が目頭）。(画面右の目, 画面左の目)。左は内へ寄せ、右は左上の照りと重ならない所に置く
 PUPIL_X = (-.5, -4)
@@ -726,6 +727,11 @@ def pupil(cx, cy):
         end = max(0, abs(y) - (h - w))  # トラック形の、端の半円に入った深さ
         side.append(((w * math.sqrt(max(0, 1 - (y / h) ** 2)) + math.sqrt(max(0, w * w - end * end))) / 2, y))
     return [(cx + x, cy + y) for x, y in side] + [(cx - x, cy + y) for x, y in side[-2:0:-1]]
+
+
+def hill(cx, y, rx, ry):
+    """上へふくらむ楕円の弧の点。(cx, y) が頂点。"""
+    return [(cx + rx * math.sin(t * math.pi / 24), y + ry * (1 - math.cos(t * math.pi / 24))) for t in range(-12, 13)]
 
 
 FLOOR_LINE, FLOOR_END = 1.8, 12  # 下まぶたの線の太さと、目尻の側の端
@@ -863,10 +869,9 @@ def eye(cx, cy, m, lid=None, gaze=(0, 0)):
         if looking:
             emit(f'<g transform="translate({s * gaze[0]} {gaze[1]})">')
         with shape(iris, grad([(0, '#33205C'), (.5, '#5F409B'), (1, '#9A74D2')])):
-            for (y, rx, ry), color in IRIS_BANDS:
-                arc = [(PUPIL_X[m] + rx * math.sin(t * math.pi / 24), y - ry * (1 - math.cos(t * math.pi / 24))) for t in range(-12, 13)]
-                fill(poly(arc + [(30, 30), (-30, 30)]), color)
-            fill(sp([(-22, -30), (-20, -9), (-8, -13), (6, -13.5), (20, -9), (22, -30)]), '#22123F', .5)
+            for edge, color in IRIS_BANDS:
+                fill(poly(hill(PUPIL_X[m], *edge) + [(30, 30), (-30, 30)]), color)
+            fill(poly(hill(PUPIL_X[m], *IRIS_SHADE) + [(30, -30), (-30, -30)]), '#22123F', .5)
             fill(poly(pupil(PUPIL_X[m], -.7)), '#26134A')
         # 縁は底の中ほどから一周する。底は細く抜くが、離れて見えるときは抜かない
         ring = sample(iris[6:] + iris[:6], closed=True)

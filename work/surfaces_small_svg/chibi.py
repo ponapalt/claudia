@@ -489,8 +489,9 @@ def eye(m, lid, gaze):
     with shape(c.move_lid(WHITE[:5] + [(30, 4), (26.5, 12)] + low + [(-20.5, 14), (-24, -2)] if lifted else WHITE, lid), '#FFFEFD'):
         emit(f'<g transform="translate({s_ * gaze[0]} {gaze[1]})">')
         with shape(IRIS, grad([(0, '#33205C'), (.42, '#5F409B'), (1, '#9A74D2')]), '#2B174C', 4):
-            pen.fill(sp([(-23, 3), (-11, 6), (0, 7), (11, 6), (23, 3), (20, 28), (-20, 28)]), '#AF86EA')
-            pen.fill(sp([(-17, 13), (0, 14.5), (17, 13), (14, 28), (-14, 28)]), '#E6C0FC')
+            # 明るい帯の境目は、Premiere と同じく上へふくらむ山型
+            for y, color in ((1, '#AF86EA'), (11, '#E6C0FC')):
+                pen.fill(c.poly(c.hill(0, y, 26, 25) + [(30, 32), (-30, 32)]), color)
             pen.fill(oval(0, 0, 6.6, 10), '#26134A')
         emit('</g>')
         pen.fill(sp(c.move_lid([(-40, -2)] + [(x, y + hood(x)) for x, y in ((-22, -9), (-7, -12.5), (6, -14.5), (19, -13.5), (27, -9))] + [(33, 4), (40, -40), (-34, -40)], lid)), '#8F7FA8', .36)
