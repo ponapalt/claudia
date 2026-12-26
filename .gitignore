@@ -22,3 +22,7 @@ __pycache__/
 
 # 画材（work/picture/）で描いた絵の、既定の置き場
 /work/picture/out/
+
+# 等身を上げた立ち絵（work/tall/）の、地の色を敷いた見本と SVG（道具で作り直せる）
+/work/tall/*-preview.png
+/work/tall/*.svg
