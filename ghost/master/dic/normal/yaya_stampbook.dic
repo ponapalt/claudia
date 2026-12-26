@@ -1,0 +1,211 @@
+//******************************************************************************
+// 悪役令嬢クローディア
+// スタンプ帳（SSP のプラグイン。https://github.com/YAYA-shiori/stampcollection ）
+//
+// プラグインが動いているときだけの遊び。入っていなければ、何も起きない（メニューにも出ない）。
+//   1. 一日のうちに一度、頼まれもしないのに封蝋（スタンプ）を押す
+//   2. スタンプ帳は、新しく押したものが先頭に来る。ほかのゴーストに先頭を取られると、
+//      クローディアは印を押し直して、先頭を取り返す（一日に一度まで。メニューからは何度でも）
+//   3. メニュー「スタンプ帳」で、帳面の中身にちなんだ話をする
+//
+// 仕組み
+//   プラグインは、起動したときと、どこかのゴーストがスタンプを押したときに、OnStampInfo を送ってくる。
+//     Reference0 スタンプの数 / 1 送信元のスタンプがあるか / 2 プラグインのパス
+//     Reference3 「ゴースト名 1 ファイル名 1 題 1 コメント 1 日時」をバイト値 2 でつないだもの（新しい順）/ 4 動いていれば 1
+//   同じ内容を押しても順番は変わらないので、押し直すときはコメントに回数を入れて、必ず違う内容にする。
+//   引数の区切りになるので、題とコメントに半角のカンマを書かない。
+//
+// 一時変数（OnStampInfo が作る）
+//   stampon   1 なら、プラグインが動いている
+//   stampbook スタンプの配列（上の Reference3 を分けたもの）
+//   stampmine その中の、自分のスタンプの位置。0 なら先頭、-1 なら押していない
+// 保存する変数
+//   stampday  最後に自分から話した日（一日に一度まで）
+//   stampwin  先頭を取り返した回数
+//
+// 封蝋の画像は ghost/master/stamp/ 。work/stamp/make_stamp.py で作る
+//******************************************************************************
+
+#define	STAMPBOOK_ID	'379E0DA0-131C-11DD-E1AC-90009E101CFE'
+#define	STAMPBOOK_SELF	'悪役令嬢クローディア'
+
+//------------------------------------------------------------------------------
+//プラグインからの知らせ。起動の途中や、ほかの話の最中にも来るので、覚えるだけで何も話さない
+//------------------------------------------------------------------------------
+OnStampInfo : void
+{
+	SHIORI3FW.RegisterTempVar('stampon', 'stampbook', 'stampmine')
+	stampon   = 0
+	stampbook = IARRAY
+	stampmine = -1
+
+	if TOSTR(reference[4]) == '1' {
+		stampon = 1
+		if TOINT(reference[0]) > 0 {
+			stampbook = SPLIT(TOSTR(reference[3]), CHR(2))
+			foreach stampbook ; _i, _stamp {
+				if STRSTR(_stamp, STAMPBOOK_SELF + CHR(1), 0) == 0 {
+					stampmine = _i
+					break
+				}
+			}
+		}
+	}
+}
+
+//------------------------------------------------------------------------------
+//毎分の番（OnMinuteChange から。Claude Code の用事が無いとき）。話すことが無ければ空
+//------------------------------------------------------------------------------
+StampBook.Minute
+{
+	_talk  = ''
+	_today = "%(year)/%(month)/%(day)"
+
+	//---- 起動してすぐは話さない。初回起動で名前を尋ねている間も待つ
+	if stampon == 1 && stampmine != 0 && stampday != _today && ghostupmin >= 3 && STRLEN(username) != 0 {
+		stampday = _today
+		if stampmine < 0 {
+			_talk = StampBook.First
+		}
+		else {
+			_talk = StampBook.Retake
+		}
+	}
+	_talk
+}
+
+//------------------------------------------------------------------------------
+//押す
+//------------------------------------------------------------------------------
+
+//---- 封蝋の色。季節で替わり、先頭を 5 度取り返したら、それからは金
+StampBook.Seal
+{
+	_seal = 'winter'
+
+	if TOINT(stampwin) >= 5 {
+		_seal = 'gold'
+	}
+	elseif month >= 3 && month <= 5 {
+		_seal = 'spring'
+	}
+	elseif month >= 6 && month <= 8 {
+		_seal = 'summer'
+	}
+	elseif month >= 9 && month <= 11 {
+		_seal = 'autumn'
+	}
+	_seal
+}
+
+//---- 押すスクリプト。_argv[0] はコメント
+//  1.4.1 までのプラグインは、押す前の内容を知らせてくるので、押したあとにもう一度尋ねる
+StampBook.Press
+{
+	_seal  = StampBook.Seal
+	_title = 'クロード公爵家の封蝋'
+
+	if _seal == 'gold' {
+		_title = 'クロード公爵家の金の封蝋'
+	}
+	'\![raiseplugin,' + STAMPBOOK_ID + ',OnStampAdd,ghost\master\stamp\' + _seal + '.png,' + _title + ',' + _argv[0] + ']' + /
+	'\![raiseplugin,' + STAMPBOOK_ID + ',OnStampInfoCall]'
+}
+
+//---- はじめて押す
+StampBook.First
+{
+	_press = StampBook.Press('頼まれもしないのに、クローディアが押した封蝋。<br>「先頭の頁は、わたくしの席ですわ」')
+
+	"\u\s[10]\0\s[2]あら、%(username)。\w9\nスタンプ帳をお持ちですのね。\w8\1各地のゴーストの皆様から、\w9\n印を集める帳面でございます。\w8\0\s[26]\n\nでしたら、わたくしの印が無くては\w9\n始まりませんわね。%(_press)\w8\1\n\nお嬢様、まだ何も頼まれておりません。\w8\0\s[25]\n\nもう押しましたわ。\e"
+	"\u\s[10]\0\s[7]‥\w5‥\w5%(username)。\w9\nこのスタンプ帳、大事なものが\w9\n抜けていましてよ。\w8\1と、申しますと。\w8\0\s[26]\n\nクロード公爵家の封蝋ですわ。%(_press)\w9\n特別に、押して差し上げましたの。\w8\1\n\n事後報告でございますね。\e"
+}
+
+//---- 先頭を取られたので、押し直して取り返す
+StampBook.Retake
+{
+	stampwin = TOINT(stampwin) + 1
+	_who     = StampBook.Field(stampbook[0], 0, 20)
+	_press   = StampBook.Press("先頭の席を取り返した印。これで%(stampwin)度目。<br>「わたくしの前に座るとは、よい度胸ですわ」")
+
+	if stampwin == 5 {
+		//---- ここから金の封蝋
+		"\u\s[10]\0\s[7]また、スタンプ帳の先頭が\w9\nわたくしではありませんわ。\w8\1今度は「%(_who)」様でございます。\w8\0\s[26]\n\nアンソニー、金の蝋を。\w8\1\s[11]\n\n‥\w5‥\w5式典用でございますが。\w8\0\s[5]\n\n五度目の奪還ですのよ、式典ですわ！%(_press)\e"
+	}
+	elseif 'あと5分ちゃん' _in_ _who {
+		//---- 正体に気づいているかどうかは、はっきりさせない（yaya_change.dic の裏設定）
+		"\u\s[10]\0\s[2]先頭に、寝ぼけた時計の印が。\w8\1あと5分ちゃん様でございます。\w8\0\s[27]\n\nこの菫色のインク、どこかのお手紙で\w9\n見たような‥\w5‥\w5\w8\1\n\nお嬢様、インクの詮索は野暮かと。\w8\0\s[26]\n\nそうですわね。\w9\n先頭だけ、返していただきますわ。%(_press)\e"
+	}
+	else {
+		"\u\s[10]\0\s[7]アンソニー。\w9\nスタンプ帳の先頭が、\w9\nわたくしではありませんわ。\w8\1「%(_who)」様が\w9\n新しくお押しになりました。\w8\0\s[26]\n\n新しいものほど前、でしたわね。%(_press)\w9\n‥\w5‥\w5はい、わたくしが先頭。\w8\1\n\nこれで%(stampwin)度目でございます。\e"
+		"\u\s[10]\0\s[8]「%(_who)」さん、ですって。\w9\nよい印ですこと。\w8\1お嬢様、お手元に封蝋が。\w8\0\s[26]\n\nええ。\w9\nよい印ですから、二番目がお似合いですわ。%(_press)\w8\1\s[12]\n\n‥\w5‥\w5\w8\0\s[9]\n\nな、並べ方の話ですわよ！\e"
+	}
+}
+
+//------------------------------------------------------------------------------
+//帳面の中身。ほかのゴーストが書いた文字列なので、タグにならないようにして、長さを切る
+//_argv[0] スタンプ 1 つぶん / _argv[1] 何番目の項目か / _argv[2] 半角で数えた長さ
+//------------------------------------------------------------------------------
+StampBook.Field
+{
+	_f = SPLIT(TOSTR(_argv[0]), CHR(1))
+	SHIORI3FW.EscapeAllTags(SHIORI3FW.MakeShortText(TOSTR(_f[_argv[1]]), _argv[2]))
+}
+
+//------------------------------------------------------------------------------
+//メニュー「スタンプ帳」
+//------------------------------------------------------------------------------
+Menu_STAMPBOOK
+{
+	_talk = ''
+
+	if stampon != 1 {
+		_talk = '\0\s[3]スタンプ帳が見当たりませんわ。\e'
+	}
+	elseif stampmine < 0 {
+		_talk = StampBook.First
+	}
+	elseif stampmine > 0 {
+		_talk = StampBook.Retake
+	}
+	else {
+		//---- 先頭にいるときだけ、落ち着いて帳面を眺める
+		_talk = StampBook.Browse + '\0\n\n[half]\_q' + MENU.Grid('帳面を開いて|Menu_STAMPOPEN', '戻る|OpenMenu') + '\_q\e'
+	}
+	_talk
+}
+
+//---- 帳面そのものを開く（プラグインの一覧が出る）
+Menu_STAMPOPEN
+{
+	'\![raiseplugin,' + STAMPBOOK_ID + ',OnMenuExec]\e'
+}
+
+//---- 帳面を眺めての一言。ほかのゴーストのスタンプから 1 つ選ぶ。\e は付けない（選択肢が続く）
+StampBook.Browse
+{
+	_n = ARRAYSIZE(stampbook)
+
+	if _n <= 1 {
+		'\u\s[10]\0\s[26]わたくしの印だけが、燦然と。\w8\1ほかの頁は、真っ白でございますね。'
+	}
+	else {
+		_stamp = stampbook[1 + RAND(_n - 1)]
+		_who   = StampBook.Field(_stamp, 0, 24)
+		_title = StampBook.Field(_stamp, 2, 24)
+		_date  = SPLIT(StampBook.Field(_stamp, 4, 32), '.')
+		_years = year - TOINT(_date[0])
+
+		if 'Emily' _in_ _who {
+			"\u\s[10]\0\s[1]エミリ先輩の「%(_title)」、\w9\nいつ見ても可愛らしいですわ。\w8\1お嬢様の封蝋は、いかめしゅうございます。"
+		}
+		elseif TOINT(_date[0]) > 0 && _years >= 3 {
+			"\u\s[10]\0\s[25]「%(_who)」さんの\w9\n「%(_title)」。\w9\nもう%(_years)年も前の印ですのね。\w8\1大切にとってあったのでございます。"
+			"\u\s[10]\0\s[6]「%(_title)」‥\w5‥\w5\w9\n%(_date[0])年の印ですわ。\w8\1「%(_who)」様は、\w9\nお元気でしょうか。"
+		}
+		else {
+			"\u\s[10]\0\s[0]全部で%(_n)個。\w9\n「%(_who)」さんの\w9\n「%(_title)」も、悪くありませんわ。\w8\1先頭は譲られないのでございますね。"
+			"\u\s[10]\0\s[26]%(_n)個のうち、いちばん前が\w9\nわたくしの封蝋ですわ。\w8\1二番目以降にも、\w9\n「%(_who)」様などがいらっしゃいます。"
+		}
+	}
+}

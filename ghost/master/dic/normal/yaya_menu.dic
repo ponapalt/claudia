@@ -218,6 +218,10 @@ OPENMENU.Body
 	_items ,= 'お茶とタイマー|Menu_TIMER'
 	_items ,= '設定|Menu_CONFIG'
 	_items ,= 'なんでもない|Menu_CANCEL'
+	//---- スタンプ帳のプラグインが動いているときだけ。いちばん後ろなので、ほかの項目は動かない（yaya_stampbook.dic）
+	if stampon == 1 {
+		_items ,= 'スタンプ帳|Menu_STAMPBOOK'
+	}
 
 	//---- 挨拶のあと、選択肢から情報バーまでは \_q で一度に出す
 	'\n\n[half]\_q' + MENU.Grid(_items) + '\n' + MENU.InfoBar(MENU.MainInfo(_list)) + '\_q'

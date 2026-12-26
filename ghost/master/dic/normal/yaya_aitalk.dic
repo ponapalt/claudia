@@ -390,8 +390,13 @@ OnMinuteChange
 	}
 	else{
 		//---- Claude Code が長く考え込んでいたら一度だけ声をかけ、
-		//---- 続けて長く作業していたら休憩を勧める（yaya_claudecode.dic）
-		CC.Minute
+		//---- 続けて長く作業していたら休憩を勧める（yaya_claudecode.dic）。
+		//---- 何も無ければ、スタンプ帳の先頭を取り返しにいく（yaya_stampbook.dic）
+		_minute = CC.Minute
+		if STRLEN(_minute) == 0 && TOINT(reference[3]) == 1 && !TM.Focusing {
+			_minute = StampBook.Minute
+		}
+		_minute
 	}
 }
 
