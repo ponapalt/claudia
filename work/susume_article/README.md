@@ -21,7 +21,8 @@ Claude Code の Output style で、口調を悪役令嬢にする方法の記事
 ## note に貼るとき
 
 - 題（先頭の `#` の行）は note の題の欄に入れる。図の行（`![...](img/...)`）は消して、その位置に画像を入れる。
-- 貼ったあと、Windows のパスの `\` が消えていないか、`CLAUDE.md` などが勝手にリンクになっていないかを見る。第二版では両方起きた。
+- 地の文のバックスラッシュは、バッククォートで囲んでも貼ると消える。コードブロックに入れるか、言葉で書く（`tools/check.py` が見つける）。
+- 貼ったあと、Windows のパスが崩れていないか、`CLAUDE.md` などが勝手にリンクになっていないかを見る。第二版では両方起きた。
 
 ## 内容の方針
 
@@ -33,4 +34,4 @@ Claude Code の Output style で、口調を悪役令嬢にする方法の記事
 
 - [Output styles](https://code.claude.com/docs/en/output-styles)、[設定の一覧](https://code.claude.com/docs/en/settings-reference)、[環境変数](https://code.claude.com/docs/en/env-vars)（`CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT`: `keep-coding-instructions` が働くモデル）
 - [変更履歴](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)（記事の中のバージョン番号）
-- 実際に試したこと: ないスタイルの名前を指定してもエラーは出ない（`claude -p`）。記事ごとの丸投げは、模擬ページで Opus、Sonnet、Haiku とも定義書と設定を正しく写した。Haiku は確認を待たずに書き込んだ。そのあと強めた「そこで止まって」の文面は、まだ試していない。
+- 実際に試したこと: ないスタイルの名前を指定してもエラーは出ない（`claude -p`）。記事ごとの丸投げは、模擬ページで Opus、Sonnet、Haiku とも定義書と設定を正しく写した。Haiku は確認を待たずに書き込んだ。そのあと強めた「そこで止まって」の文面は、公開した記事で試し、Opus も Sonnet も書き込む前に止まって確認を求めた（Haiku では試していない）。

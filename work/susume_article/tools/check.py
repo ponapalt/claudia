@@ -4,7 +4,7 @@
 - 定義書のコードブロックが Ojousama.md と一字一句同じか
 - 設定の例が JSON として読めるか、小言（tips）が Claude Code の上限に収まるか
 - 地の文に、バッククォートで囲んでいない「～.md」がないか（note が外部サイトへのリンクにする）
-- 地の文に、バックスラッシュ入りのパスがないか（note に貼ると消えることがある）
+- 地の文に、バックスラッシュがないか（note に貼ると、バッククォートで囲んでいても消える）
 - 図のファイルが揃っているか
 """
 import json
@@ -41,8 +41,8 @@ for k in ('language', 'outputStyle', 'spinnerVerbs', 'spinnerTipsOverride', 'att
         bad.append(f'設定の例に {k} がない')
 for m in re.findall(r'\S*\.md\b', re.sub(r'`[^`\n]*`', '', prose)):
     bad.append(f'バッククォートで囲んでいない .md: {m}')
-for m in re.findall(r'[A-Z]:\\\S*', prose):
-    bad.append(f'地の文の Windows のパス: {m}')
+for m in re.findall(r'.{0,12}\\.{0,12}', prose):
+    bad.append(f'地の文のバックスラッシュ: {m}')
 for f in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', prose):
     if not (ROOT / f).is_file():
         bad.append(f'図がない: {f}')
