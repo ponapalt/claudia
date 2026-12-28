@@ -78,11 +78,15 @@ def main():
         x, y = (i % 5 + .5) * 380, i // 5 * 230
         layers += [{'size': 95, **layer, 'x': x, 'y': y + 95}, {'text': label, 'x': x, 'y': y + 205, 'size': 19, 'font': 'gothic', 'color': '#3A2419'}]
     write('check-wordart', {'size': [1900, -(-len(art) // 5) * 230], 'background': '#d8d4dc', 'layers': layers})
+    # ロゴ。立ち絵と一緒に描いて、id が重なっていないかも見る
+    write('check-logo', {'layers': [{'scene': 'night'}, lady(height=600, x=230, y=370), servant(height=380, x=470, y=480)]
+                         + [{'logo': k, 'height': 330, 'x': 860, 'y': 210 + 300 * i} for i, k in enumerate(dp.LOGOS)]
+                         + [{'logo': 'claudia', 'height': 150, 'x': 740 + 270 * i, 'y': 540, **k} for i, k in enumerate(({'sticker': 6}, {'rotate': -8, 'hue': 180}))]})
     shutil.copyfile(os.path.join(HERE, 'example.json'), os.path.join(OUT, 'check-example.json'))
     write('check-effect', {'layers': [{'scene': 'garden'}, lady(height=600)], 'effects': [{k: v} for k, (v, _) in df.EFFECTS.items()]})
     write('check-move', {'frames': 6, 'layers': [{'scene': 'snow'}, servant(rotate=[0, 360])]})
-    scenes = ['check-claudia', 'check-face', 'check-expression', 'check-anthony', 'check-fan', 'check-tray', 'check-wordart', 'check-example', 'check-effect', 'check-move']
-    jobs = [['draw-free.py', n] for n in scenes] + [['draw-picture.py', '--name', 'check-quick', '--scene', 'study', '--tray', 'bonsai', '--text', '点検']]
+    scenes = ['check-claudia', 'check-face', 'check-expression', 'check-anthony', 'check-fan', 'check-tray', 'check-wordart', 'check-logo', 'check-example', 'check-effect', 'check-move']
+    jobs = [['draw-free.py', n] for n in scenes] + [['draw-picture.py', '--name', 'check-quick', '--scene', 'study', '--tray', 'bonsai', '--logo', '--text', '点検']]
     with ThreadPoolExecutor(3) as pool:
         for name, code, said in pool.map(run, jobs):
             if code:

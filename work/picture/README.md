@@ -45,6 +45,7 @@ Python に numpy、opencv-python、Pillow、fonttools と、Chrome か Edge が�
   - `shape`（形）: flat（既定）、arch、valley、chevron、wave、flag、slant、bulge、pinch、grow、shrink、crawl、loom。曲がりの強さは `bend`（既定 0.5。-1〜1。負で逆向き）。
   - `size`（既定 120）、`font`（`--list` の「wordart の font」から）、`spacing`、`depth`（立体の厚み 0〜1。0 で平ら）、`angle`（立体の伸びる向き。度。既定 60 で右下）、`color`（塗りを替える。色か、色の列でグラデーション）、`outline`（いちばん外の縁の色）。
   - 動く絵では `bend`、`depth`、`angle`、`size` も動かせる: `{"wordart": "大安売り", "style": "sale", "shape": "wave", "bend": [-1, 1, -1]}`。crawl は 3 行以上で映える。neon は暗い背景に置く。
+- `"logo": "claudia"`: ロゴ「悪役令嬢クローディア」（`work/logo/logo.svg`）。`height`（既定 300。横は高さの約 1.76 倍）。台座と縁が付いているので、どの背景にも置ける。早描きでは `--logo`。
 - `"bubble": "..."`: 吹き出し。`shape`（round、oval、shout、think、box）、`to`（しっぽの先）、`w`、`h`、`size`、`color`、`fill`、`font`、`vertical`。
 - `"svg": "<path .../>"`: 自分で描いた SVG の中身（`<svg>` の外枠は書かない。座標は絵の左上が 0,0）。図形、文字、グラデーション、模様、フィルターが使える。背景も小道具も、ここで何でも描ける。スクリプトと外のファイルは使えない。
 - `"picture": "1223-ribbon"`: 置き場にある自分の絵。絵の中の絵に。
@@ -86,17 +87,19 @@ Read では GIF の 1 コマ目しか見えないので、一緒にできる 置
 3. 新しいカテゴリ（眼鏡や片眼鏡のような、表に無い種類）を足したときは、`draw-free.py` の `KINDS` と、`claudia()` か `anthony()` に項目を足し、早描きにも選択肢を足す。この README の「層の種類」と、`check.py` の一覧にも書く。
 4. 目、眉、口の形を足したときは、`draw-free.py` の `EYES`、`BROWS`、`MOUTHS` に足す。
 5. ワードアートの飾り方と形は、`wordart.py` の `STYLES` と `SHAPES` に足す。一覧と点検には自動で入るので、足したら、この README の「層の種類」に名前を書く。
-6. `python work/picture/check.py` を実行する（1 分ほど）。名前の漏れと余りを挙げ、全部の名前を 1 度ずつ描く。`NG` が出なくなったら、`out/check-*.png` を開いて、新しい品が欠けずに描けているかを目で見る。
+6. ロゴを足すときは、`draw-picture.py` の `LOGOS`（名前と説明）と `LOGO_FILES`（SVG の場所）に足す。
+7. `python work/picture/check.py` を実行する（1 分ほど）。名前の漏れと余りを挙げ、全部の名前を 1 度ずつ描く。`NG` が出なくなったら、`out/check-*.png` を開いて、新しい品が欠けずに描けているかを目で見る。
 
 お盆の物と扇は、`prop` で単体でも描かれる。切り出す枠は `draw-free.py` の `prop()` にあり、枠を多少はみ出しても切れない。
 品を消したり名前を変えたりすると、その名前を使った場面の JSON は描けなくなる。シェルの ID と同じく、使った名前はなるべく変えない。
 
 ## 関数や引数を変えたとき
 
-画材は `work/surfaces_svg/` の次のものを直接使う。名前や引数を変えたら、画材も直して `check.py` を通す。
+画材は `work/surfaces_svg/` などの次のものを直接使う。名前や引数を変えたら、画材も直して `check.py` を通す。
 
 - `pen.py` の `out`、`defs`、`emit`
 - `claudia.py` の `start`、`draw`、`FANS` と、簡略な顔で差し替える `eye`、`upper_lash`、`mouth`、`ink`
+- `work/logo/logo.svg`（描いてあるものを読むだけ。`make_logo.py` で描き直せば、次の絵から新しくなる）
 - `surfaces.py` の `SURFACES`、`anthony.py` の `draw`（`layer='tray'` を含む）、`icon.py` の `claudia`
 
 この道具はリポジトリの外からも呼ばれる。`draw-free.py`、`draw-picture.py` の場所と引数、`PICTURE_DIR`、場面の JSON の書き方は、前の書き方が動くように保つ。

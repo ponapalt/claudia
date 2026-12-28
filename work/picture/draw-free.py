@@ -63,7 +63,7 @@ KINDS = {
     'prop': {'height'}, 'text': {'size', 'color', 'font', 'vertical', 'outline', 'spacing', 'align'},
     'bubble': {'w', 'h', 'to', 'shape', 'size', 'color', 'fill', 'font', 'vertical'},
     'wordart': {'style', 'shape', 'size', 'font', 'bend', 'spacing', 'depth', 'angle', 'color', 'outline'},
-    'svg': set(), 'picture': {'height'}, 'scene': set(),
+    'svg': set(), 'logo': {'height'}, 'picture': {'height'}, 'scene': set(),
 }
 
 
@@ -208,6 +208,14 @@ def picture(name, where):
     return symbols[name][:2]
 
 
+def logo(name, where):
+    pick(name, dp.LOGOS, where + ' の logo')
+    if ('logo', name) not in symbols:
+        (x, y, w, h), body = dp.logo(name)
+        symbols['logo', name] = (f'logo-{name}', w / h, f'<symbol id="logo-{name}" viewBox="{x} {y} {w} {h}" overflow="visible">{body}</symbol>')
+    return symbols['logo', name][:2]
+
+
 def lettering(l, get, where, size=None):
     lines = str(l['text'] if 'text' in l else l['bubble']).split('\n')
     size = size or get('size', 40, 1, 1500)
@@ -301,7 +309,7 @@ def layer(l, i, t, W, H, extra, count):
     if l.get('figure') in ('claudia', 'anthony'):
         kind = l['figure']
     if not kind:
-        die(f'{where} に figure / prop / text / wordart / bubble / svg / picture / scene のどれかが要る')
+        die(f'{where} に figure / prop / text / wordart / logo / bubble / svg / picture / scene のどれかが要る')
     unknown = set(l) - KINDS[kind] - PLACE - {'figure', kind}
     if unknown:
         die(f'{where}（{kind}）に知らない項目: {"、".join(sorted(unknown))}')
@@ -309,9 +317,9 @@ def layer(l, i, t, W, H, extra, count):
     def get(k, default, lo=-1e5, hi=1e5):
         return at(l.get(k, default), t, f'{where} の {k}', lo, hi)
 
-    if kind in ('claudia', 'anthony', 'prop', 'picture'):
-        sid, ratio = {'claudia': claudia, 'anthony': anthony}[kind](l, where) if kind in ('claudia', 'anthony') else (prop if kind == 'prop' else picture)(l[kind], where)
-        h = get('height', {'claudia': 660, 'anthony': 400, 'prop': 220, 'picture': 300}[kind], 1, 20000)
+    if kind in ('claudia', 'anthony', 'prop', 'logo', 'picture'):
+        sid, ratio = {'claudia': claudia, 'anthony': anthony}[kind](l, where) if kind in ('claudia', 'anthony') else {'prop': prop, 'logo': logo, 'picture': picture}[kind](l[kind], where)
+        h = get('height', {'claudia': 660, 'anthony': 400, 'prop': 220, 'logo': 300, 'picture': 300}[kind], 1, 20000)
         body = f'<use href="#{sid}" x="{-h * ratio / 2:.2f}" y="{-h / 2:.2f}" width="{h * ratio:.2f}" height="{h:.2f}"/>'
         x, y = get('x', W / 2), get('y', H / 2)
     elif kind == 'text':

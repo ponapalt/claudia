@@ -9,6 +9,7 @@ python work/picture/draw-picture.py --name 1223-bonsai --scene study --face 26 -
   --face     クローディアの表情の番号（GHOST.md の表。0〜9、25〜27）
   --outfit --hat --fan --glasses --no-tiara --no-rose          クローディアの装い
   --butler --tray --monocle --butler-face 10/11/12                アンソニーの装い
+  --logo     絵の右にロゴ「悪役令嬢クローディア」（work/logo/）を入れる。--text と一緒なら、言葉はロゴの下
   --text     絵の右に入れる言葉（省ける）。/ で改行、3 行まで、1 行は全角 12 字まで
   --list     選べる名前の一覧だけを出す
 
@@ -52,6 +53,8 @@ TRAYS = {'tea': '紅茶とクッキー（いつもの）', 'cake': 'ショート
          'pins': 'ボウリングのピン', 'gold': '金の延べ棒', 'snowman': '雪だるま', 'nest': '鳥の巣', 'fuji': '富士山', 'pyramid': 'ピラミッド', 'wheel': '観覧車', 'electric_fan': '扇風機', 'pirate': '樽の海賊', 'crab': '見覚えのあるカニ', 'surstromming': 'シュールストレミング（蓋の開いた缶）', 'residence': '建設中の別邸（クローディアの顔をした建物と、頭から生えたタワークレーン）'}
 SCENES = {'day': '昼の茶会（羊皮紙の地）', 'night': '夜会（黒葡萄色の地）', 'snow': '雪の降る窓辺', 'garden': '白薔薇の庭', 'study': '本棚のある書斎',
           'stars': '星空のバルコニー'}
+LOGOS = {'claudia': '「悪役令嬢クローディア」のロゴ（work/logo/logo.svg）'}
+LOGO_FILES = {'claudia': os.path.join(REPO, 'work', 'logo', 'logo.svg')}
 DARK = {'night', 'snow', 'study', 'stars'}
 
 BROWSERS = [os.path.join(os.environ.get(v, ''), p) for v in ('ProgramFiles', 'ProgramFiles(x86)', 'LOCALAPPDATA')
@@ -59,6 +62,7 @@ BROWSERS = [os.path.join(os.environ.get(v, ''), p) for v in ('ProgramFiles', 'Pr
 
 
 def listing():
+    print('--logo（自由帳では "logo": 名前）\n' + '\n'.join(f'  {k}: {v}' for k, v in LOGOS.items()))
     for title, d in (('--scene', SCENES), ('--face', FACES), ('--outfit', OUTFITS), ('--hat', HATS), ('--fan', FANS), ('--butler', BUTLERS), ('--tray', TRAYS)):
         print(title + '\n' + '\n'.join(f'  {k}: {v}' for k, v in d.items()))
 
@@ -121,10 +125,19 @@ GRADIENTS = ('<linearGradient id="vellum" x1="0" y1="0" x2="0" y2="1"><stop offs
              '<linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161B30"/><stop offset="1" stop-color="#4A4668"/></linearGradient>')
 
 
-def words(lines, dark):
+def logo(name):
+    """ロゴの (viewBox, 中身)。立ち絵と同じ道具（pen.py）で描いてあって id が重なるので、頭に名前を付ける。"""
+    with open(LOGO_FILES[name], encoding='utf-8') as fp:
+        head, body = re.fullmatch(r'(<svg [^>]*>)(.*)</svg>\s*', fp.read(), re.S).groups()
+    body = re.sub(r'<title>.*?</title>', '', body, flags=re.S)
+    body = re.sub(r'(\bid="|url\(#|href="#)', rf'\g<1>logo-{name}-', body)
+    return [float(v) for v in re.search(r'viewBox="([^"]+)"', head).group(1).split()], body
+
+
+def words(lines, dark, y=338):
     ink, line = ('#F3E6D0', '#C9A15E') if dark else ('#3A2419', '#B98D4A')
     x, step = 985, 50
-    y = 338 - step * (len(lines) - 1) / 2
+    y -= step * (len(lines) - 1) / 2
     card = rect(800, y - 78, 370, step * (len(lines) - 1) + 150, '#1F1218' if dark else '#FAF5EA', 'rx="10" opacity=".82"')
     s = card + f'<path d="M860 {y - 46:.0f}H1110" stroke="{line}"/><path d="M{x - 8} {y - 46:.0f}l8 -5l8 5l-8 5Z" fill="{line}"/>'
     for i, t in enumerate(lines):
@@ -150,6 +163,7 @@ def main():
     p.add_argument('--tray', choices=TRAYS, default='tea')
     p.add_argument('--monocle', action='store_true')
     p.add_argument('--butler-face', type=int, choices=[10, 11, 12], default=10)
+    p.add_argument('--logo', action='store_true')
     p.add_argument('--text', default='')
     p.add_argument('--list', action='store_true')
     o = p.parse_args()
@@ -172,7 +186,8 @@ def main():
     # 1 枚の SVG に二人を描く。id が重ならないように、c.start() は 1 回だけ
     c.start()
     both = o.who == 'both'
-    mid = 450 if lines else W / 2
+    side = bool(lines or o.logo)  # 右に言葉かロゴを置く
+    mid = 450 if side else W / 2
 
     def place(cx, height, view, draw):
         x, y, w, h = view
@@ -189,19 +204,24 @@ def main():
 
     full = o.crop == 'full'
     if o.who != 'anthony':
-        place(225 if both and lines and not full else mid - (165 if both else 0), 660 if full else 675, (0, 0, 1024, 1536) if full else (0, 60, 1024, 900), lady)
+        place(225 if both and side and not full else mid - (165 if both else 0), 660 if full else 675, (0, 0, 1024, 1536) if full else (0, 60, 1024, 900), lady)
     if o.who != 'claudia':
         if both:
-            place(598 if lines and not full else mid + (165 if full else 225), 400 if full else 520, (0, 0, 1024, 1536) if full else (0, 130, 1024, 1070), servant)
+            place(598 if side and not full else mid + (165 if full else 225), 400 if full else 520, (0, 0, 1024, 1536) if full else (0, 130, 1024, 1070), servant)
         else:
             place(mid, 640, (0, 0, 1024, 1536) if full else (0, 130, 1024, 1070), servant)
     figures = '\n'.join(pen.out)
+    if o.logo:
+        (x, y, w, h), body = logo('claudia')
+        wide = 380
+        high = wide * h / w
+        figures += f'<svg x="{980 - wide / 2:.0f}" y="{(215 if lines else 330) - high / 2:.0f}" width="{wide}" height="{high:.0f}" viewBox="{x} {y} {w} {h}">{body}</svg>'
 
     rnd = random.Random(o.name)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><defs>{GRADIENTS}{"".join(pen.defs)}</defs>'
            + scene(o.scene, rnd, mid)
            + ''.join(rect(m, m, W - 2 * m, H - 2 * m, 'none', f'stroke="{"#C9A15E" if o.scene in DARK else "#B98D4A"}"') for m in (12.5, 18.5))
-           + figures + (words(lines, o.scene in DARK) if lines else '') + '</svg>')
+           + figures + (words(lines, o.scene in DARK, 470 if o.logo else 338) if lines else '') + '</svg>')
 
     browser = next((b for b in BROWSERS if os.path.isfile(b)), None)
     if not browser:
